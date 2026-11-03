@@ -28,7 +28,7 @@ Para recarga automática en el host, levanta solo PostgreSQL con `docker compose
 
 `make test` no necesita servicios. `make coverage` levanta PostgreSQL en un proyecto Compose separado, con almacenamiento efímero, ejecuta unitarios e integración y elimina ese contenedor al terminar, incluso si un test falla.
 
-El puerto de integración es `55433`; puede cambiarse con `TEST_DATABASE_PORT=55434 make coverage`. No ejecutes dos suites sobre el mismo proyecto Compose simultáneamente. La API y base de desarrollo usan `8000` y `55432`; se pueden configurar en `.env`.
+El puerto de integración es `55433`; puede cambiarse con `TEST_DATABASE_PORT=55434 make coverage`. El nombre del proyecto de tests se fija explícitamente para no heredar `COMPOSE_PROJECT_NAME`; puede personalizarse mediante `TEST_COMPOSE_PROJECT_NAME`. Para suites simultáneas, usa nombres y puertos de tests distintos. La API y base de desarrollo usan `8000` y `55432`; se pueden configurar en `.env`.
 
 ## Configuración y secretos
 
