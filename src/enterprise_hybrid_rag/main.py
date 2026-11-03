@@ -1,0 +1,68 @@
+"""ASGI application factory with bounded, independent health checks."""
+
+import asyncio
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Literal, cast
+
+from fastapi import FastAPI, Request, Response
+from pydantic import BaseModel
+from sqlalchemy.exc import SQLAlchemyError
+
+from enterprise_hybrid_rag.config import Settings
+from enterprise_hybrid_rag.database import Database, DatabaseProbe
+
+logger = logging.getLogger(__name__)
+
+
+class Liveness(BaseModel):
+    status: Literal["ok"] = "ok"
+
+
+class Readiness(BaseModel):
+    status: Literal["ok", "unavailable"]
+    checks: dict[str, Literal["ok", "unavailable"]]
+
+
+def create_app(
+    settings: Settings | None = None, *, database: DatabaseProbe | None = None
+) -> FastAPI:
+    config = settings if settings is not None else Settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        pool = database if database is not None else Database(config)
+        app.state.database = pool
+        try:
+            yield
+        finally:
+            await pool.close()
+
+    app = FastAPI(
+        title="Enterprise Hybrid RAG",
+        version="0.1.0",
+        lifespan=lifespan,
+        docs_url="/docs" if config.app_env == "development" else None,
+        redoc_url=None,
+        openapi_url="/openapi.json" if config.app_env == "development" else None,
+    )
+
+    @app.get("/health/live", tags=["health"])
+    async def liveness() -> Liveness:
+        return Liveness()
+
+    @app.get("/health/ready", tags=["health"], responses={503: {"model": Readiness}})
+    async def readiness(request: Request, response: Response) -> Readiness:
+        pool = cast(DatabaseProbe, request.app.state.database)
+        try:
+            async with asyncio.timeout(config.database_timeout_seconds):
+                await pool.check()
+        except (SQLAlchemyError, OSError, TimeoutError):
+            # Connection exceptions may contain credentials; never log their messages.
+            logger.warning("database_readiness_failed")
+            response.status_code = 503
+            return Readiness(status="unavailable", checks={"database": "unavailable"})
+        return Readiness(status="ok", checks={"database": "ok"})
+
+    return app
