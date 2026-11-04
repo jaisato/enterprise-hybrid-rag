@@ -47,3 +47,7 @@ Se repitió la actualización con el `.env` de la fase 1: bootstrap conservó su
 ## Alcance
 
 La API entrega metadatos sintéticos y control de acceso. Los archivos PDF/DOCX, workers y fragmentos corresponden a la fase 3. OIDC/SSO, interfaz y despliegue público no se presentan como implementados. Los administradores de base conservan autoridad sobre los datos; la detección de alteraciones y auditoría ampliada se desarrollarán en la fase 7.
+
+## Evidencia en GitHub
+
+La entrega está publicada en la [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5). En la [ejecución 41811524044](https://github.com/jaisato/enterprise-hybrid-rag/actions/runs/41811524044), sobre el commit `832042f`, finalizaron correctamente `Quality and coverage` y `Container build and smoke`, con las 112 pruebas y el arranque desde checkout limpio. La revisión automática de ese código no señaló hallazgos. Los checks del último commit se consultan en la propia PR.
