@@ -14,7 +14,7 @@ uv --version
 
 Si Docker no está instalado, sigue la [guía oficial para Ubuntu](https://docs.docker.com/engine/install/ubuntu/). WSL admite [systemd](https://learn.microsoft.com/en-us/windows/wsl/systemd). La cuenta debe tener acceso autorizado al socket del daemon; no cambies sus permisos a `666`.
 
-Mantén el repositorio en el sistema Linux, por ejemplo `~/projects/enterprise-hybrid-rag`. `make bootstrap` crea `.env` solo si no existe y ejecuta `uv sync --locked`. No modifica instalaciones globales ni la configuración de WSL.
+Mantén el repositorio en el sistema Linux, por ejemplo `~/projects/enterprise-hybrid-rag`. `make bootstrap` ejecuta `uv sync --locked`, crea `.env` con permisos `600` y contraseñas aleatorias si falta, y completa únicamente variables nuevas o vacías. Conserva los valores existentes y no sigue enlaces simbólicos de `.env`. No modifica instalaciones globales ni la configuración de WSL.
 
 ## Ciclo de desarrollo
 
@@ -34,4 +34,8 @@ El puerto de integración es `55433`; puede cambiarse con `TEST_DATABASE_PORT=55
 
 La aplicación requiere `DATABASE_URL` con esquema `postgresql+asyncpg`. `APP_ENV` acepta `development`, `test` o `production`; las rutas de documentación solo se habilitan en desarrollo. El plazo total de readiness es configurable entre más de cero y 30 segundos.
 
-La base local usa el usuario de inicialización para simplificar esta fase. La separación entre usuarios de migración y aplicación, los permisos y RLS son requisitos de la fase 2 antes de admitir documentos reales. Compose actual es exclusivamente de desarrollo; el despliegue de producción se implementará en la fase 9.
+La API utiliza `rag_app`; las migraciones y la administración explícita utilizan `rag_migrator`. Sus contraseñas de desarrollo son `RAG_APP_PASSWORD` y `RAG_MIGRATOR_PASSWORD`. El servicio `provision` configura esos roles de forma idempotente, incluso si el volumen ya existía, y `migrate` aplica Alembic antes de arrancar la API. Las credenciales de migración e inicialización no se pasan al contenedor de la API.
+
+Para actualizar una instalación de la fase 1, conserva el volumen y ejecuta `make bootstrap`: añade las contraseñas de roles y `MIGRATION_DATABASE_URL` que falten sin rotar las credenciales existentes. Después ejecuta `make dev` y `make smoke`. No hace falta eliminar el volumen. Si ejecutas la API en el host con `make run`, ajusta el `DATABASE_URL` heredado al usuario `rag_app` y su nueva contraseña; Compose ya utiliza esa cuenta de forma independiente.
+
+`make migrate` o `uv run --locked rag-migrate upgrade head` aplican las migraciones con `MIGRATION_DATABASE_URL`. Las credenciales con caracteres reservados deben codificarse como URL en los DSN del host; las contraseñas de los ejemplos son alfanuméricas y solo de desarrollo. Compose actual es exclusivamente de desarrollo; el despliegue de producción se implementará en la fase 9. Consulta [los permisos y comandos de administración](access-control.md).

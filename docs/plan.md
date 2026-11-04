@@ -13,8 +13,8 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Fase 2 — Identidad y permisos (`phase/02-access-control`)
 
-- [ ] Definir esquema, migraciones, usuarios de base separados, autenticación, RBAC y RLS.
-- [ ] Verificar denegaciones, acceso directo, aislamiento y esquema de eventos de auditoría.
+- [x] Definir esquema, migraciones, usuarios de base separados, autenticación, RBAC y RLS.
+- [x] Verificar denegaciones, acceso directo, aislamiento y esquema de eventos de auditoría.
 
 ## Fase 3 — Ingesta documental (`phase/03-document-ingestion`)
 
@@ -58,4 +58,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Revisar y fusionar la [PR #1 de la fase 1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1). Después comenzará la fase 2, en su propia rama y PR. El despliegue público corresponde a la fase 9.
+La [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) está fusionada. Revisar la [PR #5 de la fase 2](https://github.com/jaisato/enterprise-hybrid-rag/pull/5); tras fusionarla, comenzar la fase 3 de ingesta documental en su propia rama. El despliegue público corresponde a la fase 9.

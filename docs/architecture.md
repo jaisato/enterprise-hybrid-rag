@@ -6,6 +6,12 @@ API FastAPI con factoría de aplicación y pool SQLAlchemy asíncrono. El pool s
 
 PostgreSQL 17 con pgvector es la única dependencia operativa de la fase 1. No se añaden Redis, colas, proveedores de IA o interfaces vacías antes de necesitarlos. La base de tests utiliza su propio proyecto Compose y almacenamiento efímero.
 
+## Identidad y permisos implementados en la fase 2
+
+La API usa una cuenta PostgreSQL limitada y credenciales Bearer opacas, con digest, caducidad y revocación en un esquema privado. Cada petición valida la credencial y limita su contexto a una transacción. PostgreSQL vuelve a validar ese digest en las políticas RLS forzadas de documentos, sin confiar en roles o identificadores elegidos por el cliente. Las membresías se resuelven por empresa con niveles `viewer`, `editor` y `admin`.
+
+El provisionamiento de roles, Alembic y la administración de identidades tienen credenciales separadas y no se ejecutan desde la API. Los eventos de acceso usan un esquema privado y un escritor con actor derivado de la credencial; la cuenta de aplicación no puede leerlos ni modificarlos. Los detalles y límites están en [Identidad y permisos](access-control.md).
+
 ## Evolución prevista
 
 ```mermaid

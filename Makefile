@@ -1,4 +1,4 @@
-.PHONY: bootstrap dev down logs run lint format typecheck test test-integration coverage check build smoke
+.PHONY: bootstrap dev down logs run lint format typecheck test test-integration coverage check build smoke migrate
 
 bootstrap:
 	bash scripts/bootstrap.sh
@@ -42,3 +42,7 @@ build:
 
 smoke:
 	bash scripts/smoke.sh
+	docker compose run --rm --no-deps -T migrate python - < scripts/smoke-access.py
+
+migrate:
+	uv run --locked rag-migrate upgrade head

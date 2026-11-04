@@ -6,14 +6,17 @@ services:
     image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
     environment:
       POSTGRES_USER: rag_test
-      POSTGRES_PASSWORD: rag_test_only
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?}
       POSTGRES_DB: rag_test
+      RAG_APP_PASSWORD: ${TEST_APP_PASSWORD:?}
+      RAG_MIGRATOR_PASSWORD: ${TEST_MIGRATOR_PASSWORD:?}
     ports:
       - "127.0.0.1:${TEST_DATABASE_PORT:-55433}:5432"
     tmpfs:
       - /var/lib/postgresql/data
     volumes:
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+      - ./docker/postgres/roles.sh:/docker-entrypoint-initdb.d/010-roles.sh:ro
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "rag_test", "-d", "rag_test"]
       interval: 2s
