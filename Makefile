@@ -1,0 +1,44 @@
+.PHONY: bootstrap dev down logs run lint format typecheck test test-integration coverage check build smoke
+
+bootstrap:
+	bash scripts/bootstrap.sh
+
+dev:
+	docker compose up --build --wait --wait-timeout 120
+
+down:
+	docker compose down --remove-orphans
+
+logs:
+	docker compose logs -f api db
+
+run:
+	uv run --locked uvicorn enterprise_hybrid_rag.main:create_app --factory --reload
+
+lint:
+	uv run --locked ruff check .
+	uv run --locked ruff format --check .
+
+format:
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
+
+typecheck:
+	uv run --locked mypy src
+
+test:
+	uv run --locked pytest -m 'not integration'
+
+test-integration:
+	bash scripts/test-integration.sh -m integration
+
+coverage:
+	bash scripts/test-integration.sh --cov --cov-report=term-missing --cov-report=xml
+
+check: lint typecheck coverage
+
+build:
+	docker build --tag enterprise-hybrid-rag:local .
+
+smoke:
+	bash scripts/smoke.sh

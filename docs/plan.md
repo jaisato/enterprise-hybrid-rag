@@ -1,0 +1,61 @@
+# Plan de implementación
+
+Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan después de integrar la anterior. Las pruebas acompañan cada entrega. No se fusionan PR automáticamente.
+
+## Fase 1 — Base reproducible (`phase/01-foundation`)
+
+- [x] Crear repositorio local y remoto con una base mínima en `main`.
+- [x] Crear guía de contribución, configuración, factoría FastAPI y pool PostgreSQL.
+- [x] Preparar Docker nativo WSL2, Compose y base de pruebas aislada.
+- [x] Añadir tests de salud, fallos, configuración e integración con pgvector.
+- [x] Verificar formato, tipos, cobertura >=90 %, imagen y arranque desde un clon limpio.
+- [x] Publicar [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) independiente y comprobar GitHub Actions.
+
+## Fase 2 — Identidad y permisos (`phase/02-access-control`)
+
+- [ ] Definir esquema, migraciones, usuarios de base separados, autenticación, RBAC y RLS.
+- [ ] Verificar denegaciones, acceso directo, aislamiento y esquema de eventos de auditoría.
+
+## Fase 3 — Ingesta documental (`phase/03-document-ingestion`)
+
+- [ ] Ingesta PDF/DOCX, tablas, referencias, metadatos y permisos; worker con trabajos idempotentes.
+- [ ] Probar fallos, reintentos, versionado y consistencia de fragmentos.
+
+## Fase 4 — Búsqueda híbrida (`phase/04-hybrid-retrieval`)
+
+- [ ] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
+- [ ] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
+
+## Fase 5 — Generación (`phase/05-reranking-generation`)
+
+- [ ] Cross-encoder, adaptador LLM, SSE, citas verificadas y abstención sin evidencia.
+- [ ] Probar desconexiones, errores, límites y documentos con instrucciones maliciosas.
+
+## Fase 6 — Demo (`phase/06-demo-interface`)
+
+- [ ] React/TypeScript: chat, fuentes, gestión documental y estados de ingesta.
+- [ ] Identidades de demo controladas y recorridos Playwright con distintos permisos.
+
+## Fase 7 — Auditoría (`phase/07-audit-observability`)
+
+- [ ] Trazas, consumo, límites, versiones, métricas y eventos protegidos con detección de alteraciones.
+- [ ] Verificar redacción de secretos, acceso a logs y correlación de eventos.
+
+## Fase 8 — Evaluación (`phase/08-quality-benchmarks`)
+
+- [ ] Dataset versionado con conjunto reservado; evaluar baseline, híbrido e híbrido con reranking.
+- [ ] Publicar Ragas, recuperación, citas, abstención, carga, p50/p95 y coste por consulta.
+
+## Fase 9 — Producción (`phase/09-production`)
+
+- [ ] Concretar VPS, dominio y presupuesto; infraestructura reproducible y HTTPS.
+- [ ] GHCR, Coolify, migraciones compatibles, smoke tests, backups, restauración y rollback probado.
+
+## Fase 10 — Portfolio (`phase/10-portfolio-release`)
+
+- [ ] Publicar documentación, decisiones, demo guiada e informe de evaluación reproducible.
+- [ ] Validar onboarding independiente y preparar release.
+
+## Próximo paso
+
+Revisar y fusionar la [PR #1 de la fase 1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1). Después comenzará la fase 2, en su propia rama y PR. El despliegue público corresponde a la fase 9.
