@@ -8,8 +8,8 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 - [x] Crear guía de contribución, configuración, factoría FastAPI y pool PostgreSQL.
 - [x] Preparar Docker nativo WSL2, Compose y base de pruebas aislada.
 - [x] Añadir tests de salud, fallos, configuración e integración con pgvector.
-- [ ] Verificar formato, tipos, cobertura >=90 %, imagen y arranque desde un clon limpio.
-- [ ] Publicar PR independiente y comprobar GitHub Actions.
+- [x] Verificar formato, tipos, cobertura >=90 %, imagen y arranque desde un clon limpio.
+- [x] Publicar [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) independiente y comprobar GitHub Actions.
 
 ## Fase 2 — Identidad y permisos (`phase/02-access-control`)
 
@@ -58,4 +58,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Completar la validación y abrir la PR de la fase 1. El despliegue público corresponde a la fase 9.
+Revisar y fusionar la [PR #1 de la fase 1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1). Después comenzará la fase 2, en su propia rama y PR. El despliegue público corresponde a la fase 9.
