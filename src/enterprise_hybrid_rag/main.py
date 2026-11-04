@@ -6,6 +6,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Literal, cast
 
+from asyncpg.exceptions import PostgresError  # type: ignore[import-untyped]
 from fastapi import FastAPI, Request, Response
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
@@ -58,7 +59,7 @@ def create_app(
         try:
             async with asyncio.timeout(config.database_timeout_seconds):
                 await pool.check()
-        except (SQLAlchemyError, OSError, TimeoutError):
+        except (PostgresError, SQLAlchemyError, OSError, TimeoutError):
             # Connection exceptions may contain credentials; never log their messages.
             logger.warning("database_readiness_failed")
             response.status_code = 503
