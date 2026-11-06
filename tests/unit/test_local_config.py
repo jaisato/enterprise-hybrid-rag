@@ -29,9 +29,15 @@ def test_fresh_configuration_generates_private_distinct_credentials_and_encoded_
     assert configure_local_environment(template, target)
     values = dotenv_values(target)
     passwords = {
-        values[key] for key in ("POSTGRES_PASSWORD", "RAG_APP_PASSWORD", "RAG_MIGRATOR_PASSWORD")
+        values[key]
+        for key in (
+            "POSTGRES_PASSWORD",
+            "RAG_APP_PASSWORD",
+            "RAG_MIGRATOR_PASSWORD",
+            "RAG_WORKER_PASSWORD",
+        )
     }
-    assert len(passwords) == 3 and all(len(password) == 48 for password in passwords)
+    assert len(passwords) == 4 and all(len(password) == 48 for password in passwords)
     assert target.stat().st_mode & 0o777 == 0o600
     app_url = make_url(values["DATABASE_URL"])
     migration_url = make_url(values["MIGRATION_DATABASE_URL"])
@@ -41,6 +47,9 @@ def test_fresh_configuration_generates_private_distinct_credentials_and_encoded_
         and migration_url.password == values["RAG_MIGRATOR_PASSWORD"]
     )
     assert app_url.port == migration_url.port == 55434
+    worker_url = make_url(values["WORKER_DATABASE_URL"])
+    assert worker_url.username == "rag_worker" and worker_url.port == 55434
+    assert worker_url.password == values["RAG_WORKER_PASSWORD"]
     original = target.read_bytes()
     assert not configure_local_environment(template, target)
     assert target.read_bytes() == original
@@ -73,6 +82,7 @@ def test_upgrade_preserves_existing_credentials_urls_comments_and_custom_values(
     assert values["CUSTOM_OPTION"] == "preserved"
     assert values["RAG_APP_PASSWORD"] and values["RAG_MIGRATOR_PASSWORD"]
     assert make_url(values["MIGRATION_DATABASE_URL"]).username == "rag_migrator"
+    assert make_url(values["WORKER_DATABASE_URL"]).username == "rag_worker"
 
 
 def test_symlinked_configuration_is_never_replaced(template: Path, tmp_path: Path) -> None:

@@ -2,7 +2,7 @@
 
 ## Alcance actual
 
-API FastAPI con factoría de aplicación y pool SQLAlchemy asíncrono. El pool se crea y cierra durante el lifespan, evitando conexiones globales abiertas durante imports. Liveness no consulta PostgreSQL; readiness consulta `SELECT 1` con un plazo total acotado. Los errores de conectividad producen `503` sin publicar credenciales ni mensajes internos.
+API FastAPI con factoría de aplicación y pool SQLAlchemy asíncrono. El pool se crea y cierra durante el lifespan, evitando conexiones globales abiertas durante imports. Liveness no consulta PostgreSQL; readiness valida el rol limitado, el acceso al esquema y la revisión de Alembic esperada dentro de un plazo acotado. Los errores de conectividad producen `503` sin publicar credenciales ni mensajes internos.
 
 PostgreSQL 17 con pgvector es la única dependencia operativa de la fase 1. No se añaden Redis, colas, proveedores de IA o interfaces vacías antes de necesitarlos. La base de tests utiliza su propio proyecto Compose y almacenamiento efímero.
 
@@ -13,6 +13,8 @@ La API usa una cuenta PostgreSQL limitada y credenciales Bearer opacas, con dige
 El provisionamiento de roles, Alembic y la administración de identidades tienen credenciales separadas y no se ejecutan desde la API. Los eventos de acceso usan un esquema privado y un escritor con actor derivado de la credencial; la cuenta de aplicación no puede leerlos ni modificarlos. Los detalles y límites están en [Identidad y permisos](access-control.md).
 
 ## Evolución prevista
+
+La fase 3 añade un worker independiente, versiones inmutables de originales y fragmentos con procedencia. Originales de hasta 10 MiB y cola se almacenan en PostgreSQL para que la aceptación de una subida sea una única transacción durable. Las reclamaciones usan `FOR UPDATE SKIP LOCKED`, leases de 120 segundos y un token por intento. El worker publica todos los fragmentos y la versión activa en una sola transacción. Un intento atrasado no puede sobrescribir otro ni sustituir una versión más reciente. Los detalles y límites de extracción están en [ingesta documental](document-ingestion.md).
 
 ```mermaid
 flowchart LR
@@ -26,7 +28,7 @@ flowchart LR
     G --> S[SSE]
 ```
 
-La ingesta PDF/DOCX conservará tablas, secciones, referencias y permisos. Los modelos serán adaptadores configurables; BGE-M3 es candidato para español/inglés. BM25 será real, no un nombre alternativo para `ts_rank`; la fase 4 verificará versiones de `pg_search`, pgvector y RLS con pruebas de aislamiento.
+La ingesta PDF/DOCX conserva texto, tablas compatibles y referencias de página o bloque; los encabezados DOCX proporcionan secciones. Los modelos serán adaptadores configurables; BGE-M3 es candidato para español/inglés. BM25 será real, no un nombre alternativo para `ts_rank`; la fase 4 verificará versiones de `pg_search`, pgvector y RLS con pruebas de aislamiento.
 
 ## Límites de la propuesta
 

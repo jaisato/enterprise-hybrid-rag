@@ -18,8 +18,8 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Fase 3 — Ingesta documental (`phase/03-document-ingestion`)
 
-- [ ] Ingesta PDF/DOCX, tablas, referencias, metadatos y permisos; worker con trabajos idempotentes.
-- [ ] Probar fallos, reintentos, versionado y consistencia de fragmentos.
+- [x] Ingesta PDF/DOCX, tablas, referencias, metadatos y permisos; worker con trabajos idempotentes.
+- [x] Probar fallos, reintentos, versionado y consistencia de fragmentos.
 
 ## Fase 4 — Búsqueda híbrida (`phase/04-hybrid-retrieval`)
 
@@ -58,4 +58,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-La [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) está fusionada. Revisar la [PR #5 de la fase 2](https://github.com/jaisato/enterprise-hybrid-rag/pull/5); tras fusionarla, comenzar la fase 3 de ingesta documental en su propia rama. El despliegue público corresponde a la fase 9.
+Las [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) y [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5) están fusionadas. La fase 3 está implementada y validada en `phase/03-document-ingestion`; revisar y fusionar su PR antes de comenzar la fase 4 de búsqueda híbrida. Consulta [la ingesta y sus límites](document-ingestion.md) y [la validación de la fase 3](validation-phase-03.md). El despliegue público corresponde a la fase 9.

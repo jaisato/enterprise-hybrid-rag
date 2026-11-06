@@ -186,7 +186,7 @@ def test_concurrent_requests_do_not_mix_identities(
         assert response.json()["user_id"] == auth_data["accounts"][name]["user_id"]
 
 
-@pytest.mark.parametrize("url_fixture", ["migration_url", "admin_url"])
+@pytest.mark.parametrize("url_fixture", ["migration_url", "admin_url", "worker_url"])
 def test_privileged_credentials_cannot_be_used_by_runtime_api(
     request: pytest.FixtureRequest, auth_data: dict[str, Any], url_fixture: str
 ) -> None:

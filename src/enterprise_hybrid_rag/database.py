@@ -36,7 +36,10 @@ class Database:
         async with self.engine.connect() as connection:
             await self.verify_runtime_role(connection)
             await connection.execute(text("SELECT id FROM rag.documents LIMIT 0"))
-            if not await connection.scalar(text("SELECT version_num FROM public.alembic_version")):
+            if (
+                await connection.scalar(text("SELECT version_num FROM public.alembic_version"))
+                != "0002_document_ingestion"
+            ):
                 raise SQLAlchemyError("Missing database migration")
 
     @staticmethod
@@ -45,6 +48,7 @@ class Database:
             text(
                 "SELECT rolname = 'rag_app' AND NOT rolsuper AND NOT rolbypassrls "
                 "AND NOT pg_has_role(current_user, 'rag_migrator', 'MEMBER') "
+                "AND NOT pg_has_role(current_user, 'rag_worker', 'MEMBER') "
                 "FROM pg_roles WHERE rolname = current_user"
             )
         )

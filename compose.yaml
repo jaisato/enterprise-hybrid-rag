@@ -24,6 +24,21 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  worker:
+    <<: *application
+    command: ["rag-worker"]
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 64
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?Run make bootstrap}@db:5432/${POSTGRES_DB:-rag}
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   provision:
     image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
     entrypoint: ["bash", "/roles.sh"]
@@ -34,6 +49,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-rag}
       RAG_APP_PASSWORD: ${RAG_APP_PASSWORD:?Run make bootstrap}
       RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?Run make bootstrap}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_PASSWORD:?Run make bootstrap}
     volumes:
       - ./docker/postgres/roles.sh:/roles.sh:ro
     depends_on:
@@ -59,6 +75,7 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-rag}
       RAG_APP_PASSWORD: ${RAG_APP_PASSWORD:?Run make bootstrap}
       RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?Run make bootstrap}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_PASSWORD:?Run make bootstrap}
     ports:
       - "127.0.0.1:${DATABASE_PORT:-55432}:5432"
     volumes:

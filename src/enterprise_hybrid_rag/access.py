@@ -22,7 +22,16 @@ from enterprise_hybrid_rag.tokens import token_digest
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1", tags=["access"])
 bearer = HTTPBearer(auto_error=False)
-Action = Literal["identity.read", "documents.list", "documents.read", "members.list"]
+Action = Literal[
+    "identity.read",
+    "documents.list",
+    "documents.read",
+    "members.list",
+    "documents.upload",
+    "versions.list",
+    "versions.read",
+    "chunks.read",
+]
 
 
 class Role(StrEnum):
@@ -56,6 +65,7 @@ class Document(BaseModel):
     required_role: Role
     created_by: UUID
     created_at: datetime
+    active_version: int | None = None
 
 
 @dataclass

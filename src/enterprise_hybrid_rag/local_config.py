@@ -16,13 +16,19 @@ def configure_local_environment(template: Path, target: Path) -> bool:
     original = target.read_text() if target.exists() else template.read_text()
     values = dotenv_values(stream=StringIO(original), interpolate=False)
     generated: dict[str, str] = {}
-    for key in ("POSTGRES_PASSWORD", "RAG_APP_PASSWORD", "RAG_MIGRATOR_PASSWORD"):
+    for key in (
+        "POSTGRES_PASSWORD",
+        "RAG_APP_PASSWORD",
+        "RAG_MIGRATOR_PASSWORD",
+        "RAG_WORKER_PASSWORD",
+    ):
         if not values.get(key):
             generated[key] = secrets.token_hex(24)
     effective = values | generated
     for key, user, password_key in (
         ("DATABASE_URL", "rag_app", "RAG_APP_PASSWORD"),
         ("MIGRATION_DATABASE_URL", "rag_migrator", "RAG_MIGRATOR_PASSWORD"),
+        ("WORKER_DATABASE_URL", "rag_worker", "RAG_WORKER_PASSWORD"),
     ):
         if not values.get(key):
             generated[key] = URL.create(

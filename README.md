@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 2 — identidad y permisos.** API con tokens Bearer revocables, RBAC por empresa y documento, aislamiento RLS, migraciones, credenciales de base separadas y eventos de acceso protegidos. Docker nativo en WSL2, tests y CI verifican la entrega. La ingesta, búsqueda, generación e interfaz pertenecen a las siguientes fases.
+**Estado: fase 3 — ingesta documental.** Subida de PDF/DOCX, versiones, extracción de texto y tablas, fragmentos con referencias al origen y worker con reintentos. Los tokens Bearer, roles y políticas RLS protegen también versiones, originales y fragmentos. Docker nativo en WSL2, tests y CI verifican la entrega. La búsqueda, generación e interfaz pertenecen a las siguientes fases.
 
 ## Arranque local
 
@@ -19,7 +19,7 @@ make smoke
 - `GET /health/live`: proceso activo, sin consultar dependencias.
 - `GET /health/ready`: comprueba PostgreSQL; devuelve `503` si no está disponible.
 
-Compose provisiona los roles y aplica las migraciones antes de iniciar la API. `make smoke` verifica salud y autorización HTTP con identidades temporales y elimina sus datos al terminar. Para crear tu propia demo: `uv run --locked rag-admin demo --output demo.token.json`; consulta [identidad, roles y administración](docs/access-control.md).
+Compose provisiona los roles y aplica las migraciones antes de iniciar la API y el worker. `make smoke` verifica salud, autorización y una ingesta DOCX completa por HTTP, con identidades temporales cuyos datos elimina al terminar. Para crear tu propia demo: `uv run --locked rag-admin demo --output demo.token.json`; consulta [identidad, roles y administración](docs/access-control.md) y [subida, versiones y fragmentos](docs/document-ingestion.md).
 
 `make bootstrap` genera contraseñas locales aleatorias en `.env` con permisos `600`, completa las variables nuevas y conserva los valores existentes. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
 

@@ -2,10 +2,13 @@
 
 import asyncio
 import json
+import time
 import urllib.error
 import urllib.request
-from uuid import UUID
+from io import BytesIO
+from uuid import UUID, uuid4
 
+from docx import Document
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
@@ -51,6 +54,68 @@ async def exercise() -> None:
                 assert isinstance(documents, list)
                 assert len(documents) == expected_count, f"Unexpected document scope for {name}"
             print(f"{name}: HTTP {status}; authorization smoke passed")
+        # Exercise the actual long-running container worker and its packaged parsers.
+        source = BytesIO()
+        document = Document()
+        document.add_heading("Smoke test", 1)
+        document.add_paragraph("Synthetic ingestion through the Docker worker.")
+        table = document.add_table(rows=1, cols=2)
+        table.cell(0, 0).text, table.cell(0, 1).text = "Column", "Value"
+        document.save(source)
+        boundary = uuid4().hex
+        body = (
+            (
+                f'--{boundary}\r\nContent-Disposition: form-data; name="title"\r\n\r\n'
+                f"Ingestion smoke\r\n--{boundary}\r\n"
+                'Content-Disposition: form-data; name="required_role"\r\n\r\n'
+                f"editor\r\n--{boundary}\r\n"
+                'Content-Disposition: form-data; name="file"; filename="smoke.docx"\r\n'
+                "Content-Type: application/vnd.openxmlformats-officedocument."
+                "wordprocessingml.document\r\n\r\n"
+            ).encode()
+            + source.getvalue()
+            + f"\r\n--{boundary}--\r\n".encode()
+        )
+        editor = {"Authorization": "Bearer " + accounts["editor"]["access_token"]}
+        request = urllib.request.Request(
+            base + "/documents",
+            data=body,
+            headers=editor
+            | {
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "Idempotency-Key": str(uuid4()),
+            },
+        )
+        status, version = await asyncio.to_thread(fetch, request)
+        assert status == 202 and isinstance(version, dict), "Upload smoke failed"
+        path = base + f"/documents/{version['document_id']}"
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            status, result = await asyncio.to_thread(
+                fetch, urllib.request.Request(path + "/versions/1", headers=editor)
+            )
+            assert status == 200 and isinstance(result, dict)
+            assert result["status"] != "failed", "Worker rejected synthetic document"
+            if result["status"] == "ready":
+                break
+            await asyncio.sleep(0.5)
+        else:
+            raise AssertionError("Worker did not publish the document within 45 seconds")
+        status, chunks = await asyncio.to_thread(
+            fetch, urllib.request.Request(path + "/chunks", headers=editor)
+        )
+        assert status == 200 and isinstance(chunks, list)
+        assert {chunk["kind"] for chunk in chunks} == {"text", "table"}
+        for name in ("viewer", "outsider"):
+            status, _ = await asyncio.to_thread(
+                fetch,
+                urllib.request.Request(
+                    path + "/chunks",
+                    headers={"Authorization": "Bearer " + accounts[name]["access_token"]},
+                ),
+            )
+            assert status == 404, "Ingestion leaked restricted chunks"
+        print("ingestion: DOCX, table references, worker publication and chunk permissions passed")
     finally:
         if payload is not None:
             async with engine.begin() as connection:

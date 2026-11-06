@@ -1,4 +1,4 @@
-.PHONY: bootstrap dev down logs run lint format typecheck test test-integration coverage check build smoke migrate
+.PHONY: bootstrap dev down logs run worker lint format typecheck test test-integration coverage check build smoke migrate
 
 bootstrap:
 	bash scripts/bootstrap.sh
@@ -10,10 +10,13 @@ down:
 	docker compose down --remove-orphans
 
 logs:
-	docker compose logs -f api db
+	docker compose logs -f api worker db
 
 run:
 	uv run --locked uvicorn enterprise_hybrid_rag.main:create_app --factory --reload
+
+worker:
+	uv run --locked rag-worker
 
 lint:
 	uv run --locked ruff check .

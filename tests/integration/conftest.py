@@ -4,7 +4,8 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, create_async_engine
 from sqlalchemy.pool import NullPool
 
 from enterprise_hybrid_rag.admin import seed_demo
@@ -43,3 +44,32 @@ def client(integration_url: str, auth_data: dict[str, Any]) -> Iterator[TestClie
     settings = Settings(_env_file=None, database_url=integration_url, app_env="test")
     with TestClient(create_app(settings)) as client:
         yield client
+
+
+@pytest.fixture
+def worker_url() -> str:
+    return os.environ["TEST_WORKER_DATABASE_URL"]
+
+
+@pytest.fixture
+async def worker_engine(
+    worker_url: str, admin_url: str, auth_data: dict[str, Any]
+) -> AsyncIterator[AsyncEngine]:
+    engine = create_async_engine(worker_url, poolclass=NullPool, hide_parameters=True)
+    try:
+        yield engine
+    finally:
+        # All data is synthetic and belongs to this test's tenants in the isolated test database.
+        cleanup = create_async_engine(admin_url, poolclass=NullPool, hide_parameters=True)
+        try:
+            async with cleanup.begin() as connection:
+                await connection.execute(
+                    text(
+                        "DELETE FROM rag.documents WHERE tenant_id IN "
+                        "(CAST(:tenant AS uuid), CAST(:other AS uuid))"
+                    ),
+                    {"tenant": auth_data["tenant_id"], "other": auth_data["other_tenant_id"]},
+                )
+        finally:
+            await cleanup.dispose()
+            await engine.dispose()
