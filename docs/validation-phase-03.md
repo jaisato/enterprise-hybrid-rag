@@ -4,7 +4,7 @@ Validación local del 6 de noviembre de 2026, en Docker Engine nativo sobre WSL2
 
 ## Calidad y pruebas
 
-`make check` completado: Ruff y formato correctos, mypy estricto sin errores en 19 archivos fuente, **190 pruebas aprobadas** y **98,17 % de cobertura conjunta de líneas y ramas** (905 sentencias, 188 ramas; umbral del repositorio 90 %). PostgreSQL 17/pgvector se ejecutó en un proyecto Compose efímero; no se usaron datos de desarrollo ni claves de modelos.
+`make check` completado: Ruff y formato correctos, mypy estricto sin errores en 19 archivos fuente, **195 pruebas aprobadas** y **98,20 % de cobertura conjunta de líneas y ramas** (920 sentencias, 190 ramas; umbral del repositorio 90 %). PostgreSQL 17/pgvector se ejecutó en un proyecto Compose efímero; no se usaron datos de desarrollo ni claves de modelos.
 
 La suite incluye:
 
@@ -13,7 +13,7 @@ La suite incluye:
 - Subproceso parser real: éxito, error sanitizado, timeout y cancelación. Salidas inválidas o terminaciones anormales no publican resultados ni mensajes internos.
 - Ingesta por HTTP con procesamiento real, estados, metadatos, SHA-256, paginación y consulta de versiones históricas.
 - Idempotencia, conflictos de clave, seis subidas simultáneas con la misma clave y numeración concurrente de nuevas versiones.
-- Worker CLI `--once`, recuperación tras fallos de base, reclamaciones concurrentes, caducidad de leases, rechazo de resultados de intentos antiguos y agotamiento de intentos.
+- Worker CLI `--once`, healthcheck con marcas ausentes/invalidas/caducadas/futuras/vigentes, recuperación tras fallos de base, reclamaciones concurrentes, caducidad de leases, rechazo de resultados de intentos antiguos y agotamiento de intentos. Los fallos de base no renuevan la marca de actividad.
 - Publicación atómica: un fallo de inserción deja cero fragmentos visibles; una versión nueva fallida conserva la anterior; terminar trabajos fuera de orden no hace retroceder la versión activa.
 - Autorización HTTP y RLS SQL sobre versiones, originales y fragmentos; el worker no puede administrar identidades ni cambiar permisos y la API no puede fabricar estados o resultados. Ambos rechazan credenciales de otros roles.
 - Migración inicial, ejecución repetida, downgrade/upgrade en la base efímera y todas las pruebas previas de identidad y permisos.
@@ -26,7 +26,7 @@ Resultados:
 
 1. Bootstrap incorporó las credenciales del worker manteniendo la configuración anterior.
 2. `provision` creó el rol limitado en el volumen existente y Alembic aplicó `0002_document_ingestion`.
-3. API y PostgreSQL alcanzaron estado saludable; el worker permaneció ejecutándose con sus límites de recursos.
+3. API, worker y PostgreSQL alcanzaron estado saludable, con límites de recursos en el worker.
 4. El smoke HTTP mantuvo los conteos de visibilidad de la demo, subió un DOCX con tabla, esperó su publicación por el worker real y comprobó referencias y denegaciones de acceso a fragmentos.
 5. El registro testigo de la fase 2 conservó su valor. Los datos de la demo smoke se eliminaron y se retiraron únicamente los contenedores, red y volumen del proyecto de validación.
 
@@ -35,3 +35,5 @@ Resultados:
 Las pruebas usan documentos pequeños y sintéticos; no representan un benchmark de precisión de extracción sobre documentos empresariales reales. Los límites de OCR, maquetación PDF, componentes DOCX y almacenamiento se documentan en [ingesta documental](document-ingestion.md). No se han implementado embeddings, búsqueda, generación, UI ni despliegue público en esta fase.
 
 La CI de la PR repite `make check`, construye la imagen de producción sin dependencias de desarrollo y ejecuta el smoke HTTP de autorización e ingesta contra el worker de Compose. Su resultado se consulta en los checks de la PR.
+
+La primera ejecución de CI detectó que su versión de Compose exige un healthcheck explícito para el worker con `up --wait`. Se añadió `rag-worker --healthcheck`, basado en progreso reciente, y se repitieron `make check` y la actualización Docker completa con resultado correcto.

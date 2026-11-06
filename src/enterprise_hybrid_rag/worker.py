@@ -6,7 +6,9 @@ import hashlib
 import logging
 import os
 import sys
+import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import cast
 from uuid import UUID, uuid4
 
@@ -23,6 +25,15 @@ from enterprise_hybrid_rag.ingestion_models import ErrorCode, Extraction, Extrac
 logger = logging.getLogger(__name__)
 LEASE_SECONDS = 120
 MAX_ATTEMPTS = 3
+HEARTBEAT_FILE = Path("/tmp/rag-worker-heartbeat")
+
+
+def healthy() -> bool:
+    try:
+        age = time.time() - float(HEARTBEAT_FILE.read_text())
+        return 0 <= age <= 120
+    except (OSError, ValueError):
+        return False
 
 
 @dataclass(frozen=True)
@@ -240,6 +251,7 @@ async def run_once(engine: AsyncEngine, settings: WorkerSettings) -> bool:
 
 
 async def run(settings: WorkerSettings, *, once: bool = False) -> None:
+    await asyncio.to_thread(HEARTBEAT_FILE.unlink, missing_ok=True)
     engine = create_async_engine(
         settings.worker_database_url.get_secret_value(),
         pool_pre_ping=True,
@@ -261,6 +273,9 @@ async def run(settings: WorkerSettings, *, once: bool = False) -> None:
                     raise
                 logger.warning("ingestion_backend_unavailable")
                 worked = False
+            else:
+                # Refresh only after a successful DB poll or job attempt. Outages/stalls expire it.
+                await asyncio.to_thread(HEARTBEAT_FILE.write_text, str(time.time()))
             if once:
                 return
             if not worked:
@@ -271,8 +286,12 @@ async def run(settings: WorkerSettings, *, once: bool = False) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Process durable document ingestion jobs")
-    parser.add_argument("--once", action="store_true", help="Process at most one eligible job")
+    commands = parser.add_mutually_exclusive_group()
+    commands.add_argument("--once", action="store_true", help="Process at most one eligible job")
+    commands.add_argument("--healthcheck", action="store_true", help="Check recent worker progress")
     args = parser.parse_args()
+    if args.healthcheck:
+        parser.exit(0 if healthy() else 1)
     try:
         asyncio.run(run(WorkerSettings(), once=args.once))
     except (ValidationError, PostgresError, SQLAlchemyError, OSError):

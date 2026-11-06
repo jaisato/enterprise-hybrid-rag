@@ -18,7 +18,7 @@ Mantén el repositorio en el sistema Linux, por ejemplo `~/projects/enterprise-h
 
 ## Ciclo de desarrollo
 
-`make dev` arranca los contenedores y espera a que la API y PostgreSQL estén saludables. `make logs` sigue API, worker y base. `make smoke` consulta salud y comprueba autorización e ingesta a través del worker real. API y worker usan un usuario sin privilegios, filesystem de solo lectura y un `/tmp` temporal. El worker tiene límites de memoria, CPU y procesos; no expone un puerto HTTP ni declara un healthcheck de API.
+`make dev` arranca los contenedores y espera a que API, worker y PostgreSQL estén saludables. `make logs` sigue sus logs. `make smoke` consulta salud y comprueba autorización e ingesta a través del worker real. API y worker usan un usuario sin privilegios, filesystem de solo lectura y un `/tmp` temporal. El worker tiene límites de memoria, CPU y procesos; su healthcheck comprueba actividad reciente del bucle de trabajo y no expone un puerto HTTP.
 
 Para recarga automática en el host, levanta PostgreSQL con `docker compose up -d --wait db`, ejecuta `docker compose run --rm provision`, `make migrate`, y después `make run` y `make worker` en terminales distintas. Si cambias `DATABASE_PORT` o las credenciales, actualiza también los tres DSN de `.env`. Los caracteres reservados de contraseñas necesitan codificación URL; la interpolación sencilla de Compose está destinada únicamente a las credenciales locales generadas por bootstrap.
 

@@ -58,4 +58,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) y [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5) están fusionadas. La fase 3 está implementada y validada en `phase/03-document-ingestion`; revisar y fusionar su PR antes de comenzar la fase 4 de búsqueda híbrida. Consulta [la ingesta y sus límites](document-ingestion.md) y [la validación de la fase 3](validation-phase-03.md). El despliegue público corresponde a la fase 9.
+Las [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) y [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5) están fusionadas. La fase 3 está implementada y validada en la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6); revisarla y fusionarla antes de comenzar la fase 4 de búsqueda híbrida. Consulta [la ingesta y sus límites](document-ingestion.md) y [la validación de la fase 3](validation-phase-03.md). El despliegue público corresponde a la fase 9.

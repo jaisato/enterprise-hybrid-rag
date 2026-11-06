@@ -34,7 +34,11 @@ services:
     environment:
       WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?Run make bootstrap}@db:5432/${POSTGRES_DB:-rag}
     healthcheck:
-      disable: true
+      test: ["CMD", "rag-worker", "--healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
     depends_on:
       migrate:
         condition: service_completed_successfully

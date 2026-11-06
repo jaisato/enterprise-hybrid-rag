@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -478,7 +479,9 @@ def test_worker_cli_once_processes_one_job(
     auth_data: dict[str, Any],
     worker_url: str,
     monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
+    monkeypatch.setattr(worker, "HEARTBEAT_FILE", tmp_path / "heartbeat")
     info = upload(client, auth_data).json()
     monkeypatch.setenv("WORKER_DATABASE_URL", worker_url)
     monkeypatch.setattr(sys, "argv", ["rag-worker", "--once"])
@@ -488,13 +491,16 @@ def test_worker_cli_once_processes_one_job(
         headers=authorization(auth_data, "editor"),
     ).json()
     assert result["status"] == "ready"
+    assert worker.healthy()
 
 
 async def test_worker_continues_after_database_outage_without_logging_secrets(
     worker_url: str,
     monkeypatch: pytest.MonkeyPatch,
     caplog: pytest.LogCaptureFixture,
+    tmp_path: Path,
 ) -> None:
+    monkeypatch.setattr(worker, "HEARTBEAT_FILE", tmp_path / "heartbeat")
     calls = 0
     settings = WorkerSettings(
         _env_file=None, worker_database_url=worker_url, worker_poll_seconds=0.001
@@ -511,6 +517,7 @@ async def test_worker_continues_after_database_outage_without_logging_secrets(
     with pytest.raises(asyncio.CancelledError):
         await worker.run(settings)
     assert calls == 2
+    assert not worker.healthy()
     assert "ingestion_backend_unavailable" in caplog.text and "sensitive" not in caplog.text
     calls = 0
     with pytest.raises(OSError):

@@ -54,6 +54,7 @@ Compose inicia `rag-worker`; en el host puede ejecutarse `make worker` o `uv run
 - Los fragmentos, estado `ready` y puntero activo se actualizan en una transacción. Un lease caducado o sustituido no puede publicar ni marcar fallido el trabajo de otro proceso.
 - El parser corre en un subproceso sin credenciales en su entorno, con 512 MiB de espacio de direcciones, 30 segundos de CPU y 40 segundos de tiempo real por defecto. `WORKER_PARSE_TIMEOUT_SECONDS` admite hasta 60 segundos, siempre por debajo del lease. El proceso se mata y espera al alcanzar el plazo o cancelar la tarea.
 - `WORKER_POLL_SECONDS` controla la espera sin trabajo, por defecto 2 segundos. Los fallos transitorios de base se registran sin detalles sensibles y el worker sigue sondeando; los trabajos reclamados conservan su lease hasta recuperación.
+- `rag-worker --healthcheck` verifica una marca local actualizada tras cada sondeo o intento completado. Si no hay progreso durante 120 segundos, falla. Los errores de base no renuevan la marca; Compose usa esta comprobación para esperar el arranque también en versiones que exigen healthchecks explícitos.
 
 Los límites del subproceso y contenedor reducen consumo; no constituyen una sandbox que impida syscalls o conexiones de red. Los parsers usados no descargan referencias externas. No se ejecutan macros, OCR ni instrucciones contenidas en documentos.
 
