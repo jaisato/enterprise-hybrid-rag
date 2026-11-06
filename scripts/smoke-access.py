@@ -9,6 +9,7 @@ from io import BytesIO
 from uuid import UUID, uuid4
 
 from docx import Document
+from PIL import Image, ImageDraw, ImageFont
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
@@ -61,6 +62,17 @@ async def exercise() -> None:
         document.add_paragraph("Synthetic ingestion through the Docker worker.")
         table = document.add_table(rows=1, cols=2)
         table.cell(0, 0).text, table.cell(0, 1).text = "Column", "Value"
+        scan = BytesIO()
+        with Image.new("RGB", (1400, 500), "white") as image:
+            ImageDraw.Draw(image).text(
+                (60, 80),
+                "Politica de vacaciones: veinte dias laborales.",
+                font=ImageFont.load_default(size=48),
+                fill="black",
+            )
+            image.save(scan, format="PNG")
+        scan.seek(0)
+        document.add_picture(scan)
         document.save(source)
         boundary = uuid4().hex
         body = (
@@ -106,6 +118,10 @@ async def exercise() -> None:
         )
         assert status == 200 and isinstance(chunks, list)
         assert {chunk["kind"] for chunk in chunks} == {"text", "table"}
+        assert any(
+            chunk["locator"]["method"] == "ocr" and "vacaciones" in chunk["content"].lower()
+            for chunk in chunks
+        ), "Packaged OCR did not extract the embedded scan"
         for name in ("viewer", "outsider"):
             status, _ = await asyncio.to_thread(
                 fetch,
@@ -116,6 +132,41 @@ async def exercise() -> None:
             )
             assert status == 404, "Ingestion leaked restricted chunks"
         print("ingestion: DOCX, table references, worker publication and chunk permissions passed")
+        deadline = time.monotonic() + 60
+        search = urllib.request.Request(
+            base + "/search",
+            data=json.dumps({"query": "vacaciones"}).encode(),
+            headers=editor | {"Content-Type": "application/json"},
+        )
+        while time.monotonic() < deadline:
+            status, result = await asyncio.to_thread(fetch, search)
+            if status == 200:
+                break
+            assert status == 503, "Search returned an unexpected status"
+            await asyncio.sleep(0.5)
+        else:
+            raise AssertionError("Indexer did not finish within 60 seconds")
+        for mode in ("dense", "bm25", "hybrid"):
+            search.data = json.dumps({"query": "vacaciones", "mode": mode}).encode()
+            status, result = await asyncio.to_thread(fetch, search)
+            assert status == 200 and isinstance(result, dict) and result["results"]
+            assert result["results"][0]["locator"]["method"] == "ocr"
+        for name, expected in (("viewer", 200), ("outsider", 403)):
+            status, result = await asyncio.to_thread(
+                fetch,
+                urllib.request.Request(
+                    base + "/search",
+                    data=json.dumps({"query": "vacaciones"}).encode(),
+                    headers={
+                        "Authorization": "Bearer " + accounts[name]["access_token"],
+                        "Content-Type": "application/json",
+                    },
+                ),
+            )
+            assert status == expected
+            if status == 200:
+                assert isinstance(result, dict) and result["results"] == []
+        print("retrieval: real local embeddings, BM25, RRF, OCR references and permissions passed")
     finally:
         if payload is not None:
             async with engine.begin() as connection:

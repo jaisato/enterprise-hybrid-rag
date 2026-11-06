@@ -24,8 +24,8 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Fase 4 — Búsqueda híbrida (`phase/04-hybrid-retrieval`)
 
-- [ ] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
-- [ ] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
+- [x] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
+- [x] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
 
 ## Fase 5 — Generación (`phase/05-reranking-generation`)
 
@@ -59,4 +59,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). La ampliación OCR está implementada y validada; se entrega como primer commit de `phase/04-hybrid-retrieval`, seguida por la búsqueda híbrida solicitada. La fase 4 está en desarrollo. El despliegue público corresponde a la fase 9.
+Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). OCR y fase 4 están implementados en `phase/04-hybrid-retrieval`, con [validación y mediciones](validation-phase04.md). Pendiente: revisar y fusionar su PR antes de iniciar la fase 5. El despliegue público corresponde a la fase 9.

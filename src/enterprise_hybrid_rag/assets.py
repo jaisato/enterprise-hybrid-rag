@@ -38,6 +38,45 @@ OCR_ARTIFACTS = (
     ),
 )
 
+E5_BASE = (
+    "https://huggingface.co/Xenova/multilingual-e5-small/resolve/"
+    "761b726dd34fb83930e26aab4e9ac3899aa1fa78/"
+)
+EMBEDDING_ARTIFACTS = (
+    Artifact(
+        "e5/model.onnx",
+        E5_BASE + "onnx/model_quantized.onnx",
+        "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        118308185,
+    ),
+    Artifact(
+        "e5/tokenizer.json",
+        E5_BASE + "tokenizer.json",
+        "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        17082730,
+    ),
+    Artifact(
+        "e5/ORIGINAL_MODEL_CARD.md",
+        "https://huggingface.co/intfloat/multilingual-e5-small/resolve/"
+        "614241f622f53c4eeff9890bdc4f31cfecc418b3/README.md",
+        "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c",
+        497538,
+    ),
+    Artifact(
+        "e5/ONNX_MODEL_CARD.md",
+        E5_BASE + "README.md",
+        "561a19594636657fe033f8b4427a7743b5f6f3a12f16cecc5f286feca0453245",
+        1077,
+    ),
+    Artifact(
+        "e5/LICENSE",
+        "https://raw.githubusercontent.com/microsoft/unilm/"
+        "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/LICENSE",
+        "904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe",
+        1104,
+    ),
+)
+
 
 def model_directory() -> Path:
     return Path(os.environ.get("RAG_MODEL_DIR", str(Path.home() / ".cache/enterprise-hybrid-rag")))
@@ -75,11 +114,12 @@ def provision(directory: Path, artifacts: tuple[Artifact, ...] = OCR_ARTIFACTS) 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Provision pinned local OCR model artifacts")
+    parser = argparse.ArgumentParser(description="Provision pinned local OCR and embedding models")
     parser.add_argument("--directory", type=Path, default=model_directory())
+    parser.add_argument("--ocr-only", action="store_true", help="Skip the semantic model for tests")
     args = parser.parse_args()
     try:
-        provision(args.directory)
+        provision(args.directory, OCR_ARTIFACTS + (() if args.ocr_only else EMBEDDING_ARTIFACTS))
     except (OSError, ValueError):
         parser.exit(
             1, "Model provisioning failed; check network, disk space and artifact checksums\n"

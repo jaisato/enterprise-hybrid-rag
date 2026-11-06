@@ -14,8 +14,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from enterprise_hybrid_rag.access import router as access_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
+from enterprise_hybrid_rag.embeddings import Embedder, LocalEmbedder
 from enterprise_hybrid_rag.ingestion_api import BodyLimitMiddleware
 from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
+from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +32,10 @@ class Readiness(BaseModel):
 
 
 def create_app(
-    settings: Settings | None = None, *, database: DatabaseProbe | None = None
+    settings: Settings | None = None,
+    *,
+    database: DatabaseProbe | None = None,
+    embedder: Embedder | None = None,
 ) -> FastAPI:
     config = settings if settings is not None else Settings()
 
@@ -38,6 +43,7 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         pool = database if database is not None else Database(config)
         app.state.database = pool
+        app.state.embedder = embedder if embedder is not None else LocalEmbedder()
         try:
             yield
         finally:
@@ -53,6 +59,7 @@ def create_app(
     )
     app.include_router(access_router)
     app.include_router(ingestion_router)
+    app.include_router(retrieval_router)
     app.add_middleware(BodyLimitMiddleware)
 
     @app.get("/health/live", tags=["health"])

@@ -31,6 +31,7 @@ Action = Literal[
     "versions.list",
     "versions.read",
     "chunks.read",
+    "search.query",
 ]
 
 
