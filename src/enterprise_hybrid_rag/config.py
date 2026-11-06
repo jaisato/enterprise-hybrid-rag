@@ -41,3 +41,15 @@ class MigrationSettings(BaseSettings):
     @classmethod
     def validate_migration_url(cls, value: SecretStr) -> SecretStr:
         return validate_postgres_url(value)
+
+
+class WorkerSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+    worker_database_url: SecretStr
+    worker_poll_seconds: float = Field(default=2, gt=0, le=60)
+    worker_parse_timeout_seconds: float = Field(default=40, gt=0, le=60)
+
+    @field_validator("worker_database_url")
+    @classmethod
+    def validate_worker_url(cls, value: SecretStr) -> SecretStr:
+        return validate_postgres_url(value)

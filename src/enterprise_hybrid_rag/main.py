@@ -14,6 +14,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from enterprise_hybrid_rag.access import router as access_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
+from enterprise_hybrid_rag.ingestion_api import BodyLimitMiddleware
+from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +52,8 @@ def create_app(
         openapi_url="/openapi.json" if config.app_env == "development" else None,
     )
     app.include_router(access_router)
+    app.include_router(ingestion_router)
+    app.add_middleware(BodyLimitMiddleware)
 
     @app.get("/health/live", tags=["health"])
     async def liveness() -> Liveness:

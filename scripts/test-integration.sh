@@ -7,10 +7,12 @@ export TEST_DATABASE_PORT="$test_port"
 TEST_POSTGRES_PASSWORD=$(uv run --locked python -c 'import secrets; print(secrets.token_hex(24))')
 TEST_APP_PASSWORD=$(uv run --locked python -c 'import secrets; print(secrets.token_hex(24))')
 TEST_MIGRATOR_PASSWORD=$(uv run --locked python -c 'import secrets; print(secrets.token_hex(24))')
-export TEST_POSTGRES_PASSWORD TEST_APP_PASSWORD TEST_MIGRATOR_PASSWORD
+TEST_WORKER_PASSWORD=$(uv run --locked python -c 'import secrets; print(secrets.token_hex(24))')
+export TEST_POSTGRES_PASSWORD TEST_APP_PASSWORD TEST_MIGRATOR_PASSWORD TEST_WORKER_PASSWORD
 export TEST_DATABASE_URL="postgresql+asyncpg://rag_app:${TEST_APP_PASSWORD}@127.0.0.1:${test_port}/rag_test"
 export TEST_MIGRATION_DATABASE_URL="postgresql+asyncpg://rag_migrator:${TEST_MIGRATOR_PASSWORD}@127.0.0.1:${test_port}/rag_test"
 export TEST_ADMIN_DATABASE_URL="postgresql+asyncpg://rag_test:${TEST_POSTGRES_PASSWORD}@127.0.0.1:${test_port}/rag_test"
+export TEST_WORKER_DATABASE_URL="postgresql+asyncpg://rag_worker:${TEST_WORKER_PASSWORD}@127.0.0.1:${test_port}/rag_test"
 cleanup() {
     docker compose --project-name "$test_project" -f compose.test.yaml down --remove-orphans
 }

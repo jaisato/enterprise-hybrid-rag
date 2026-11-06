@@ -18,11 +18,11 @@ Mantén el repositorio en el sistema Linux, por ejemplo `~/projects/enterprise-h
 
 ## Ciclo de desarrollo
 
-`make dev` arranca los contenedores y espera a que estén saludables. `make logs` sigue sus logs y `make smoke` consulta ambas rutas de salud. El contenedor de la API usa un usuario sin privilegios, filesystem de solo lectura y un `/tmp` temporal.
+`make dev` arranca los contenedores y espera a que API, worker y PostgreSQL estén saludables. `make logs` sigue sus logs. `make smoke` consulta salud y comprueba autorización e ingesta a través del worker real. API y worker usan un usuario sin privilegios, filesystem de solo lectura y un `/tmp` temporal. El worker tiene límites de memoria, CPU y procesos; su healthcheck comprueba actividad reciente del bucle de trabajo y no expone un puerto HTTP.
 
-Para recarga automática en el host, levanta solo PostgreSQL con `docker compose up -d --wait db` y ejecuta `make run`. Si cambias `DATABASE_PORT` o las credenciales de Compose, actualiza también `DATABASE_URL` en `.env`. Los caracteres reservados de contraseñas necesitan codificación URL; la interpolación sencilla de Compose está destinada únicamente a las credenciales locales del ejemplo.
+Para recarga automática en el host, levanta PostgreSQL con `docker compose up -d --wait db`, ejecuta `docker compose run --rm provision`, `make migrate`, y después `make run` y `make worker` en terminales distintas. Si cambias `DATABASE_PORT` o las credenciales, actualiza también los tres DSN de `.env`. Los caracteres reservados de contraseñas necesitan codificación URL; la interpolación sencilla de Compose está destinada únicamente a las credenciales locales generadas por bootstrap.
 
-`make down` conserva los datos. La imagen PostgreSQL ejecuta `docker/postgres/init.sql` solo al inicializar un volumen vacío. Los cambios de esquema posteriores utilizarán migraciones, previstas para la fase 2.
+`make down` conserva los datos. La imagen PostgreSQL ejecuta `docker/postgres/init.sql` solo al inicializar un volumen vacío. Los cambios posteriores se aplican mediante Alembic y el servicio `provision` configura los roles también en volúmenes existentes.
 
 ## Tests
 
@@ -34,8 +34,10 @@ El puerto de integración es `55433`; puede cambiarse con `TEST_DATABASE_PORT=55
 
 La aplicación requiere `DATABASE_URL` con esquema `postgresql+asyncpg`. `APP_ENV` acepta `development`, `test` o `production`; las rutas de documentación solo se habilitan en desarrollo. El plazo total de readiness es configurable entre más de cero y 30 segundos.
 
-La API utiliza `rag_app`; las migraciones y la administración explícita utilizan `rag_migrator`. Sus contraseñas de desarrollo son `RAG_APP_PASSWORD` y `RAG_MIGRATOR_PASSWORD`. El servicio `provision` configura esos roles de forma idempotente, incluso si el volumen ya existía, y `migrate` aplica Alembic antes de arrancar la API. Las credenciales de migración e inicialización no se pasan al contenedor de la API.
+La API utiliza `rag_app`, el worker `rag_worker`, y las migraciones y administración explícita `rag_migrator`. Las variables de contraseña son `RAG_APP_PASSWORD`, `RAG_WORKER_PASSWORD` y `RAG_MIGRATOR_PASSWORD`. `provision` configura esos roles de forma idempotente y `migrate` aplica Alembic antes de arrancar API y worker. Cada contenedor recibe solo su propio DSN; el parser hijo no hereda esos DSN.
 
 Para actualizar una instalación de la fase 1, conserva el volumen y ejecuta `make bootstrap`: añade las contraseñas de roles y `MIGRATION_DATABASE_URL` que falten sin rotar las credenciales existentes. Después ejecuta `make dev` y `make smoke`. No hace falta eliminar el volumen. Si ejecutas la API en el host con `make run`, ajusta el `DATABASE_URL` heredado al usuario `rag_app` y su nueva contraseña; Compose ya utiliza esa cuenta de forma independiente.
 
 `make migrate` o `uv run --locked rag-migrate upgrade head` aplican las migraciones con `MIGRATION_DATABASE_URL`. Las credenciales con caracteres reservados deben codificarse como URL en los DSN del host; las contraseñas de los ejemplos son alfanuméricas y solo de desarrollo. Compose actual es exclusivamente de desarrollo; el despliegue de producción se implementará en la fase 9. Consulta [los permisos y comandos de administración](access-control.md).
+
+Para actualizar desde la fase 2, ejecuta `make bootstrap`, `make dev` y `make smoke`. Bootstrap añade `RAG_WORKER_PASSWORD` y `WORKER_DATABASE_URL` sin cambiar los valores existentes. La migración `0002_document_ingestion` conserva los documentos de metadatos previos, que tendrán `active_version=null` hasta subir su primer archivo. No elimines el volumen para actualizar. Una base sin la migración esperada produce readiness `503`.
