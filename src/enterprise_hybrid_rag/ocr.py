@@ -10,6 +10,17 @@ from enterprise_hybrid_rag.assets import model_directory
 
 MAX_OCR_IMAGES = 20
 MAX_IMAGE_PIXELS = 12_000_000
+RASTER_FORMATS = ("PNG", "JPEG", "TIFF", "BMP", "GIF", "WEBP")
+RASTER_MEDIA_TYPES = frozenset(
+    {
+        "image/png",
+        "image/jpeg",
+        "image/tiff",
+        "image/bmp",
+        "image/gif",
+        "image/webp",
+    }
+)
 
 
 class OCRError(Exception):
@@ -18,6 +29,10 @@ class OCRError(Exception):
 
 class OCRLimitError(OCRError):
     """A permanent document resource limit, not a transient engine failure."""
+
+
+class UnsupportedImageError(OCRError):
+    """An illustration cannot be decoded locally; native DOCX content remains useful."""
 
 
 def recognize(image: Image.Image, directory: Path | None = None) -> tuple[str, float]:
@@ -34,10 +49,14 @@ def recognize(image: Image.Image, directory: Path | None = None) -> tuple[str, f
 
 
 def image_from_bytes(data: bytes) -> Image.Image:
-    image = Image.open(BytesIO(data))
-    if image.width * image.height > MAX_IMAGE_PIXELS:
-        image.close()
-        raise OCRLimitError("OCR image exceeds pixel limit")
-    # Detach from the source stream and normalize the modes accepted by Tesseract.
-    with image:
-        return image.convert("RGB")
+    try:
+        # Explicit decoders avoid vector plugins that require external rendering programs.
+        with Image.open(BytesIO(data), formats=RASTER_FORMATS) as image:
+            if image.width * image.height > MAX_IMAGE_PIXELS:
+                raise OCRLimitError("OCR image exceeds pixel limit")
+            # Detach from the source stream and normalize the modes accepted by Tesseract.
+            return image.convert("RGB")
+    except Image.DecompressionBombError:
+        raise OCRLimitError("OCR image exceeds pixel limit") from None
+    except (OSError, ValueError):
+        raise UnsupportedImageError("Image cannot be decoded for OCR") from None

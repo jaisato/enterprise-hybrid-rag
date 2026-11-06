@@ -2,6 +2,7 @@ import hashlib
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZIP_DEFLATED, ZipFile
 
 import pytest
 from docx import Document
@@ -11,7 +12,7 @@ from enterprise_hybrid_rag.assets import Artifact, provision
 from enterprise_hybrid_rag.extraction import ExtractionError, extract
 from enterprise_hybrid_rag.ingestion_models import DOCX, PDF, Locator
 from enterprise_hybrid_rag.worker import parse_isolated
-from tests.document_factory import pdf_bytes, scanned_image, scanned_pdf
+from tests.document_factory import docx_bytes, metafile_bytes, pdf_bytes, scanned_image, scanned_pdf
 
 
 def test_scanned_pdf_uses_local_spanish_english_ocr_and_preserves_page() -> None:
@@ -53,6 +54,41 @@ def test_docx_embedded_scan_retains_paragraph_and_image_reference() -> None:
     chunks = [chunk for chunk in result.chunks if chunk.locator.method == "ocr"]
     assert chunks and "vacaciones" in chunks[0].content.lower()
     assert chunks[0].locator.paragraph == 2 and chunks[0].locator.image == 1
+
+
+@pytest.mark.parametrize("media", ["image/x-emf", "image/x-wmf", "image/svg+xml", "image/png"])
+def test_unsupported_or_undecodable_docx_illustration_preserves_native_content(media: str) -> None:
+    native = docx_bytes()
+    document = Document(BytesIO(native))
+    raster = BytesIO()
+    with scanned_image() as image:
+        image.save(raster, format="PNG")
+    raster.seek(0)
+    document.add_picture(raster)
+    original, replaced = BytesIO(), BytesIO()
+    document.save(original)
+    # OPC image parts are opaque to the native DOCX reader. Replace the picture with
+    # a non-raster illustration, including a mismatched raster MIME to check byte decoding.
+    with ZipFile(original) as source, ZipFile(replaced, "w", compression=ZIP_DEFLATED) as target:
+        for item in source.infolist():
+            value = source.read(item)
+            if item.filename == "[Content_Types].xml":
+                value = value.replace(b"image/png", media.encode())
+            if item.filename.startswith("word/media/"):
+                value = (
+                    b'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"/>'
+                    if media == "image/svg+xml"
+                    else metafile_bytes(enhanced=media != "image/x-wmf")
+                )
+            target.writestr(item.filename, value)
+    with patch.object(extraction, "recognize", side_effect=AssertionError("unsupported image")):
+        assert extract(replaced.getvalue(), DOCX) == extract(native, DOCX)
+
+
+def test_decoder_decompression_limit_is_not_treated_as_an_optional_illustration() -> None:
+    with patch.object(ocr.Image, "open", side_effect=ocr.Image.DecompressionBombError):
+        with pytest.raises(ocr.OCRLimitError):
+            ocr.image_from_bytes(b"large image")
 
 
 def test_missing_ocr_assets_fail_without_native_error_details(tmp_path: Path) -> None:

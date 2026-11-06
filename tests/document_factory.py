@@ -1,6 +1,7 @@
 """Small, deterministic synthetic documents; no external files or model access."""
 
 from io import BytesIO
+from struct import pack, unpack
 
 from docx import Document
 from PIL import Image, ImageDraw, ImageFont
@@ -65,3 +66,45 @@ def scanned_pdf() -> bytes:
     with scanned_image() as image:
         image.save(output, format="PDF", resolution=150)
     return output.getvalue()
+
+
+def metafile_bytes(*, enhanced: bool) -> bytes:
+    """Minimal empty Windows vector illustrations with a header and end-of-file record."""
+    if enhanced:
+        header = pack(
+            "<II4i4iIIIIHHIII2i2i",
+            1,
+            88,
+            0,
+            0,
+            20,
+            20,
+            0,
+            0,
+            529,
+            529,
+            0x464D4520,
+            0x10000,
+            108,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1920,
+            1080,
+            508,
+            285,
+        )
+        return header + pack("<IIIII", 14, 20, 0, 16, 20)
+    placeable = pack("<IH4hHI", 0x9AC6CDD7, 0, 0, 0, 20, 20, 1440, 0)
+    checksum = 0
+    for word in unpack("<10H", placeable):
+        checksum ^= word
+    return (
+        placeable
+        + pack("<H", checksum)
+        + pack("<HHHIHIH", 1, 9, 0x300, 12, 0, 3, 0)
+        + pack("<IH", 3, 0)
+    )

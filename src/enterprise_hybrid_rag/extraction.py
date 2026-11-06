@@ -35,8 +35,10 @@ from enterprise_hybrid_rag.ingestion_models import (
 from enterprise_hybrid_rag.ocr import (
     MAX_IMAGE_PIXELS,
     MAX_OCR_IMAGES,
+    RASTER_MEDIA_TYPES,
     OCRError,
     OCRLimitError,
+    UnsupportedImageError,
     image_from_bytes,
     recognize,
 )
@@ -147,9 +149,15 @@ def extract_docx(data: bytes, builder: ChunkBuilder) -> None:
             )
             for index, relationship in enumerate(block._p.xpath(".//a:blip/@r:embed"), 1):
                 part = document.part.related_parts[relationship]
-                if part.content_type.startswith("image/"):
+                if part.content_type in RASTER_MEDIA_TYPES:
                     builder.reserve_ocr()
-                    with image_from_bytes(part.blob) as image:
+                    try:
+                        decoded = image_from_bytes(part.blob)
+                    except UnsupportedImageError:
+                        # Decorative/vector/corrupt illustrations must not discard native text.
+                        # Resource limits and failures of the OCR engine still propagate.
+                        continue
+                    with decoded as image:
                         content, confidence = recognize(image)
                     builder.add(
                         content,

@@ -4,9 +4,11 @@ Fecha: 2026-11-06. Rama: `phase/04-hybrid-retrieval`, basada en `main` después 
 
 ## Calidad y aislamiento
 
-`make check`: **233 pruebas y 98,43 % de cobertura**, incluyendo ramas; Ruff, formato y mypy estricto correctos. PostgreSQL/pgvector efímero. Se comprueban OCR real en PDF e imágenes DOCX, publicación atómica, reintentos, modelo/pooling, BM25 con cálculo manual, RRF, variantes de búsqueda, versiones activas y espacios de embeddings. El conjunto cubre lectura SQL directa, permisos por documento, revocación, actor con acceso a dos empresas y ausencia de efectos de documentos ocultos en las puntuaciones. Suite repetida con SQLAlchemy 2.1.6 tras integrar las actualizaciones de `main`.
+`make check`: **238 pruebas y 98,50 % de cobertura**, incluyendo ramas; Ruff, formato y mypy estricto correctos. PostgreSQL/pgvector efímero. Se comprueban OCR real en PDF e imágenes DOCX, publicación atómica, reintentos, modelo/pooling, BM25 con cálculo manual, RRF, variantes de búsqueda, versiones activas y espacios de embeddings. El conjunto cubre lectura SQL directa, permisos por documento, revocación, actor con acceso a dos empresas y ausencia de efectos de documentos ocultos en las puntuaciones. Suite repetida con SQLAlchemy 2.1.6 tras integrar las actualizaciones de `main`.
 
 La revisión automática detectó que NFKD puede expandir un fragmento válido por encima de 1.200 palabras. Se eliminó ese máximo incorrecto en `token_count`; los límites de entrada siguen acotando la extracción. La regresión verifica un fragmento de 800 caracteres que produce 1.600 palabras y confirma que otro tenant se indexa en el mismo lote sin bloqueos.
+
+También se corrigió la compatibilidad de DOCX con ilustraciones EMF/WMF/SVG: las imágenes no compatibles o no decodificables se omiten sin descartar párrafos y tablas nativos. Las regresiones cubren estos formatos, MIME incoherente y conservación de los límites de descompresión. El OCR raster válido continúa funcionando.
 
 La batería determinista utiliza un adaptador semántico de prueba; no se presenta como validación de calidad del modelo. El smoke Docker usa los pesos ONNX reales fijados, y comprueba OCR, las tres modalidades de búsqueda y referencias con permisos a través de HTTP.
 

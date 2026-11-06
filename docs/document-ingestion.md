@@ -84,6 +84,8 @@ El parser `pdfplumber-docx-ocr-v2` usa PDFium para rasterizar hasta 200 DPI y Te
 
 Se admiten hasta 20 páginas/imágenes OCR por documento y 12 millones de píxeles por imagen, además del límite total de tiempo, CPU, memoria y caracteres del parser. Si faltan modelos, el trabajo falla con un código sanitizado. El locator incluye `method=ocr`, confianza media de Tesseract, página o párrafo/imagen y coordenadas de página PDF. Los locators previos siguen siendo válidos como `method=native`.
 
+En DOCX, OCR admite imágenes PNG, JPEG, TIFF, BMP, GIF y WebP decodificables localmente. Se omiten ilustraciones vectoriales como EMF/WMF/SVG y las imágenes que no puedan decodificarse, conservando párrafos y tablas nativos. No se invocan programas externos para convertirlas ni se inventa contenido OCR. Si el documento solo contiene imágenes no compatibles, queda en `no_extractable_text`. Los límites de píxeles y los fallos del motor OCR siguen produciendo error; no se ocultan como imágenes opcionales.
+
 OCR reconoce texto, no reconstruye automáticamente celdas de tablas escaneadas. Manuscritos, inclinaciones, baja resolución o imágenes combinadas con abundante texto nativo pueden requerir preprocesamiento o revisión. La confianza es un indicador del motor, no una garantía de exactitud. Las versiones previamente fallidas deben subirse de nuevo con otra clave para aplicar el nuevo parser.
 
 ## Migración
