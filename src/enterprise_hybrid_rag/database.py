@@ -3,7 +3,8 @@
 from typing import Protocol
 
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import create_async_engine
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
 
 from enterprise_hybrid_rag.config import Settings
 
@@ -22,12 +23,33 @@ class Database:
             pool_size=5,
             max_overflow=5,
             pool_timeout=settings.database_timeout_seconds,
-            connect_args={"timeout": settings.database_timeout_seconds},
+            hide_parameters=True,
+            connect_args={
+                "timeout": settings.database_timeout_seconds,
+                "server_settings": {
+                    "statement_timeout": str(max(1, int(settings.database_timeout_seconds * 1000)))
+                },
+            },
         )
 
     async def check(self) -> None:
         async with self.engine.connect() as connection:
-            await connection.execute(text("SELECT 1"))
+            await self.verify_runtime_role(connection)
+            await connection.execute(text("SELECT id FROM rag.documents LIMIT 0"))
+            if not await connection.scalar(text("SELECT version_num FROM public.alembic_version")):
+                raise SQLAlchemyError("Missing database migration")
+
+    @staticmethod
+    async def verify_runtime_role(connection: AsyncConnection) -> None:
+        safe_role = await connection.scalar(
+            text(
+                "SELECT rolname = 'rag_app' AND NOT rolsuper AND NOT rolbypassrls "
+                "AND NOT pg_has_role(current_user, 'rag_migrator', 'MEMBER') "
+                "FROM pg_roles WHERE rolname = current_user"
+            )
+        )
+        if not safe_role:
+            raise SQLAlchemyError("Unsafe application database role")
 
     async def close(self) -> None:
         await self.engine.dispose()

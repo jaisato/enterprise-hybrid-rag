@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 1 — base reproducible.** Esta entrega implementa la API de salud, PostgreSQL con pgvector, Docker nativo en WSL2, tests y CI. La ingesta, autenticación, búsqueda, generación y producción pertenecen a las siguientes fases; todavía no están disponibles.
+**Estado: fase 2 — identidad y permisos.** API con tokens Bearer revocables, RBAC por empresa y documento, aislamiento RLS, migraciones, credenciales de base separadas y eventos de acceso protegidos. Docker nativo en WSL2, tests y CI verifican la entrega. La ingesta, búsqueda, generación e interfaz pertenecen a las siguientes fases.
 
 ## Arranque local
 
@@ -19,7 +19,9 @@ make smoke
 - `GET /health/live`: proceso activo, sin consultar dependencias.
 - `GET /health/ready`: comprueba PostgreSQL; devuelve `503` si no está disponible.
 
-Las credenciales de `.env.example` son exclusivamente locales. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
+Compose provisiona los roles y aplica las migraciones antes de iniciar la API. `make smoke` verifica salud y autorización HTTP con identidades temporales y elimina sus datos al terminar. Para crear tu propia demo: `uv run --locked rag-admin demo --output demo.token.json`; consulta [identidad, roles y administración](docs/access-control.md).
+
+`make bootstrap` genera contraseñas locales aleatorias en `.env` con permisos `600`, completa las variables nuevas y conserva los valores existentes. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
 
 ## Calidad
 

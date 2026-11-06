@@ -9,8 +9,11 @@ for command_name in uv docker make; do
 done
 docker compose version >/dev/null
 docker info >/dev/null
-if [[ ! -e .env ]]; then
-    (umask 077; set -o noclobber; cat .env.example > .env)
-fi
 uv sync --locked
+uv run --locked python - <<'PY'
+from pathlib import Path
+from enterprise_hybrid_rag.local_config import configure_local_environment
+
+configure_local_environment(Path(".env.example"), Path(".env"))
+PY
 printf 'Ready. Run make dev to start the API and PostgreSQL.\n'

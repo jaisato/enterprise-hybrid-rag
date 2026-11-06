@@ -20,3 +20,4 @@ build/
 .codex/
 .aws/
 data/
+*.token.json

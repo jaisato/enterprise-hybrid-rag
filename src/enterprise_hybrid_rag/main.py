@@ -11,6 +11,7 @@ from fastapi import FastAPI, Request, Response
 from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
+from enterprise_hybrid_rag.access import router as access_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
 
@@ -48,6 +49,7 @@ def create_app(
         redoc_url=None,
         openapi_url="/openapi.json" if config.app_env == "development" else None,
     )
+    app.include_router(access_router)
 
     @app.get("/health/live", tags=["health"])
     async def liveness() -> Liveness:

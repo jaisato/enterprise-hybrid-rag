@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
+from sqlalchemy.ext.asyncio import AsyncConnection
 
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database
@@ -34,6 +35,27 @@ def test_unreachable_database_is_unready_but_alive(settings: Settings) -> None:
     with TestClient(create_app(settings)) as client:
         assert client.get("/health/ready").status_code == 503
         assert client.get("/health/live").status_code == 200
+
+
+async def test_missing_migration_version_is_unready_and_recovers(
+    integration_url: str, owner: AsyncConnection
+) -> None:
+    revision = await owner.scalar(text("SELECT version_num FROM public.alembic_version"))
+    assert revision is not None
+    await owner.execute(text("DELETE FROM public.alembic_version"))
+    await owner.commit()
+    config = Settings(_env_file=None, database_url=integration_url, app_env="test")
+    with TestClient(create_app(config)) as client:
+        try:
+            assert client.get("/health/ready").status_code == 503
+            assert client.get("/health/live").status_code == 200
+        finally:
+            async with owner.begin():
+                await owner.execute(
+                    text("INSERT INTO public.alembic_version (version_num) VALUES (:revision)"),
+                    {"revision": revision},
+                )
+        assert client.get("/health/ready").status_code == 200
 
 
 @pytest.mark.parametrize("invalid_field", ["password", "database"])

@@ -5,9 +5,11 @@ description = "Permission-aware hybrid retrieval with verifiable answers and aud
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.14,<2",
     "asyncpg>=0.30,<1",
-    "fastapi>=0.115,<1",
+    "fastapi>=0.121,<1",
     "pydantic-settings>=2.7,<3",
+    "python-dotenv>=1.2,<2",
     "sqlalchemy[asyncio]>=2.0,<2.1",
     "uvicorn>=0.34,<1",
 ]
@@ -21,6 +23,10 @@ dev = [
     "pytest-cov>=6,<8",
     "ruff>=0.9,<1",
 ]
+
+[project.scripts]
+rag-migrate = "enterprise_hybrid_rag.migrate:main"
+rag-admin = "enterprise_hybrid_rag.admin:main"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
@@ -49,8 +55,9 @@ addopts = "--strict-markers --strict-config"
 markers = ["integration: requires the dedicated PostgreSQL test container"]
 
 [tool.coverage.run]
-source = ["enterprise_hybrid_rag"]
+source = ["src/enterprise_hybrid_rag"]
 branch = true
+concurrency = ["thread", "greenlet"]
 
 [tool.coverage.report]
 fail_under = 90
