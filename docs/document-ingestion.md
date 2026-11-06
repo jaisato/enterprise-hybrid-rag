@@ -56,7 +56,7 @@ Compose inicia `rag-worker`; en el host puede ejecutarse `make worker` o `uv run
 - `WORKER_POLL_SECONDS` controla la espera sin trabajo, por defecto 2 segundos. Los fallos transitorios de base se registran sin detalles sensibles y el worker sigue sondeando; los trabajos reclamados conservan su lease hasta recuperación.
 - `rag-worker --healthcheck` verifica una marca local actualizada tras cada sondeo o intento completado. Si no hay progreso durante 120 segundos, falla. Los errores de base no renuevan la marca; Compose usa esta comprobación para esperar el arranque también en versiones que exigen healthchecks explícitos.
 
-Los límites del subproceso y contenedor reducen consumo; no constituyen una sandbox que impida syscalls o conexiones de red. Los parsers usados no descargan referencias externas. No se ejecutan macros, OCR ni instrucciones contenidas en documentos.
+Los límites del subproceso y contenedor reducen consumo; no constituyen una sandbox que impida syscalls o conexiones de red. Los parsers usados no descargan referencias externas. No se ejecutan macros ni instrucciones contenidas en documentos. El OCR se ejecuta localmente dentro del mismo subproceso limitado.
 
 ## Permisos y auditoría
 
@@ -71,12 +71,20 @@ Se registran las subidas y lecturas autorizadas y las denegaciones de acceso med
 ## Formatos y límites
 
 - Máximo 10 MiB por original; cuerpo HTTP limitado a 10 MiB más 64 KiB para multipart, también sin `Content-Length`.
-- PDF: máximo 200 páginas. Se extrae texto digital y tablas con líneas detectables por `pdfplumber`. No hay OCR; un PDF totalmente escaneado o vacío produce `no_extractable_text`. Páginas solo de imagen no aportan texto. Columnas complejas, tablas sin líneas, fuentes inusuales y orden de lectura pueden requerir ajustes futuros.
-- DOCX: párrafos, encabezados y tablas del cuerpo en orden. No se extraen encabezados/pies de página, comentarios, notas al pie, cuadros de texto ni contenido de revisiones. Las tablas anidadas se rechazan explícitamente para no perderlas silenciosamente.
+- PDF: máximo 200 páginas. Se extrae texto digital y tablas con líneas detectables por `pdfplumber`. Las páginas con imágenes y menos de 40 caracteres de texto nativo pasan por OCR local en español e inglés; su texto se incorpora una sola vez. Una página vacía no dispara OCR. Columnas complejas, tablas sin líneas, fuentes inusuales y orden de lectura pueden requerir ajustes futuros.
+- DOCX: párrafos, encabezados y tablas del cuerpo en orden, más OCR de imágenes incrustadas en párrafos del cuerpo. No se extraen encabezados/pies de página, comentarios, notas al pie, cuadros de texto ni contenido de revisiones. Las tablas anidadas se rechazan explícitamente para no perderlas silenciosamente.
 - ZIP DOCX: hasta 2000 entradas y 50 MiB descomprimidos declarados; límite de compresión 200:1 por entrada. Se rechazan entradas duplicadas, rutas inseguras, XML con declaraciones DTD/ENTITY y macros.
 - Máximo 1 millón de caracteres normalizados y 2000 fragmentos por versión. Los documentos cifrados se rechazan; no hay API de contraseñas.
 
 PDF/DOCX malformados pueden superar la validación superficial de subida y quedar en `failed` tras la validación del worker. Los códigos públicos son `invalid_document`, `encrypted_document`, `no_extractable_text`, `document_limit`, `parser_timeout`, `parser_failed` o `lease_expired`.
+
+## OCR local
+
+El parser `pdfplumber-docx-ocr-v2` usa PDFium para rasterizar hasta 200 DPI y Tesseract mediante `tesserocr`, con `tessdata_fast` 4.1.0 en `spa+eng`. Los modelos y su licencia se descargan explícitamente con `rag-assets` durante bootstrap/build y se verifican por SHA-256. `RAG_MODEL_DIR` permite elegir su directorio; no hay descargas ni envío de documentos durante la extracción. Las wheels bloqueadas incluyen la biblioteca nativa, por lo que no se necesita instalar Tesseract globalmente con sudo.
+
+Se admiten hasta 20 páginas/imágenes OCR por documento y 12 millones de píxeles por imagen, además del límite total de tiempo, CPU, memoria y caracteres del parser. Si faltan modelos, el trabajo falla con un código sanitizado. El locator incluye `method=ocr`, confianza media de Tesseract, página o párrafo/imagen y coordenadas de página PDF. Los locators previos siguen siendo válidos como `method=native`.
+
+OCR reconoce texto, no reconstruye automáticamente celdas de tablas escaneadas. Manuscritos, inclinaciones, baja resolución o imágenes combinadas con abundante texto nativo pueden requerir preprocesamiento o revisión. La confianza es un indicador del motor, no una garantía de exactitud. Las versiones previamente fallidas deben subirse de nuevo con otra clave para aplicar el nuevo parser.
 
 ## Migración
 

@@ -3,6 +3,7 @@
 from io import BytesIO
 
 from docx import Document
+from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -41,4 +42,26 @@ def pdf_bytes(*, blank: bool = False, password: str | None = None, pages: int = 
             pdf.drawString(50, 600, "Referencia: sección 2 del manual.")
         pdf.showPage()
     pdf.save()
+    return output.getvalue()
+
+
+def scanned_image() -> Image.Image:
+    image = Image.new("RGB", (1400, 1800), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=48)
+    for index, line in enumerate(
+        (
+            "MANUAL DE EMPRESA",
+            "Vacaciones: veinte dias al ano.",
+            "Remote work policy: two days per week.",
+        )
+    ):
+        draw.text((90, 180 + index * 100), line, font=font, fill="black")
+    return image
+
+
+def scanned_pdf() -> bytes:
+    output = BytesIO()
+    with scanned_image() as image:
+        image.save(output, format="PDF", resolution=150)
     return output.getvalue()

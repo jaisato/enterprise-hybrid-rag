@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 3 — ingesta documental.** Subida de PDF/DOCX, versiones, extracción de texto y tablas, fragmentos con referencias al origen y worker con reintentos. Los tokens Bearer, roles y políticas RLS protegen también versiones, originales y fragmentos. Docker nativo en WSL2, tests y CI verifican la entrega. La búsqueda, generación e interfaz pertenecen a las siguientes fases.
+**Estado: ingesta documental con OCR; fase 4 en desarrollo.** Subida de PDF/DOCX, OCR local en español e inglés, versiones, extracción de texto y tablas, fragmentos con referencias al origen y worker con reintentos. Los tokens Bearer, roles y políticas RLS protegen también versiones, originales y fragmentos. Docker nativo en WSL2, tests y CI verifican la entrega.
 
 ## Arranque local
 

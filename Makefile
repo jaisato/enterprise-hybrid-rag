@@ -30,12 +30,14 @@ typecheck:
 	uv run --locked mypy src
 
 test:
+	uv run --locked rag-assets
 	uv run --locked pytest -m 'not integration'
 
 test-integration:
 	bash scripts/test-integration.sh -m integration
 
 coverage:
+	uv run --locked rag-assets
 	bash scripts/test-integration.sh --cov --cov-report=term-missing --cov-report=xml
 
 check: lint typecheck coverage

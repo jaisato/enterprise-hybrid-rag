@@ -20,6 +20,7 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 - [x] Ingesta PDF/DOCX, tablas, referencias, metadatos y permisos; worker con trabajos idempotentes.
 - [x] Probar fallos, reintentos, versionado y consistencia de fragmentos.
+- [x] Ampliación solicitada: OCR local español/inglés en PDF escaneado e imágenes DOCX, con procedencia y límites de recursos.
 
 ## Fase 4 — Búsqueda híbrida (`phase/04-hybrid-retrieval`)
 
@@ -58,4 +59,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) y [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5) están fusionadas. La fase 3 está implementada y validada en la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6); revisarla y fusionarla antes de comenzar la fase 4 de búsqueda híbrida. Consulta [la ingesta y sus límites](document-ingestion.md) y [la validación de la fase 3](validation-phase-03.md). El despliegue público corresponde a la fase 9.
+Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). La ampliación OCR está implementada y validada; se entrega como primer commit de `phase/04-hybrid-retrieval`, seguida por la búsqueda híbrida solicitada. La fase 4 está en desarrollo. El despliegue público corresponde a la fase 9.

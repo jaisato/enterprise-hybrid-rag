@@ -30,7 +30,12 @@ async def test_worker_rejects_crashed_or_invalid_parser_output(
     monkeypatch.setattr(asyncio, "create_subprocess_exec", spawn)
     with pytest.raises(ExtractionError, match="parser_failed"):
         await worker.parse_isolated(b"%PDF-test", PDF, 1)
-    assert set(spawn.call_args.kwargs["env"]) == {"PATH", "LANG"}
+    assert set(spawn.call_args.kwargs["env"]) == {
+        "PATH",
+        "LANG",
+        "OMP_THREAD_LIMIT",
+        "RAG_MODEL_DIR",
+    }
     assert spawn.call_args.kwargs["stderr"] == asyncio.subprocess.DEVNULL
 
 

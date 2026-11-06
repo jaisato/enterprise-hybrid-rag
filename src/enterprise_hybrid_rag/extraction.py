@@ -1,15 +1,18 @@
 """Offline PDF/DOCX parsing. The worker runs this module in a resource-limited child."""
 
 import json
+import math
 import re
 import resource
 import sys
 import unicodedata
+from contextlib import closing
 from io import BytesIO
 from typing import Any, Literal
 from zipfile import BadZipFile, ZipFile
 
 import pdfplumber
+import pypdfium2 as pdfium  # type: ignore[import-untyped]
 from docx import Document
 from docx.table import Table
 from docx.text.paragraph import Paragraph
@@ -28,6 +31,14 @@ from enterprise_hybrid_rag.ingestion_models import (
     ExtractedChunk,
     Extraction,
     Locator,
+)
+from enterprise_hybrid_rag.ocr import (
+    MAX_IMAGE_PIXELS,
+    MAX_OCR_IMAGES,
+    OCRError,
+    OCRLimitError,
+    image_from_bytes,
+    recognize,
 )
 
 
@@ -48,6 +59,12 @@ class ChunkBuilder:
     def __init__(self) -> None:
         self.chunks: list[ExtractedChunk] = []
         self.characters = 0
+        self.ocr_images = 0
+
+    def reserve_ocr(self) -> None:
+        self.ocr_images += 1
+        if self.ocr_images > MAX_OCR_IMAGES:
+            raise ExtractionError("document_limit")
 
     def add(self, content: str, locator: Locator, kind: Literal["text", "table"] = "text") -> None:
         content = normalize(content)
@@ -128,6 +145,23 @@ def extract_docx(data: bytes, builder: ChunkBuilder) -> None:
             builder.add(
                 block.text, Locator(format="docx", paragraph=paragraph_number, section=section)
             )
+            for index, relationship in enumerate(block._p.xpath(".//a:blip/@r:embed"), 1):
+                part = document.part.related_parts[relationship]
+                if part.content_type.startswith("image/"):
+                    builder.reserve_ocr()
+                    with image_from_bytes(part.blob) as image:
+                        content, confidence = recognize(image)
+                    builder.add(
+                        content,
+                        Locator(
+                            format="docx",
+                            paragraph=paragraph_number,
+                            section=section,
+                            image=index,
+                            method="ocr",
+                            confidence=confidence,
+                        ),
+                    )
         elif isinstance(block, Table):
             table_number += 1
             # Nested tables are refused explicitly instead of silently losing their content.
@@ -146,6 +180,32 @@ def extract_pdf(data: bytes, builder: ChunkBuilder) -> None:
         if len(document.pages) > 200:
             raise ExtractionError("document_limit")
         for page_number, page in enumerate(document.pages, 1):
+            # Retain native text when present. Image pages with only a tiny text header use OCR
+            # once for the whole page, avoiding duplicate native/OCR content.
+            native = page.extract_text() or ""
+            if page.images and len(normalize(native)) < 40:
+                builder.reserve_ocr()
+                with pdfium.PdfDocument(data) as rendered:
+                    with closing(rendered[page_number - 1]) as pdf_page:
+                        width, height = pdf_page.get_size()
+                        scale = min(200 / 72, math.sqrt(MAX_IMAGE_PIXELS / (width * height)))
+                        if scale < 1:
+                            raise ExtractionError("document_limit")
+                        with closing(pdf_page.render(scale=scale)) as bitmap:
+                            with bitmap.to_pil() as image:
+                                content, confidence = recognize(image)
+                builder.add(
+                    content,
+                    Locator(
+                        format="pdf",
+                        page=page_number,
+                        method="ocr",
+                        confidence=confidence,
+                        bbox=(0, 0, float(page.width), float(page.height)),
+                    ),
+                )
+                page.close()
+                continue
             tables = page.find_tables()
             boxes = [table.bbox for table in tables]
 
@@ -181,6 +241,10 @@ def extract(data: bytes, media_type: str) -> Extraction:
             raise ExtractionError("invalid_document")
     except ExtractionError:
         raise
+    except OCRLimitError:
+        raise ExtractionError("document_limit") from None
+    except OCRError:
+        raise ExtractionError("parser_failed") from None
     except PDFPasswordIncorrect:
         raise ExtractionError("encrypted_document") from None
     except PdfminerException as error:

@@ -18,7 +18,7 @@ from enterprise_hybrid_rag.config import WorkerSettings
 from enterprise_hybrid_rag.extraction import extract
 from enterprise_hybrid_rag.ingestion_models import DOCX, MAX_UPLOAD_BYTES, PDF
 from enterprise_hybrid_rag.tokens import token_digest
-from tests.document_factory import docx_bytes, pdf_bytes
+from tests.document_factory import docx_bytes, pdf_bytes, scanned_pdf
 from tests.integration.test_access import authorization
 
 pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("worker_engine")]
@@ -87,6 +87,32 @@ async def test_real_upload_worker_and_authorized_chunk_reads(
     assert client.get(base, headers=headers).json()["active_version"] == 1
     assert len(client.get(base + "/chunks?limit=1&offset=1", headers=headers).json()) == 1
     assert client.get(base + "/versions", headers=headers).json() == [info]
+
+
+async def test_scanned_upload_publishes_ocr_with_the_same_document_permissions(
+    client: TestClient,
+    auth_data: dict[str, Any],
+    worker_engine: AsyncEngine,
+    worker_url: str,
+) -> None:
+    response = upload(
+        client,
+        auth_data,
+        name="admin",
+        role="admin",
+        filename="scan.pdf",
+        media=PDF,
+        source=scanned_pdf(),
+    )
+    assert response.status_code == 202
+    assert await worker.run_once(
+        worker_engine, WorkerSettings(_env_file=None, worker_database_url=worker_url)
+    )
+    path = route(auth_data, response.json()["document_id"]) + "/chunks"
+    chunks = client.get(path, headers=authorization(auth_data, "admin")).json()
+    assert "vacaciones" in " ".join(chunk["content"] for chunk in chunks).lower()
+    assert all(chunk["locator"]["method"] == "ocr" for chunk in chunks)
+    assert client.get(path, headers=authorization(auth_data, "viewer")).status_code == 404
 
 
 @pytest.mark.parametrize(
