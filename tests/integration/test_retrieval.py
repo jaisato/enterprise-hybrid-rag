@@ -112,6 +112,30 @@ async def test_hidden_index_backlog_and_content_cannot_change_visible_scores(
     assert query(client, auth_data).json() == before
 
 
+async def test_unicode_expansion_cannot_block_indexing_other_tenants(
+    client: TestClient,
+    auth_data: dict[str, Any],
+    worker_engine: AsyncEngine,
+    model: FakeEmbedder,
+) -> None:
+    # U+FDFA expands to four space-separated words under NFKD. Character limits
+    # before normalization cannot be used as upper bounds for resulting token counts.
+    await publish(client, auth_data, worker_engine, "ﷺ " * 400)
+    other_data = auth_data | {
+        "tenant_id": auth_data["other_tenant_id"],
+        "accounts": auth_data["accounts"] | {"admin": auth_data["accounts"]["outsider"]},
+    }
+    await publish(client, other_data, worker_engine, "vacaciones de otra empresa")
+    assert await indexer.run_once(worker_engine, model) == 2
+    assert await indexer.run_once(worker_engine, model) == 0
+    assert query(client, auth_data).status_code == 200
+    assert query(client, other_data, "admin").status_code == 200
+    async with worker_engine.connect() as connection:
+        assert (
+            await connection.scalar(text("SELECT max(token_count) FROM rag.chunk_features")) == 1600
+        )
+
+
 async def test_tenant_filter_applies_even_when_actor_can_read_both_tenants(
     client: TestClient,
     auth_data: dict[str, Any],

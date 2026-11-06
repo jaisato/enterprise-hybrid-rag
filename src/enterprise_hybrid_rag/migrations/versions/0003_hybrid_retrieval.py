@@ -15,7 +15,7 @@ def upgrade() -> None:
         content_sha256 bytea NOT NULL CHECK (octet_length(content_sha256) = 32),
         embedding public.vector(384) NOT NULL CHECK (public.vector_norm(embedding) > 0),
         term_counts jsonb NOT NULL CHECK (jsonb_typeof(term_counts) = 'object'),
-        token_count integer NOT NULL CHECK (token_count BETWEEN 0 AND 1200),
+        token_count integer NOT NULL CHECK (token_count >= 0),
         PRIMARY KEY (chunk_id, model_id)
     )""")
     op.execute("ALTER TABLE rag.chunk_features ENABLE ROW LEVEL SECURITY")
