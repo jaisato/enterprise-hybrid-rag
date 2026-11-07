@@ -40,6 +40,7 @@ class AuditDetails(BaseModel):
     llm_model: str | None = Field(default=None, max_length=128)
     sources: list[SourceVersion] | None = Field(default=None, max_length=8)
     usage: Usage | None = None
+    llm_attempted: bool | None = None
     status: Literal["answered", "abstained", "failed", "cancelled", "rejected"] | None = None
     reason: (
         Literal[

@@ -35,6 +35,7 @@ Action = Literal[
     "search.query",
     "answers.request",
     "answers.complete",
+    "observability.read",
 ]
 
 

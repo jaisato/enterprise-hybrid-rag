@@ -20,6 +20,7 @@ from enterprise_hybrid_rag.embeddings import Embedder, LocalEmbedder
 from enterprise_hybrid_rag.ingestion_api import BodyLimitMiddleware
 from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
 from enterprise_hybrid_rag.llm import ChatGenerator, Generator
+from enterprise_hybrid_rag.observability_api import router as observability_router
 from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
 from enterprise_hybrid_rag.telemetry import CorrelationMiddleware, configure_logging
@@ -79,6 +80,7 @@ def create_app(
     app.include_router(retrieval_router)
     app.include_router(answers_router)
     app.include_router(streaming_router)
+    app.include_router(observability_router)
     app.add_middleware(BodyLimitMiddleware)
     app.add_middleware(CorrelationMiddleware)
 

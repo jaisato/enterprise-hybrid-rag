@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { ApiClient, errorMessage } from "./api";
 import { Library } from "./Library";
 import { Chat } from "./Chat";
+import { Activity } from "./Activity";
 import type { Identity } from "./types";
 import { roleLabel } from "./types";
 interface Session {
@@ -11,7 +12,9 @@ interface Session {
 }
 export default function App() {
     const [session, setSession] = useState<Session | null>(null);
-    const [view, setView] = useState<"library" | "chat">("library");
+    const [view, setView] = useState<"library" | "chat" | "activity">(
+        "library",
+    );
     const [tenant, setTenant] = useState("");
     const [token, setToken] = useState("");
     const [error, setError] = useState("");
@@ -150,6 +153,18 @@ export default function App() {
                     >
                         <span aria-hidden="true">✳</span> <span>Consultas</span>
                     </button>
+                    {space?.role === "admin" && (
+                        <button
+                            className={`nav-item ${view === "activity" ? "active" : ""}`}
+                            aria-current={
+                                view === "activity" ? "page" : undefined
+                            }
+                            onClick={() => setView("activity")}
+                        >
+                            <span aria-hidden="true">◷</span>{" "}
+                            <span>Actividad</span>
+                        </button>
+                    )}
                 </nav>
                 <div className="sidebar-bottom">
                     <span className="security-dot" /> Acceso según tus permisos
@@ -162,7 +177,10 @@ export default function App() {
                         <select
                             aria-label="Espacio"
                             value={tenant}
-                            onChange={(e) => setTenant(e.target.value)}
+                            onChange={(e) => {
+                                setTenant(e.target.value);
+                                setView("library");
+                            }}
                         >
                             {session.identity.memberships.map((m) => (
                                 <option value={m.tenant_id} key={m.tenant_id}>
@@ -191,7 +209,9 @@ export default function App() {
                     key={`${session.identity.user_id}:${tenant}`}
                 >
                     {space ? (
-                        view === "library" ? (
+                        view === "activity" && space.role === "admin" ? (
+                            <Activity api={session.api} space={space} />
+                        ) : view !== "chat" ? (
                             <Library api={session.api} space={space} />
                         ) : (
                             <Chat api={session.api} space={space} />

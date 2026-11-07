@@ -1056,3 +1056,123 @@ dialog::backdrop {
         font-size: 27px;
     }
 }
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.metric {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.metric span {
+    color: var(--muted);
+    font-size: 13px;
+}
+.metric strong {
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+.activity-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+.activity-summary h2,
+.activity-log h2 {
+    font-size: 18px;
+}
+.activity-summary p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+.activity-log .panel-heading {
+    padding: 24px 28px 0;
+}
+.event-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.event-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding: 20px 28px;
+}
+.event-list time {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+.event-list .badge {
+    align-self: start;
+}
+.event-list details {
+    grid-column: 1 / -1;
+    font-size: 13px;
+}
+.event-list summary {
+    cursor: pointer;
+    color: var(--muted);
+}
+.event-list p {
+    overflow-wrap: anywhere;
+}
+.badge.denied {
+    background: #f7e7df;
+    color: #8b442c;
+}
+.load-events {
+    margin: 16px 28px 28px;
+}
+@media (max-width: 900px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .activity-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+@media (max-width: 600px) {
+    .sidebar nav {
+        flex-wrap: wrap;
+    }
+    .metric {
+        padding: 18px;
+    }
+    .metric strong {
+        font-size: 28px;
+    }
+    .event-list li {
+        padding: 20px;
+    }
+}
+@media (max-width: 600px) {
+    .sidebar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .account small {
+        white-space: nowrap;
+        font-size: 11px;
+    }
+    .space-picker {
+        min-width: 0;
+    }
+    .space-picker select {
+        max-width: 160px;
+    }
+    .activity-log .panel-heading {
+        display: block;
+    }
+}

@@ -7,13 +7,14 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Annotated, Literal, cast
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import anyio
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import text
 
+from enterprise_hybrid_rag import usage
 from enterprise_hybrid_rag.access import AccessContext, Role, access_context, bearer
 from enterprise_hybrid_rag.answers import AnswerRequest, AnswerResponse, generate_answer
 from enterprise_hybrid_rag.embeddings import Embedder, EmbeddingError
@@ -53,6 +54,9 @@ class AnswerSession:
             yield context
 
     async def prepare(self, body: AnswerRequest) -> list[SearchHit]:
+        # Commit admission before retrieval so expensive failures still consume the rate allowance.
+        async with self.access() as context:
+            await usage.admit(context, self.tenant_id)
         async with self.access() as context:
             await context.require_role(self.tenant_id, Role.VIEWER, "answers.request")
             started = perf_counter()
@@ -128,6 +132,20 @@ class AnswerSession:
             context.record("answers.complete", "allowed", self.tenant_id, details=self.details)
 
     async def generate(self, body: AnswerRequest, evidence: list[SearchHit]) -> AnswerResponse:
+        lease = uuid4()
+        self.details.llm_attempted = False
+        try:
+            async with self.access() as context:
+                await usage.acquire(context, self.tenant_id, lease, self.details)
+            async with asyncio.timeout(usage.GENERATION_SECONDS):
+                return await self._generate(body, evidence)
+        except TimeoutError:
+            raise HTTPException(504, "Answer generation timed out") from None
+        finally:
+            await usage.release(self.request, lease)
+
+    async def _generate(self, body: AnswerRequest, evidence: list[SearchHit]) -> AnswerResponse:
+        self.details.llm_attempted = bool(evidence)
         started = perf_counter()
 
         def completed(completion: Completion) -> None:

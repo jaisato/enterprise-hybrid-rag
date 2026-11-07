@@ -5,12 +5,14 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
+from uuid import UUID
 
 import httpx2 as httpx
 import pytest
 import uvicorn
 from fastapi.testclient import TestClient
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from enterprise_hybrid_rag import indexer
 from enterprise_hybrid_rag.config import Settings
@@ -93,6 +95,7 @@ async def test_socket_disconnect_propagates_through_uvicorn_to_provider_connecti
     auth_data: dict[str, Any],
     worker_engine: AsyncEngine,
     integration_url: str,
+    owner: AsyncConnection,
     adapters: tuple[FakeEmbedder, MagicMock, AsyncMock],
 ) -> None:
     embedder, reranker, _ = adapters
@@ -171,3 +174,19 @@ async def test_socket_disconnect_propagates_through_uvicorn_to_provider_connecti
         provider.server_close()
         await asyncio.to_thread(provider_thread.join, 2)
     assert not server_thread.is_alive() and not provider_thread.is_alive()
+
+    assert (
+        await owner.scalar(
+            text("SELECT count(*) FROM private.answer_leases WHERE tenant_id=:tenant"),
+            {"tenant": UUID(auth_data["tenant_id"])},
+        )
+        == 0
+    )
+    details = await owner.scalar(
+        text(
+            "SELECT details FROM private.audit_events WHERE tenant_id=:tenant "
+            "AND action='answers.complete' ORDER BY sequence DESC LIMIT 1"
+        ),
+        {"tenant": UUID(auth_data["tenant_id"])},
+    )
+    assert details["status"] == "cancelled"

@@ -86,6 +86,16 @@ test("admin and outsider retain distinct scopes and cannot forge the tenant", as
     await expect(
         page.getByRole("button", { name: "Manual restringido" }),
     ).toBeVisible();
+    await page.getByRole("button", { name: "Actividad", exact: true }).click();
+    await expect(
+        page.getByRole("heading", { name: "Actividad y consumo" }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole("region", { name: "Registro de actividad" }),
+    ).toBeVisible();
+    await expect(
+        page.getByText("Hasta 30 consultas/minuto", { exact: false }),
+    ).toBeVisible();
     await page.getByRole("button", { name: "Salir", exact: true }).click();
     await login(page, "outsider");
     await expect(page.getByText("Manual público", { exact: true })).toHaveCount(
