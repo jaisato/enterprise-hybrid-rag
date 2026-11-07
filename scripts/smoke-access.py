@@ -190,6 +190,27 @@ async def exercise() -> None:
             if status == 200:
                 assert isinstance(answer, dict) and answer["reason"] == "no_evidence"
         print("answers: permission-scoped abstention without a configured LLM passed")
+        stream = urllib.request.Request(
+            base + "/answers/stream",
+            data=json.dumps(
+                {"query": "vacaciones", "document_ids": [version["document_id"]]}
+            ).encode(),
+            headers={
+                "Authorization": "Bearer " + accounts["viewer"]["access_token"],
+                "Content-Type": "application/json",
+            },
+        )
+
+        def read_stream() -> str:
+            with urllib.request.urlopen(stream, timeout=10) as response:
+                assert response.headers["Content-Type"].startswith("text/event-stream")
+                return response.read().decode()
+
+        frames = await asyncio.to_thread(read_stream)
+        assert "event: progress" in frames and "event: done" in frames
+        data = [json.loads(line[6:]) for line in frames.splitlines() if line.startswith("data: ")]
+        assert data[1]["reason"] == "no_evidence"
+        print("streaming: permission-scoped SSE abstention and completion passed")
     finally:
         if payload is not None:
             async with engine.begin() as connection:
