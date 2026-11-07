@@ -78,6 +78,7 @@ class LLMSettings(BaseSettings):
 
 
 class Settings(LLMSettings):
+    answer_min_rerank_score: float = Field(default=0, ge=-100, le=100, allow_inf_nan=False)
     app_env: Literal["development", "test", "production"] = "development"
     database_url: SecretStr
     database_timeout_seconds: float = Field(default=3, gt=0, le=30)

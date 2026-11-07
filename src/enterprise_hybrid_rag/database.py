@@ -38,7 +38,7 @@ class Database:
             await connection.execute(text("SELECT id FROM rag.documents LIMIT 0"))
             if (
                 await connection.scalar(text("SELECT version_num FROM public.alembic_version"))
-                != "0003_hybrid_retrieval"
+                != "0004_answer_audit"
             ):
                 raise SQLAlchemyError("Missing database migration")
 
