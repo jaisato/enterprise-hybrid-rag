@@ -32,7 +32,7 @@ La ingesta PDF/DOCX conserva texto, tablas compatibles y referencias de página 
 
 La fase 4 utiliza E5 multilingüe pequeño cuantizado, mediante un adaptador local ONNX fijado por revisión y checksum. pgvector calcula distancias coseno exactas. BM25 calcula frecuencias e IDF exclusivamente sobre los fragmentos activos que el usuario puede leer; RRF combina ambos rankings. Una CTE materializada bajo RLS delimita ese corpus antes de acceder a las características. No se instala `pg_search`: la implementación explícita permite mantener también las estadísticas de BM25 dentro del ámbito autorizado, sin incorporar otra extensión. [Contrato, decisiones y licencias](hybrid-retrieval.md).
 
-El indexador usa el rol de contenido `rag_worker`; las características ausentes forman su backlog durable. Calcula fuera de la transacción y publica por clave `(chunk_id, model_id)`, comprobando el hash del texto. La API devuelve `503` si falta indexar algún fragmento activo visible y limita cada ámbito de búsqueda a 10.000 fragmentos. El diagrama incluye cross-encoder, generación y SSE como siguientes etapas aún pendientes.
+El indexador usa el rol de contenido `rag_worker`; las características ausentes forman su backlog durable. Calcula fuera de la transacción y publica por clave `(chunk_id, model_id)`, comprobando el hash del texto. La API devuelve `503` si falta indexar algún fragmento activo visible y limita cada ámbito de búsqueda a 10.000 fragmentos. La fase 5 completa ese flujo con cross-encoder local, generación con validación de citas y SSE con cancelación. La interfaz de fase 6 se sirve desde el mismo origen que la API y conserva la credencial solo en memoria.
 
 ## Límites de la propuesta
 

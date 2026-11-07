@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fases 1 a 5 integradas en `main`; siguiente fase: interfaz de demo.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
+**Estado: fases 1 a 5 integradas; fase 6 en curso por funcionalidades.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
 
 ## Arranque local
 
@@ -14,6 +14,7 @@ make dev
 make smoke
 ```
 
+- Interfaz: http://localhost:8000/app/ — [acceso y desarrollo](docs/demo-interface.md)
 - API: http://localhost:8000
 - OpenAPI de desarrollo: http://localhost:8000/docs
 - `GET /health/live`: proceso activo, sin consultar dependencias.
