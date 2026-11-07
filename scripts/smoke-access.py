@@ -166,6 +166,11 @@ async def exercise() -> None:
             assert status == expected
             if status == 200:
                 assert isinstance(result, dict) and result["results"] == []
+        search.data = json.dumps({"query": "vacaciones", "rerank": True}).encode()
+        status, result = await asyncio.to_thread(fetch, search)
+        assert status == 200 and isinstance(result, dict) and result["reranker_model_id"]
+        assert result["results"][0]["locator"]["method"] == "ocr"
+        assert result["results"][0]["rerank_score"] is not None
         print("retrieval: real local embeddings, BM25, RRF, OCR references and permissions passed")
     finally:
         if payload is not None:

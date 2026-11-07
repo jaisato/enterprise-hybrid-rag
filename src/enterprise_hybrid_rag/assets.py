@@ -78,6 +78,42 @@ EMBEDDING_ARTIFACTS = (
 )
 
 
+RERANK_BASE = (
+    "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/"
+    "1427fd652930e4ba29e8149678df786c240d8825/"
+)
+RERANK_ARTIFACTS = (
+    Artifact(
+        "reranker/model.onnx",
+        RERANK_BASE + "onnx/model_quint8_avx2.onnx",
+        "6c2513767fb63d008a4377bef7a7a3555433d9436342bb53e35a3a72ffc52d4b",
+        118620016,
+    ),
+    Artifact(
+        "reranker/tokenizer.json",
+        RERANK_BASE + "tokenizer.json",
+        "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+        17082660,
+    ),
+    Artifact(
+        "reranker/README.md",
+        RERANK_BASE + "README.md",
+        "474736a65d6393a060119a8dc304563af67af4d8d86ccfee4a05dd0df107fc11",
+        2278,
+    ),
+    Artifact(
+        "reranker/config.json",
+        RERANK_BASE + "config.json",
+        "cc2cfe51aa3fd759d21d21acf5dfd6994aa67a3c9210636d22e143699d336c77",
+        891,
+    ),
+    # The Apache-2.0 text is shared with tessdata; the model card carries attribution.
+    Artifact(
+        "reranker/LICENSE", OCR_ARTIFACTS[2].url, OCR_ARTIFACTS[2].sha256, OCR_ARTIFACTS[2].size
+    ),
+)
+
+
 def model_directory() -> Path:
     return Path(os.environ.get("RAG_MODEL_DIR", str(Path.home() / ".cache/enterprise-hybrid-rag")))
 
@@ -114,12 +150,17 @@ def provision(directory: Path, artifacts: tuple[Artifact, ...] = OCR_ARTIFACTS) 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Provision pinned local OCR and embedding models")
+    parser = argparse.ArgumentParser(
+        description="Provision pinned OCR, embedding and reranking models"
+    )
     parser.add_argument("--directory", type=Path, default=model_directory())
     parser.add_argument("--ocr-only", action="store_true", help="Skip the semantic model for tests")
     args = parser.parse_args()
     try:
-        provision(args.directory, OCR_ARTIFACTS + (() if args.ocr_only else EMBEDDING_ARTIFACTS))
+        provision(
+            args.directory,
+            OCR_ARTIFACTS + (() if args.ocr_only else EMBEDDING_ARTIFACTS + RERANK_ARTIFACTS),
+        )
     except (OSError, ValueError):
         parser.exit(
             1, "Model provisioning failed; check network, disk space and artifact checksums\n"
