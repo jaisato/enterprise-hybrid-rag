@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
 from enterprise_hybrid_rag.access import router as access_router
+from enterprise_hybrid_rag.answer_streaming import router as streaming_router
 from enterprise_hybrid_rag.answers_api import router as answers_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
@@ -73,6 +74,7 @@ def create_app(
     app.include_router(ingestion_router)
     app.include_router(retrieval_router)
     app.include_router(answers_router)
+    app.include_router(streaming_router)
     app.add_middleware(BodyLimitMiddleware)
 
     @app.get("/health/live", tags=["health"])

@@ -32,7 +32,7 @@ Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tie
 - [x] 5a — `phase/05a-reranking`: cross-encoder multilingüe local sobre candidatos autorizados; límites, modelo fijado y referencias conservadas. [Contrato y validación](reranking.md).
 - [x] 5b — `phase/05b-llm-adapter`: adaptador LLM configurable, secretos, límites, cancelación y errores sanitizados. [Configuración y contrato](generation-provider.md).
 - [x] 5c — `phase/05c-grounded-answers`: respuestas con citas verificadas contra fragmentos autorizados y abstención sin evidencia; documentos tratados como datos no confiables. [Contrato y límites de verificación](answers.md).
-- [ ] 5d — `phase/05d-answer-streaming`: SSE, eventos de progreso y respuesta verificada, desconexiones y limpieza de recursos.
+- [x] 5d — `phase/05d-answer-streaming`: SSE, eventos de progreso y respuesta verificada, desconexiones y limpieza de recursos. [Contrato SSE](answer-streaming.md).
 
 ## Fase 6 — Demo (`phase/06-demo-interface`)
 
@@ -61,4 +61,4 @@ Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tie
 
 ## Próximo paso
 
-Las fases 1 a 4 están fusionadas, incluidas las PR #8 y #9. La fase 5 se implementa por funcionalidades en PR separadas, empezando por 5a. El despliegue público corresponde a la fase 9.
+Las fases 1 a 4 están fusionadas, incluidas las PR #8 y #9. La fase 5 está implementada en cuatro PR encadenadas por funcionalidades, pendientes de integración. La generación admite un proveedor configurable; su calidad con un LLM real queda pendiente de configurarlo y evaluarlo. El despliegue público corresponde a la fase 9.
