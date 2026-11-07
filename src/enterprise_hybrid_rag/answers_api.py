@@ -101,7 +101,9 @@ class AnswerSession:
         # New READ COMMITTED transaction rechecks token expiry, revocation, membership,
         # document permissions, active version and source content before returning any answer.
         async with self.access() as context:
-            await context.require_role(self.tenant_id, Role.VIEWER, "answers.complete")
+            await context.require_role(
+                self.tenant_id, Role.VIEWER, "answers.complete", self.details
+            )
             if evidence:
                 rows = (
                     await context.connection.execute(
@@ -117,6 +119,8 @@ class AnswerSession:
                 ).all()
                 visible = {row.id: row.content for row in rows}
                 if any(visible.get(hit.chunk_id) != hit.content for hit in evidence):
+                    self.details.status = "rejected"
+                    self.details.reason = "authorization_changed"
                     context.record(
                         "answers.complete", "denied", self.tenant_id, details=self.details
                     )

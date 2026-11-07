@@ -99,13 +99,18 @@ class AccessContext:
             )
         )
 
-    async def require_role(self, tenant_id: UUID, role: Role, action: Action) -> None:
+    async def require_role(
+        self, tenant_id: UUID, role: Role, action: Action, details: AuditDetails | None = None
+    ) -> None:
         allowed = await self.connection.scalar(
             text("SELECT rag.has_role(:tenant, CAST(:role AS rag.member_role))"),
             {"tenant": tenant_id, "role": role.value},
         )
         if not allowed:
-            self.record(action, "denied", tenant_id)
+            if details is not None:
+                details.status = "rejected"
+                details.reason = "authorization_changed"
+            self.record(action, "denied", tenant_id, details=details)
             raise HTTPException(status_code=403, detail="Insufficient tenant permissions")
 
     async def flush_audit(self) -> None:

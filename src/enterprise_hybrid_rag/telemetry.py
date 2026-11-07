@@ -52,6 +52,7 @@ class AuditDetails(BaseModel):
             "cancelled",
             "internal_error",
             "rate_limit",
+            "authorization_changed",
         ]
         | None
     ) = None
