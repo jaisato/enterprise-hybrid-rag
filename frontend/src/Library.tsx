@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import { ApiClient, errorMessage } from "./api";
 import type { Document, Membership } from "./types";
 import { roleLabel } from "./types";
+import { DocumentDetail } from "./DocumentDetail";
+import { UploadForm } from "./UploadForm";
 export function Library({ api, space }: { api: ApiClient; space: Membership }) {
+    const [selected, setSelected] = useState<string | null>(null);
+    const [upload, setUpload] = useState(false);
     const [documents, setDocuments] = useState<Document[]>([]);
     const [offset, setOffset] = useState(0);
     const [revision, setRevision] = useState(0);
@@ -38,13 +42,23 @@ export function Library({ api, space }: { api: ApiClient; space: Membership }) {
                         Los documentos de tu equipo, en un solo lugar.
                     </p>
                 </div>
-                <button
-                    className="secondary"
-                    onClick={() => setRevision((v) => v + 1)}
-                    disabled={loading}
-                >
-                    Actualizar
-                </button>
+                <div className="toolbar">
+                    {space.role !== "viewer" && (
+                        <button
+                            className="primary"
+                            onClick={() => setUpload(true)}
+                        >
+                            + Subir documento
+                        </button>
+                    )}
+                    <button
+                        className="secondary"
+                        onClick={() => setRevision((v) => v + 1)}
+                        disabled={loading}
+                    >
+                        Actualizar
+                    </button>
+                </div>
             </div>
             <div className="notice">
                 <span className="notice-symbol">↗</span>
@@ -104,7 +118,14 @@ export function Library({ api, space }: { api: ApiClient; space: Membership }) {
                                                     ▤
                                                 </span>
                                                 <div>
-                                                    <strong>{doc.title}</strong>
+                                                    <button
+                                                        className="document-link"
+                                                        onClick={() =>
+                                                            setSelected(doc.id)
+                                                        }
+                                                    >
+                                                        {doc.title}
+                                                    </button>
                                                     <small>
                                                         {new Date(
                                                             doc.created_at,
@@ -155,6 +176,30 @@ export function Library({ api, space }: { api: ApiClient; space: Membership }) {
                     </button>
                 </div>
             </section>
+            {upload && (
+                <UploadForm
+                    api={api}
+                    space={space}
+                    onClose={() => setUpload(false)}
+                    onUploaded={(version) => {
+                        setUpload(false);
+                        setSelected(version.document_id);
+                        setRevision((v) => v + 1);
+                    }}
+                />
+            )}
+            {selected && (
+                <DocumentDetail
+                    api={api}
+                    space={space}
+                    documentId={selected}
+                    onClose={() => {
+                        setSelected(null);
+                        setRevision((v) => v + 1);
+                    }}
+                    onChanged={() => setRevision((v) => v + 1)}
+                />
+            )}
         </>
     );
 }

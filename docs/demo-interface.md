@@ -9,3 +9,9 @@ La credencial se obtiene con los comandos administrativos de [identidad](access-
 La biblioteca se pagina en bloques de 50 documentos y solo contiene lo que devuelve el servidor bajo RLS. Los textos se representan mediante React, sin interpretar HTML ni cargar recursos de títulos/documentos. El rol mostrado orienta al usuario; la API y PostgreSQL siguen siendo la autoridad de acceso.
 
 `make ui-check` comprueba TypeScript estricto, formato, compilación y recorridos Chromium. Instalar antes `cd frontend && npx playwright install chromium`; CI instala también las bibliotecas del sistema. Las pruebas de esta primera entrega simulan contratos HTTP con datos sintéticos; los recorridos contra una API y base reales se incorporan en la etapa 6c. No se guardan trazas ni capturas automáticas que puedan contener credenciales.
+
+## Documentos y versiones
+
+Lectores consultan versiones y texto extraído; editores y administradores pueden subir PDF/DOCX o añadir versiones. El selector de acceso solo ofrece niveles compatibles con el rol y el servidor vuelve a autorizarlos. El tamaño se comprueba antes de enviar (10 MiB), sin sustituir la validación de firma y formato del backend. Cada formulario mantiene su clave de idempotencia al reintentar una petición sin cambios; cambiar archivo, título o acceso genera una clave nueva.
+
+El detalle muestra cola, extracción, éxito o fallo y revisa el estado cada dos segundos mientras haya trabajo pendiente, durante un máximo de dos minutos. Después se puede actualizar manualmente. «Procesado» indica extracción finalizada; la búsqueda puede seguir preparando el índice. Las versiones anteriores conservan texto y referencias, incluidas página, párrafo, tabla y OCR. Cerrar el detalle o cambiar espacio cancela sus consultas. Cerrar un envío interrumpe la espera del navegador, pero no revierte un documento ya aceptado por el servidor.
