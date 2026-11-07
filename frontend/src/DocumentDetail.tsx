@@ -88,16 +88,20 @@ export function DocumentDetail({
     documentId,
     onClose,
     onChanged,
+    initialVersion,
 }: {
     api: ApiClient;
     space: Membership;
     documentId: string;
+    initialVersion?: number;
     onClose: () => void;
     onChanged: () => void;
 }) {
     const [document, setDocument] = useState<Document | null>(null);
     const [versions, setVersions] = useState<Version[]>([]);
-    const [selected, setSelected] = useState<number | null>(null);
+    const [selected, setSelected] = useState<number | null>(
+        initialVersion ?? null,
+    );
     const [revision, setRevision] = useState(0);
     const [offset, setOffset] = useState(0);
     const [error, setError] = useState("");
@@ -112,7 +116,7 @@ export function DocumentDetail({
         setLoading(true);
         setDocument(null);
         setVersions([]);
-        setSelected(null);
+        setSelected(initialVersion ?? null);
         async function load() {
             try {
                 const [doc, rows] = await Promise.all([
@@ -148,7 +152,7 @@ export function DocumentDetail({
             controller.abort();
             clearTimeout(timer);
         };
-    }, [api, path, offset, revision]);
+    }, [api, path, offset, revision, initialVersion]);
     return (
         <>
             <Dialog title="Detalle del documento" onClose={onClose}>

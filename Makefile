@@ -66,3 +66,9 @@ ui-check:
 	npm --prefix frontend run check
 	npm --prefix frontend run build
 	npm --prefix frontend test
+
+.PHONY: test-browser
+test-browser:
+	uv run --locked rag-assets --ocr-only
+	npm --prefix frontend run build
+	RUN_BROWSER_TESTS=1 bash scripts/test-integration.sh tests/integration/test_browser_journeys.py -m browser -s

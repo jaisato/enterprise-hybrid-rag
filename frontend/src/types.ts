@@ -68,3 +68,24 @@ export function sourceLabel(locator: Locator): string {
         .filter(Boolean)
         .join(" · ");
 }
+export interface Citation {
+    source_id: string;
+    document_id: string;
+    version_id: string;
+    version: number;
+    title: string;
+    locator: Locator;
+    quote: string;
+}
+export interface AnswerClaim {
+    text: string;
+    citations: Citation[];
+}
+export interface Answer {
+    request_id: string;
+    status: "answered" | "abstained";
+    answer: string;
+    claims: AnswerClaim[];
+    reason: string | null;
+    model: string | null;
+}
