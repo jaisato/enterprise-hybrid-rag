@@ -17,6 +17,7 @@ from enterprise_hybrid_rag.database import Database, DatabaseProbe
 from enterprise_hybrid_rag.embeddings import Embedder, LocalEmbedder
 from enterprise_hybrid_rag.ingestion_api import BodyLimitMiddleware
 from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
+from enterprise_hybrid_rag.llm import ChatGenerator, Generator
 from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
 
@@ -38,6 +39,7 @@ def create_app(
     database: DatabaseProbe | None = None,
     embedder: Embedder | None = None,
     reranker: Reranker | None = None,
+    generator: Generator | None = None,
 ) -> FastAPI:
     config = settings if settings is not None else Settings()
 
@@ -47,10 +49,15 @@ def create_app(
         app.state.database = pool
         app.state.embedder = embedder if embedder is not None else LocalEmbedder()
         app.state.reranker = reranker if reranker is not None else LocalReranker()
+        llm = generator if generator is not None else ChatGenerator(config)
+        app.state.generator = llm
         try:
             yield
         finally:
-            await pool.close()
+            try:
+                await llm.close()
+            finally:
+                await pool.close()
 
     app = FastAPI(
         title="Enterprise Hybrid RAG",
