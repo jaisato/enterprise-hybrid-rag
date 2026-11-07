@@ -224,15 +224,19 @@ async def exercise() -> None:
                     )
                 users = [UUID(account["user_id"]) for account in payload["accounts"].values()]
                 for table, column in (
-                    ("audit_events", "actor_id"),
                     ("api_tokens", "user_id"),
                     ("memberships", "user_id"),
-                    ("users", "id"),
                 ):
                     await connection.execute(
                         text(f"DELETE FROM private.{table} WHERE {column}=ANY(:users)"),
                         {"users": users},
                     )
+                # Preserve actors referenced by append-only history; all synthetic credentials
+                # were deleted above, and disabling the accounts prevents future token issuance.
+                await connection.execute(
+                    text("UPDATE private.users SET is_active=false WHERE id=ANY(:users)"),
+                    {"users": users},
+                )
                 await connection.execute(
                     text("DELETE FROM private.tenants WHERE id=ANY(:tenants)"),
                     {"tenants": [UUID(payload["tenant_id"]), UUID(payload["other_tenant_id"])]},
