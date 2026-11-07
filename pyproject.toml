@@ -36,6 +36,7 @@ dev = [
 ]
 
 [project.scripts]
+rag-audit = "enterprise_hybrid_rag.audit:main"
 rag-migrate = "enterprise_hybrid_rag.migrate:main"
 rag-admin = "enterprise_hybrid_rag.admin:main"
 rag-worker = "enterprise_hybrid_rag.worker:main"

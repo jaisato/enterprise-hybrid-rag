@@ -98,3 +98,39 @@ def test_migration_upgrade_is_idempotent_and_downgrade_roundtrips(
         monkeypatch.setattr(sys, "argv", ["rag-migrate", *arguments])
         migrate.main()
     command.upgrade(migrate.migration_config(migration_url), "head")
+
+
+def test_audit_migration_backfills_history_and_empty_chain(
+    migration_url: str,
+) -> None:
+    import asyncio
+
+    from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import NullPool
+
+    from enterprise_hybrid_rag import audit
+
+    config = migrate.migration_config(migration_url)
+    command.downgrade(config, "base")
+    command.upgrade(config, "head")
+    assert asyncio.run(audit.inspect(migration_url)).sequence == 0
+    command.downgrade(config, "base")
+    command.upgrade(config, "0005_audit_metadata")
+
+    async def seed_history() -> None:
+        engine = create_async_engine(migration_url, poolclass=NullPool)
+        try:
+            async with engine.begin() as connection:
+                await admin.seed_demo(connection)
+                await connection.execute(
+                    text(
+                        "SELECT rag.record_audit_event(gen_random_uuid(), "
+                        "NULL,NULL,'identity.read','allowed')"
+                    )
+                )
+        finally:
+            await engine.dispose()
+
+    asyncio.run(seed_history())
+    command.upgrade(config, "head")
+    assert asyncio.run(audit.inspect(migration_url)).sequence == 1
