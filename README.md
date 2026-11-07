@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: OCR y fase 4 completados.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La generación de respuestas corresponde a la fase 5.
+**Estado: fase 5 en curso, por funcionalidades.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
 
 ## Arranque local
 
@@ -25,7 +25,7 @@ Compose provisiona los roles y aplica las migraciones antes de iniciar API, work
 
 Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 279 MB en total, incluido el reranker. La inferencia y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan adaptadores deterministas de prueba; el smoke Docker y las mediciones usan modelos reales.
 
-La fase 5 se entrega en PR por funcionalidad. La primera incorpora [reranking multilingüe local](docs/reranking.md), opcional mediante `rerank: true` en el endpoint de búsqueda; El [adaptador LLM configurable](docs/generation-provider.md) queda desactivado hasta indicar servidor y modelo. Respuestas con citas y streaming se entregan en las siguientes.
+La fase 5 se entrega en PR por funcionalidad. La primera incorpora [reranking multilingüe local](docs/reranking.md), opcional mediante `rerank: true` en el endpoint de búsqueda; El [adaptador LLM configurable](docs/generation-provider.md) queda desactivado hasta indicar servidor y modelo. Ya está disponible el endpoint de [respuestas con citas y abstención](docs/answers.md); SSE se entrega en la siguiente etapa.
 
 ## Calidad
 

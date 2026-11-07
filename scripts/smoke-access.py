@@ -172,6 +172,24 @@ async def exercise() -> None:
         assert result["results"][0]["locator"]["method"] == "ocr"
         assert result["results"][0]["rerank_score"] is not None
         print("retrieval: real local embeddings, BM25, RRF, OCR references and permissions passed")
+        for name, expected in (("viewer", 200), ("outsider", 403)):
+            status, answer = await asyncio.to_thread(
+                fetch,
+                urllib.request.Request(
+                    base + "/answers",
+                    data=json.dumps(
+                        {"query": "vacaciones", "document_ids": [version["document_id"]]}
+                    ).encode(),
+                    headers={
+                        "Authorization": "Bearer " + accounts[name]["access_token"],
+                        "Content-Type": "application/json",
+                    },
+                ),
+            )
+            assert status == expected
+            if status == 200:
+                assert isinstance(answer, dict) and answer["reason"] == "no_evidence"
+        print("answers: permission-scoped abstention without a configured LLM passed")
     finally:
         if payload is not None:
             async with engine.begin() as connection:

@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy.exc import SQLAlchemyError
 
 from enterprise_hybrid_rag.access import router as access_router
+from enterprise_hybrid_rag.answers_api import router as answers_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
 from enterprise_hybrid_rag.embeddings import Embedder, LocalEmbedder
@@ -51,6 +52,7 @@ def create_app(
         app.state.reranker = reranker if reranker is not None else LocalReranker()
         llm = generator if generator is not None else ChatGenerator(config)
         app.state.generator = llm
+        app.state.answer_min_rerank_score = config.answer_min_rerank_score
         try:
             yield
         finally:
@@ -70,6 +72,7 @@ def create_app(
     app.include_router(access_router)
     app.include_router(ingestion_router)
     app.include_router(retrieval_router)
+    app.include_router(answers_router)
     app.add_middleware(BodyLimitMiddleware)
 
     @app.get("/health/live", tags=["health"])
