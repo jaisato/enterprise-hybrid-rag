@@ -42,6 +42,7 @@ async def test_shared_admission_is_atomic_and_counts_failed_retrieval(
     client: TestClient,
     auth_data: dict[str, Any],
     owner: AsyncConnection,
+    adapters: tuple[FakeEmbedder, MagicMock, AsyncMock],
 ) -> None:
     await limits(migration_url, auth_data, rate=3)
     engine = create_async_engine(integration_url, poolclass=NullPool)
