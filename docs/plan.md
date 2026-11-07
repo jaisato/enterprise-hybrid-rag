@@ -39,7 +39,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 ## Fase 6 — Demo (`phase/06-demo-interface`)
 
 - [x] 6a — `phase/06a-workspace`: React/TypeScript, sesión en memoria, espacios autorizados y biblioteca; distribución Docker y pruebas de navegador.
-- [ ] 6b — `phase/06b-document-workflows`: subida, versiones, estados de ingesta y procedencia OCR.
+- [x] 6b — `phase/06b-document-workflows`: subida, versiones, estados de ingesta y procedencia OCR.
 - [ ] 6c — `phase/06c-cited-chat`: chat SSE, fuentes, cancelación y recorridos Playwright con identidades controladas contra la API real.
 
 ## Fase 7 — Auditoría (`phase/07-audit-observability`)
