@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { ApiClient, errorMessage } from "./api";
 import { Library } from "./Library";
+import { Chat } from "./Chat";
 import type { Identity } from "./types";
 import { roleLabel } from "./types";
 interface Session {
@@ -10,6 +11,7 @@ interface Session {
 }
 export default function App() {
     const [session, setSession] = useState<Session | null>(null);
+    const [view, setView] = useState<"library" | "chat">("library");
     const [tenant, setTenant] = useState("");
     const [token, setToken] = useState("");
     const [error, setError] = useState("");
@@ -22,6 +24,7 @@ export default function App() {
         setSession(null);
         setTenant("");
         setToken("");
+        setView("library");
     };
     async function login(event: FormEvent) {
         event.preventDefault();
@@ -29,6 +32,7 @@ export default function App() {
         setBusy(true);
         active.current?.close();
         const api = new ApiClient(token.trim(), () => {
+            if (active.current !== api) return;
             logout();
             setError("La sesión ha caducado. Vuelve a acceder.");
         });
@@ -131,8 +135,20 @@ export default function App() {
                 </div>
                 <p className="nav-heading">ESPACIO DE TRABAJO</p>
                 <nav aria-label="Principal">
-                    <button className="nav-item active" aria-current="page">
-                        ▤ <span>Biblioteca</span>
+                    <button
+                        className={`nav-item ${view === "library" ? "active" : ""}`}
+                        aria-current={view === "library" ? "page" : undefined}
+                        onClick={() => setView("library")}
+                    >
+                        <span aria-hidden="true">▤</span>{" "}
+                        <span>Biblioteca</span>
+                    </button>
+                    <button
+                        className={`nav-item ${view === "chat" ? "active" : ""}`}
+                        aria-current={view === "chat" ? "page" : undefined}
+                        onClick={() => setView("chat")}
+                    >
+                        <span aria-hidden="true">✳</span> <span>Consultas</span>
                     </button>
                 </nav>
                 <div className="sidebar-bottom">
@@ -175,7 +191,11 @@ export default function App() {
                     key={`${session.identity.user_id}:${tenant}`}
                 >
                     {space ? (
-                        <Library api={session.api} space={space} />
+                        view === "library" ? (
+                            <Library api={session.api} space={space} />
+                        ) : (
+                            <Chat api={session.api} space={space} />
+                        )
                     ) : (
                         <div className="empty">
                             <h1>No tienes espacios asignados</h1>

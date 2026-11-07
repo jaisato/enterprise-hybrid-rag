@@ -29,6 +29,9 @@ export class ApiClient {
         private token: string,
         private onExpired: () => void,
     ) {}
+    expire() {
+        this.onExpired();
+    }
     close() {
         this.closed = true;
         this.token = "";

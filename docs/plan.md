@@ -40,7 +40,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 - [x] 6a — `phase/06a-workspace`: React/TypeScript, sesión en memoria, espacios autorizados y biblioteca; distribución Docker y pruebas de navegador.
 - [x] 6b — `phase/06b-document-workflows`: subida, versiones, estados de ingesta y procedencia OCR.
-- [ ] 6c — `phase/06c-cited-chat`: chat SSE, fuentes, cancelación y recorridos Playwright con identidades controladas contra la API real.
+- [x] 6c — `phase/06c-cited-chat`: chat SSE, fuentes, cancelación y recorridos Playwright con identidades controladas contra la API real.
 
 ## Fase 7 — Auditoría (`phase/07-audit-observability`)
 
@@ -65,4 +65,4 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 ## Próximo paso
 
-Las fases 1 a 5 están integradas en `main`, incluido el OCR. El siguiente desarrollo es la fase 6: interfaz React/TypeScript para chat, fuentes, documentos y estados de ingesta, con recorridos Playwright por permisos. Antes de probar generación real en la demo hay que configurar servidor y modelo LLM; la calibración y evaluación de calidad corresponden a la fase 8. También quedan la auditoría avanzada (fase 7), producción (fase 9) y documentación pública/release (fase 10).
+Las fases 1 a 6 están implementadas, incluida la interfaz de documentos y consultas con fuentes. Tras integrar las tres entregas de fase 6 se inicia la fase 7 por features: observabilidad, integridad de auditoría y límites/consulta administrativa. La generación real requiere configurar servidor y modelo; la calibración y evaluación de calidad corresponden a la fase 8. Producción y release corresponden a las fases 9 y 10.
