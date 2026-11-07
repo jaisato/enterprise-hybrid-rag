@@ -1,0 +1,35 @@
+{
+  "description": "Synthetic Spanish/English enterprise retrieval sanity set. Authored for phase 4; not held out, not representative of production quality.",
+  "documents": [
+    {"id": "holiday", "text": "La política de vacaciones concede veintidós días laborables al año. Las solicitudes se registran en el portal de personal con quince días de antelación."},
+    {"id": "remote", "text": "El acuerdo de trabajo remoto permite trabajar desde casa tres días por semana. Los martes se celebra la reunión presencial del equipo."},
+    {"id": "vpn-reset", "text": "Runbook NET-472: si el cliente VPN no conecta después de cambiar la contraseña, elimine las credenciales guardadas y vuelva a iniciar sesión con MFA."},
+    {"id": "vpn-routing", "text": "Runbook NET-473: si la VPN conecta pero no resuelve nombres internos, compruebe el servidor DNS corporativo y las rutas de la interfaz del túnel."},
+    {"id": "vpn-renew", "text": "Runbook NET-474: la renovación del certificado del servidor VPN requiere solicitar un certificado al equipo de seguridad y recargar el servicio."},
+    {"id": "expenses", "text": "La política de gastos exige un recibo por cada compra. El reembolso de desplazamientos se solicita en Finanzas antes del día cinco del mes siguiente."},
+    {"id": "incident", "text": "Ante una sospecha de filtración de datos, contacte de inmediato con el equipo de respuesta a incidentes. No borre archivos ni reinicie el equipo afectado."},
+    {"id": "password", "text": "Las contraseñas deben tener al menos catorce caracteres. Está prohibido reutilizar claves personales en los servicios corporativos."},
+    {"id": "backup", "text": "El procedimiento BKP-008 restaura PostgreSQL desde la copia nocturna y reproduce los WAL archivados hasta el instante anterior al incidente."},
+    {"id": "backup-check", "text": "El procedimiento BKP-009 comprueba cada lunes la integridad de las copias de PostgreSQL mediante una restauración en un entorno aislado."},
+    {"id": "onboarding", "text": "Durante la incorporación de una persona, Recursos Humanos solicita la cuenta corporativa, asigna un portátil y programa la formación inicial."},
+    {"id": "offboarding", "text": "En la baja de un empleado se revocan sesiones, claves y permisos de acceso en su último día de trabajo. El portátil se devuelve a soporte."},
+    {"id": "retention", "text": "El acuerdo RET-031 conserva los registros técnicos durante treinta días. Después se eliminan automáticamente, salvo bloqueo por una investigación autorizada."},
+    {"id": "retention-finance", "text": "El acuerdo RET-032 establece la conservación de facturas durante el plazo definido por Finanzas y restringe su lectura al departamento responsable."},
+    {"id": "support", "text": "El servicio de soporte atiende de lunes a viernes de ocho a dieciocho horas. Las incidencias urgentes se notifican mediante el teléfono de guardia."},
+    {"id": "procurement", "text": "Las compras superiores a mil euros requieren dos presupuestos y la aprobación del responsable del departamento antes de emitir el pedido."}
+  ],
+  "queries": [
+    {"id": "q01", "text": "¿Cuántos días libres puedo pedir al año?", "relevant": ["holiday"]},
+    {"id": "q02", "text": "How often can I work from home?", "relevant": ["remote"]},
+    {"id": "q03", "text": "NET-472", "relevant": ["vpn-reset"]},
+    {"id": "q04", "text": "NET-473", "relevant": ["vpn-routing"]},
+    {"id": "q05", "text": "NET-474", "relevant": ["vpn-renew"]},
+    {"id": "q06", "text": "¿Cómo recupero el dinero que adelanté en un viaje?", "relevant": ["expenses"]},
+    {"id": "q07", "text": "I think confidential files were leaked. Who should I tell?", "relevant": ["incident"]},
+    {"id": "q08", "text": "BKP-008", "relevant": ["backup"]},
+    {"id": "q09", "text": "BKP-009", "relevant": ["backup-check"]},
+    {"id": "q10", "text": "¿Qué accesos se eliminan cuando alguien deja la empresa?", "relevant": ["offboarding"]},
+    {"id": "q11", "text": "RET-031", "relevant": ["retention"]},
+    {"id": "q12", "text": "¿Necesito autorización para adquirir equipos por dos mil euros?", "relevant": ["procurement"]}
+  ]
+}

@@ -8,12 +8,18 @@ dependencies = [
     "alembic>=1.14,<2",
     "asyncpg>=0.30,<1",
     "fastapi>=0.121,<1",
+    "numpy>=2,<3",
+    "onnxruntime>=1.24,<2",
     "pdfplumber>=0.11.4,<0.12",
+    "pillow>=13,<14",
     "pydantic-settings>=2.7,<3",
+    "pypdfium2>=5.14,<6",
     "python-docx>=1.2,<2",
     "python-dotenv>=1.2,<2",
     "python-multipart>=0.0.20,<1",
     "sqlalchemy[asyncio]>=2.0,<2.2",
+    "tesserocr>=2.12,<3",
+    "tokenizers>=0.22,<1",
     "uvicorn>=0.34,<1",
 ]
 
@@ -32,6 +38,8 @@ dev = [
 rag-migrate = "enterprise_hybrid_rag.migrate:main"
 rag-admin = "enterprise_hybrid_rag.admin:main"
 rag-worker = "enterprise_hybrid_rag.worker:main"
+rag-assets = "enterprise_hybrid_rag.assets:main"
+rag-index = "enterprise_hybrid_rag.indexer:main"
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]

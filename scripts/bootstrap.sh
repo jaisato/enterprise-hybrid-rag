@@ -10,6 +10,7 @@ done
 docker compose version >/dev/null
 docker info >/dev/null
 uv sync --locked
+uv run --locked rag-assets
 uv run --locked python - <<'PY'
 from pathlib import Path
 from enterprise_hybrid_rag.local_config import configure_local_environment

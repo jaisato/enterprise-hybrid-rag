@@ -12,7 +12,7 @@ La API usa una cuenta PostgreSQL limitada y credenciales Bearer opacas, con dige
 
 El provisionamiento de roles, Alembic y la administración de identidades tienen credenciales separadas y no se ejecutan desde la API. Los eventos de acceso usan un esquema privado y un escritor con actor derivado de la credencial; la cuenta de aplicación no puede leerlos ni modificarlos. Los detalles y límites están en [Identidad y permisos](access-control.md).
 
-## Evolución prevista
+## Ingesta y búsqueda implementadas
 
 La fase 3 añade un worker independiente, versiones inmutables de originales y fragmentos con procedencia. Originales de hasta 10 MiB y cola se almacenan en PostgreSQL para que la aceptación de una subida sea una única transacción durable. Las reclamaciones usan `FOR UPDATE SKIP LOCKED`, leases de 120 segundos y un token por intento. El worker publica todos los fragmentos y la versión activa en una sola transacción. Un intento atrasado no puede sobrescribir otro ni sustituir una versión más reciente. Los detalles y límites de extracción están en [ingesta documental](document-ingestion.md).
 
@@ -28,7 +28,11 @@ flowchart LR
     G --> S[SSE]
 ```
 
-La ingesta PDF/DOCX conserva texto, tablas compatibles y referencias de página o bloque; los encabezados DOCX proporcionan secciones. Los modelos serán adaptadores configurables; BGE-M3 es candidato para español/inglés. BM25 será real, no un nombre alternativo para `ts_rank`; la fase 4 verificará versiones de `pg_search`, pgvector y RLS con pruebas de aislamiento.
+La ingesta PDF/DOCX conserva texto, tablas compatibles y referencias de página o bloque; los encabezados DOCX proporcionan secciones. El OCR local español/inglés procesa páginas escaneadas e imágenes DOCX dentro de los límites del parser.
+
+La fase 4 utiliza E5 multilingüe pequeño cuantizado, mediante un adaptador local ONNX fijado por revisión y checksum. pgvector calcula distancias coseno exactas. BM25 calcula frecuencias e IDF exclusivamente sobre los fragmentos activos que el usuario puede leer; RRF combina ambos rankings. Una CTE materializada bajo RLS delimita ese corpus antes de acceder a las características. No se instala `pg_search`: la implementación explícita permite mantener también las estadísticas de BM25 dentro del ámbito autorizado, sin incorporar otra extensión. [Contrato, decisiones y licencias](hybrid-retrieval.md).
+
+El indexador usa el rol de contenido `rag_worker`; las características ausentes forman su backlog durable. Calcula fuera de la transacción y publica por clave `(chunk_id, model_id)`, comprobando el hash del texto. La API devuelve `503` si falta indexar algún fragmento activo visible y limita cada ámbito de búsqueda a 10.000 fragmentos. El diagrama incluye cross-encoder, generación y SSE como siguientes etapas aún pendientes.
 
 ## Límites de la propuesta
 

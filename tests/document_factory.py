@@ -1,8 +1,10 @@
 """Small, deterministic synthetic documents; no external files or model access."""
 
 from io import BytesIO
+from struct import pack, unpack
 
 from docx import Document
+from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -42,3 +44,67 @@ def pdf_bytes(*, blank: bool = False, password: str | None = None, pages: int = 
         pdf.showPage()
     pdf.save()
     return output.getvalue()
+
+
+def scanned_image() -> Image.Image:
+    image = Image.new("RGB", (1400, 1800), "white")
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.load_default(size=48)
+    for index, line in enumerate(
+        (
+            "MANUAL DE EMPRESA",
+            "Vacaciones: veinte dias al ano.",
+            "Remote work policy: two days per week.",
+        )
+    ):
+        draw.text((90, 180 + index * 100), line, font=font, fill="black")
+    return image
+
+
+def scanned_pdf() -> bytes:
+    output = BytesIO()
+    with scanned_image() as image:
+        image.save(output, format="PDF", resolution=150)
+    return output.getvalue()
+
+
+def metafile_bytes(*, enhanced: bool) -> bytes:
+    """Minimal empty Windows vector illustrations with a header and end-of-file record."""
+    if enhanced:
+        header = pack(
+            "<II4i4iIIIIHHIII2i2i",
+            1,
+            88,
+            0,
+            0,
+            20,
+            20,
+            0,
+            0,
+            529,
+            529,
+            0x464D4520,
+            0x10000,
+            108,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1920,
+            1080,
+            508,
+            285,
+        )
+        return header + pack("<IIIII", 14, 20, 0, 16, 20)
+    placeable = pack("<IH4hHI", 0x9AC6CDD7, 0, 0, 0, 20, 20, 1440, 0)
+    checksum = 0
+    for word in unpack("<10H", placeable):
+        checksum ^= word
+    return (
+        placeable
+        + pack("<H", checksum)
+        + pack("<HHHIHIH", 1, 9, 0x300, 12, 0, 3, 0)
+        + pack("<IH", 3, 0)
+    )

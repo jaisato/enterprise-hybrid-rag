@@ -18,6 +18,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, create_async_engine
 
+from enterprise_hybrid_rag.assets import model_directory
 from enterprise_hybrid_rag.config import WorkerSettings
 from enterprise_hybrid_rag.extraction import ExtractionError
 from enterprise_hybrid_rag.ingestion_models import ErrorCode, Extraction, ExtractionFailure
@@ -208,7 +209,12 @@ async def parse_isolated(source: bytes, media_type: str, deadline_seconds: float
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.DEVNULL,
         # Parsers receive neither database credentials nor model/provider secrets.
-        env={"PATH": os.defpath, "LANG": "C.UTF-8"},
+        env={
+            "PATH": os.defpath,
+            "LANG": "C.UTF-8",
+            "OMP_THREAD_LIMIT": "1",
+            "RAG_MODEL_DIR": str(model_directory()),
+        },
     )
     try:
         async with asyncio.timeout(deadline_seconds):

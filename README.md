@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 3 — ingesta documental.** Subida de PDF/DOCX, versiones, extracción de texto y tablas, fragmentos con referencias al origen y worker con reintentos. Los tokens Bearer, roles y políticas RLS protegen también versiones, originales y fragmentos. Docker nativo en WSL2, tests y CI verifican la entrega. La búsqueda, generación e interfaz pertenecen a las siguientes fases.
+**Estado: OCR y fase 4 completados.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La generación de respuestas corresponde a la fase 5.
 
 ## Arranque local
 
@@ -19,9 +19,11 @@ make smoke
 - `GET /health/live`: proceso activo, sin consultar dependencias.
 - `GET /health/ready`: comprueba PostgreSQL; devuelve `503` si no está disponible.
 
-Compose provisiona los roles y aplica las migraciones antes de iniciar la API y el worker. `make smoke` verifica salud, autorización y una ingesta DOCX completa por HTTP, con identidades temporales cuyos datos elimina al terminar. Para crear tu propia demo: `uv run --locked rag-admin demo --output demo.token.json`; consulta [identidad, roles y administración](docs/access-control.md) y [subida, versiones y fragmentos](docs/document-ingestion.md).
+Compose provisiona los roles y aplica las migraciones antes de iniciar API, worker e indexador. `make smoke` verifica salud, autorización, ingesta con OCR y las tres modalidades de búsqueda por HTTP con el modelo real. Elimina sus identidades y documentos temporales al terminar. Para crear tu propia demo: `uv run --locked rag-admin demo --output demo.token.json`; consulta [identidad y roles](docs/access-control.md), [subida y versiones](docs/document-ingestion.md) y [búsqueda híbrida](docs/hybrid-retrieval.md).
 
 `make bootstrap` genera contraseñas locales aleatorias en `.env` con permisos `600`, completa las variables nuevas y conserva los valores existentes. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
+
+Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 143 MB en total. La inferencia y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan embeddings deterministas de prueba; el smoke Docker y la [medición preliminar](docs/validation-phase04.md) usan E5 real.
 
 ## Calidad
 

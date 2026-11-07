@@ -43,6 +43,25 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  indexer:
+    <<: *application
+    command: ["rag-index"]
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+    pids_limit: 64
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?Run make bootstrap}@db:5432/${POSTGRES_DB:-rag}
+    healthcheck:
+      test: ["CMD", "rag-index", "--healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   provision:
     image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
     entrypoint: ["bash", "/roles.sh"]

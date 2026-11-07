@@ -1,4 +1,4 @@
-.PHONY: bootstrap dev down logs run worker lint format typecheck test test-integration coverage check build smoke migrate
+.PHONY: bootstrap dev down logs run worker indexer lint format typecheck test test-integration coverage check build smoke migrate
 
 bootstrap:
 	bash scripts/bootstrap.sh
@@ -10,13 +10,16 @@ down:
 	docker compose down --remove-orphans
 
 logs:
-	docker compose logs -f api worker db
+	docker compose logs -f api worker indexer db
 
 run:
 	uv run --locked uvicorn enterprise_hybrid_rag.main:create_app --factory --reload
 
 worker:
 	uv run --locked rag-worker
+
+indexer:
+	uv run --locked rag-index
 
 lint:
 	uv run --locked ruff check .
@@ -30,12 +33,14 @@ typecheck:
 	uv run --locked mypy src
 
 test:
+	uv run --locked rag-assets --ocr-only
 	uv run --locked pytest -m 'not integration'
 
 test-integration:
 	bash scripts/test-integration.sh -m integration
 
 coverage:
+	uv run --locked rag-assets --ocr-only
 	bash scripts/test-integration.sh --cov --cov-report=term-missing --cov-report=xml
 
 check: lint typecheck coverage

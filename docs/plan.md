@@ -20,11 +20,12 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 - [x] Ingesta PDF/DOCX, tablas, referencias, metadatos y permisos; worker con trabajos idempotentes.
 - [x] Probar fallos, reintentos, versionado y consistencia de fragmentos.
+- [x] Ampliación solicitada: OCR local español/inglés en PDF escaneado e imágenes DOCX, con procedencia y límites de recursos.
 
 ## Fase 4 — Búsqueda híbrida (`phase/04-hybrid-retrieval`)
 
-- [ ] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
-- [ ] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
+- [x] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
+- [x] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
 
 ## Fase 5 — Generación (`phase/05-reranking-generation`)
 
@@ -58,4 +59,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las [PR #1](https://github.com/jaisato/enterprise-hybrid-rag/pull/1) y [PR #5](https://github.com/jaisato/enterprise-hybrid-rag/pull/5) están fusionadas. La fase 3 está implementada y validada en la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6); revisarla y fusionarla antes de comenzar la fase 4 de búsqueda híbrida. Consulta [la ingesta y sus límites](document-ingestion.md) y [la validación de la fase 3](validation-phase-03.md). El despliegue público corresponde a la fase 9.
+Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). OCR y fase 4 están completados en la [PR #9](https://github.com/jaisato/enterprise-hybrid-rag/pull/9), con [validación y mediciones](validation-phase04.md). La siguiente etapa es la fase 5: reranking y generación con citas; todavía no se ha iniciado. El despliegue público corresponde a la fase 9.

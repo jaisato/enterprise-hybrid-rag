@@ -1,0 +1,655 @@
+{
+  "recorded_at": "2026-11-06T10:51:35.590009+00:00",
+  "model_id": "multilingual-e5-small-q8-761b726dd34f-v1",
+  "corpus_sha256": "a2eb185377397cd3e62a36a0362aba30eca9c6b8bd44cbc871da0aa1a3c62ff9",
+  "document_count": 16,
+  "query_count": 12,
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.11",
+  "scope": "Synthetic sanity check, not held out. Cosine math equivalent to exact pgvector on unit vectors. Excludes HTTP, database and authorization latency; no production quality claim.",
+  "candidate_limit": 100,
+  "rrf_k": 60,
+  "metrics": {
+    "dense": {
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "mrr": 1.0
+    },
+    "bm25": {
+      "recall@1": 0.666667,
+      "recall@3": 0.833333,
+      "mrr": 0.736111
+    },
+    "hybrid": {
+      "recall@1": 0.916667,
+      "recall@3": 1.0,
+      "mrr": 0.958333
+    }
+  },
+  "timing": {
+    "model_load_and_index_seconds": 0.764,
+    "query_embedding_and_ranking_p50_ms": 3.133,
+    "query_embedding_and_ranking_p95_ms": 4.09
+  },
+  "queries": [
+    {
+      "id": "q01",
+      "query": "¿Cuántos días libres puedo pedir al año?",
+      "relevant": [
+        "holiday"
+      ],
+      "ranks": {
+        "dense": [
+          "holiday",
+          "expenses",
+          "remote",
+          "offboarding",
+          "onboarding",
+          "support",
+          "retention",
+          "procurement",
+          "password",
+          "backup-check",
+          "vpn-renew",
+          "vpn-reset",
+          "incident",
+          "retention-finance",
+          "backup",
+          "vpn-routing"
+        ],
+        "bm25": [
+          "holiday",
+          "retention",
+          "remote",
+          "password",
+          "backup",
+          "retention-finance",
+          "vpn-renew"
+        ],
+        "hybrid": [
+          "holiday",
+          "remote",
+          "retention",
+          "password",
+          "vpn-renew",
+          "backup",
+          "retention-finance",
+          "expenses",
+          "offboarding",
+          "onboarding",
+          "support",
+          "procurement",
+          "backup-check",
+          "vpn-reset",
+          "incident",
+          "vpn-routing"
+        ]
+      }
+    },
+    {
+      "id": "q02",
+      "query": "How often can I work from home?",
+      "relevant": [
+        "remote"
+      ],
+      "ranks": {
+        "dense": [
+          "remote",
+          "holiday",
+          "offboarding",
+          "support",
+          "vpn-reset",
+          "onboarding",
+          "vpn-routing",
+          "password",
+          "expenses",
+          "vpn-renew",
+          "incident",
+          "retention",
+          "procurement",
+          "backup-check",
+          "retention-finance",
+          "backup"
+        ],
+        "bm25": [],
+        "hybrid": [
+          "remote",
+          "holiday",
+          "offboarding",
+          "support",
+          "vpn-reset",
+          "onboarding",
+          "vpn-routing",
+          "password",
+          "expenses",
+          "vpn-renew",
+          "incident",
+          "retention",
+          "procurement",
+          "backup-check",
+          "retention-finance",
+          "backup"
+        ]
+      }
+    },
+    {
+      "id": "q03",
+      "query": "NET-472",
+      "relevant": [
+        "vpn-reset"
+      ],
+      "ranks": {
+        "dense": [
+          "vpn-reset",
+          "vpn-routing",
+          "vpn-renew",
+          "retention-finance",
+          "support",
+          "incident",
+          "password",
+          "retention",
+          "onboarding",
+          "backup",
+          "offboarding",
+          "backup-check",
+          "procurement",
+          "remote",
+          "holiday",
+          "expenses"
+        ],
+        "bm25": [
+          "vpn-reset",
+          "vpn-renew",
+          "vpn-routing"
+        ],
+        "hybrid": [
+          "vpn-reset",
+          "vpn-renew",
+          "vpn-routing",
+          "retention-finance",
+          "support",
+          "incident",
+          "password",
+          "retention",
+          "onboarding",
+          "backup",
+          "offboarding",
+          "backup-check",
+          "procurement",
+          "remote",
+          "holiday",
+          "expenses"
+        ]
+      }
+    },
+    {
+      "id": "q04",
+      "query": "NET-473",
+      "relevant": [
+        "vpn-routing"
+      ],
+      "ranks": {
+        "dense": [
+          "vpn-routing",
+          "vpn-reset",
+          "vpn-renew",
+          "retention-finance",
+          "incident",
+          "retention",
+          "password",
+          "offboarding",
+          "onboarding",
+          "support",
+          "backup-check",
+          "backup",
+          "procurement",
+          "remote",
+          "expenses",
+          "holiday"
+        ],
+        "bm25": [
+          "vpn-routing",
+          "vpn-renew",
+          "vpn-reset"
+        ],
+        "hybrid": [
+          "vpn-routing",
+          "vpn-renew",
+          "vpn-reset",
+          "retention-finance",
+          "incident",
+          "retention",
+          "password",
+          "offboarding",
+          "onboarding",
+          "support",
+          "backup-check",
+          "backup",
+          "procurement",
+          "remote",
+          "expenses",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q05",
+      "query": "NET-474",
+      "relevant": [
+        "vpn-renew"
+      ],
+      "ranks": {
+        "dense": [
+          "vpn-renew",
+          "vpn-reset",
+          "vpn-routing",
+          "incident",
+          "support",
+          "retention-finance",
+          "retention",
+          "backup-check",
+          "password",
+          "onboarding",
+          "backup",
+          "procurement",
+          "remote",
+          "offboarding",
+          "expenses",
+          "holiday"
+        ],
+        "bm25": [
+          "vpn-renew",
+          "vpn-reset",
+          "vpn-routing"
+        ],
+        "hybrid": [
+          "vpn-renew",
+          "vpn-reset",
+          "vpn-routing",
+          "incident",
+          "support",
+          "retention-finance",
+          "retention",
+          "backup-check",
+          "password",
+          "onboarding",
+          "backup",
+          "procurement",
+          "remote",
+          "offboarding",
+          "expenses",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "query": "¿Cómo recupero el dinero que adelanté en un viaje?",
+      "relevant": [
+        "expenses"
+      ],
+      "ranks": {
+        "dense": [
+          "expenses",
+          "offboarding",
+          "procurement",
+          "retention-finance",
+          "backup",
+          "holiday",
+          "backup-check",
+          "onboarding",
+          "vpn-reset",
+          "vpn-renew",
+          "password",
+          "incident",
+          "retention",
+          "support",
+          "vpn-routing",
+          "remote"
+        ],
+        "bm25": [
+          "offboarding",
+          "backup-check",
+          "expenses",
+          "vpn-renew",
+          "password",
+          "holiday",
+          "onboarding",
+          "backup",
+          "retention-finance",
+          "support",
+          "incident",
+          "procurement",
+          "retention",
+          "remote",
+          "vpn-reset",
+          "vpn-routing"
+        ],
+        "hybrid": [
+          "offboarding",
+          "expenses",
+          "backup-check",
+          "holiday",
+          "retention-finance",
+          "backup",
+          "vpn-renew",
+          "procurement",
+          "onboarding",
+          "password",
+          "incident",
+          "vpn-reset",
+          "support",
+          "retention",
+          "remote",
+          "vpn-routing"
+        ]
+      }
+    },
+    {
+      "id": "q07",
+      "query": "I think confidential files were leaked. Who should I tell?",
+      "relevant": [
+        "incident"
+      ],
+      "ranks": {
+        "dense": [
+          "incident",
+          "vpn-renew",
+          "vpn-reset",
+          "password",
+          "retention-finance",
+          "backup",
+          "offboarding",
+          "vpn-routing",
+          "backup-check",
+          "onboarding",
+          "retention",
+          "procurement",
+          "expenses",
+          "support",
+          "remote",
+          "holiday"
+        ],
+        "bm25": [],
+        "hybrid": [
+          "incident",
+          "vpn-renew",
+          "vpn-reset",
+          "password",
+          "retention-finance",
+          "backup",
+          "offboarding",
+          "vpn-routing",
+          "backup-check",
+          "onboarding",
+          "retention",
+          "procurement",
+          "expenses",
+          "support",
+          "remote",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q08",
+      "query": "BKP-008",
+      "relevant": [
+        "backup"
+      ],
+      "ranks": {
+        "dense": [
+          "backup",
+          "backup-check",
+          "support",
+          "procurement",
+          "vpn-routing",
+          "vpn-renew",
+          "retention-finance",
+          "retention",
+          "incident",
+          "password",
+          "offboarding",
+          "vpn-reset",
+          "expenses",
+          "remote",
+          "onboarding",
+          "holiday"
+        ],
+        "bm25": [
+          "backup",
+          "backup-check"
+        ],
+        "hybrid": [
+          "backup",
+          "backup-check",
+          "support",
+          "procurement",
+          "vpn-routing",
+          "vpn-renew",
+          "retention-finance",
+          "retention",
+          "incident",
+          "password",
+          "offboarding",
+          "vpn-reset",
+          "expenses",
+          "remote",
+          "onboarding",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q09",
+      "query": "BKP-009",
+      "relevant": [
+        "backup-check"
+      ],
+      "ranks": {
+        "dense": [
+          "backup-check",
+          "backup",
+          "vpn-routing",
+          "vpn-renew",
+          "support",
+          "incident",
+          "retention",
+          "password",
+          "procurement",
+          "offboarding",
+          "onboarding",
+          "retention-finance",
+          "vpn-reset",
+          "remote",
+          "expenses",
+          "holiday"
+        ],
+        "bm25": [
+          "backup-check",
+          "backup"
+        ],
+        "hybrid": [
+          "backup-check",
+          "backup",
+          "vpn-routing",
+          "vpn-renew",
+          "support",
+          "incident",
+          "retention",
+          "password",
+          "procurement",
+          "offboarding",
+          "onboarding",
+          "retention-finance",
+          "vpn-reset",
+          "remote",
+          "expenses",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "query": "¿Qué accesos se eliminan cuando alguien deja la empresa?",
+      "relevant": [
+        "offboarding"
+      ],
+      "ranks": {
+        "dense": [
+          "offboarding",
+          "retention",
+          "password",
+          "vpn-reset",
+          "onboarding",
+          "retention-finance",
+          "vpn-routing",
+          "incident",
+          "remote",
+          "backup-check",
+          "vpn-renew",
+          "backup",
+          "expenses",
+          "support",
+          "holiday",
+          "procurement"
+        ],
+        "bm25": [
+          "retention",
+          "offboarding",
+          "remote",
+          "holiday",
+          "expenses",
+          "support",
+          "onboarding",
+          "vpn-routing",
+          "backup",
+          "backup-check",
+          "procurement",
+          "retention-finance",
+          "vpn-renew",
+          "vpn-reset"
+        ],
+        "hybrid": [
+          "offboarding",
+          "retention",
+          "remote",
+          "onboarding",
+          "vpn-routing",
+          "vpn-reset",
+          "expenses",
+          "retention-finance",
+          "holiday",
+          "support",
+          "backup-check",
+          "backup",
+          "vpn-renew",
+          "procurement",
+          "password",
+          "incident"
+        ]
+      }
+    },
+    {
+      "id": "q11",
+      "query": "RET-031",
+      "relevant": [
+        "retention"
+      ],
+      "ranks": {
+        "dense": [
+          "retention",
+          "retention-finance",
+          "backup-check",
+          "backup",
+          "incident",
+          "onboarding",
+          "vpn-renew",
+          "offboarding",
+          "remote",
+          "vpn-routing",
+          "procurement",
+          "support",
+          "expenses",
+          "vpn-reset",
+          "password",
+          "holiday"
+        ],
+        "bm25": [
+          "retention",
+          "retention-finance"
+        ],
+        "hybrid": [
+          "retention",
+          "retention-finance",
+          "backup-check",
+          "backup",
+          "incident",
+          "onboarding",
+          "vpn-renew",
+          "offboarding",
+          "remote",
+          "vpn-routing",
+          "procurement",
+          "support",
+          "expenses",
+          "vpn-reset",
+          "password",
+          "holiday"
+        ]
+      }
+    },
+    {
+      "id": "q12",
+      "query": "¿Necesito autorización para adquirir equipos por dos mil euros?",
+      "relevant": [
+        "procurement"
+      ],
+      "ranks": {
+        "dense": [
+          "procurement",
+          "onboarding",
+          "password",
+          "expenses",
+          "incident",
+          "vpn-renew",
+          "retention",
+          "offboarding",
+          "remote",
+          "retention-finance",
+          "vpn-reset",
+          "support",
+          "holiday",
+          "vpn-routing",
+          "backup-check",
+          "backup"
+        ],
+        "bm25": [
+          "procurement",
+          "retention",
+          "remote",
+          "retention-finance",
+          "expenses"
+        ],
+        "hybrid": [
+          "procurement",
+          "retention",
+          "expenses",
+          "remote",
+          "retention-finance",
+          "onboarding",
+          "password",
+          "incident",
+          "vpn-renew",
+          "offboarding",
+          "vpn-reset",
+          "support",
+          "holiday",
+          "vpn-routing",
+          "backup-check",
+          "backup"
+        ]
+      }
+    }
+  ]
+}
