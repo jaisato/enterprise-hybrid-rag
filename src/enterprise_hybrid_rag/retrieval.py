@@ -11,6 +11,12 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from enterprise_hybrid_rag.embeddings import Embedder, vector_literal
 from enterprise_hybrid_rag.ingestion_models import Locator
 from enterprise_hybrid_rag.ranking import bm25, ranked, rrf
+from enterprise_hybrid_rag.reranking import (
+    MAX_RERANK_CANDIDATES,
+    Reranker,
+    RerankError,
+    validate_scores,
+)
 
 MAX_SCOPE_CHUNKS = 10_000
 Mode = Literal["dense", "bm25", "hybrid"]
@@ -22,6 +28,8 @@ class SearchRequest(BaseModel):
     top_k: int = Field(default=10, ge=1, le=50)
     candidate_limit: int = Field(default=100, ge=1, le=200)
     document_ids: list[UUID] | None = Field(default=None, min_length=1, max_length=100)
+    rerank: bool = False
+    rerank_candidates: int = Field(default=50, ge=1, le=MAX_RERANK_CANDIDATES)
 
     @field_validator("query")
     @classmethod
@@ -34,6 +42,8 @@ class SearchRequest(BaseModel):
     def enough_candidates(self) -> "SearchRequest":
         if self.candidate_limit < self.top_k:
             raise ValueError("candidate_limit must be at least top_k")
+        if self.rerank and not self.top_k <= self.rerank_candidates <= self.candidate_limit:
+            raise ValueError("rerank_candidates must be between top_k and candidate_limit")
         return self
 
 
@@ -50,12 +60,15 @@ class SearchHit(BaseModel):
     bm25_score: float | None = None
     dense_rank: int | None = None
     bm25_rank: int | None = None
+    retrieval_score: float | None = None
+    rerank_score: float | None = None
 
 
 class SearchResponse(BaseModel):
     mode: Mode
     model_id: str
     results: list[SearchHit]
+    reranker_model_id: str | None = None
 
 
 class IndexNotReady(Exception):
@@ -67,7 +80,11 @@ class ScopeTooLarge(Exception):
 
 
 async def search(
-    connection: AsyncConnection, tenant: UUID, request: SearchRequest, embedder: Embedder
+    connection: AsyncConnection,
+    tenant: UUID,
+    request: SearchRequest,
+    embedder: Embedder,
+    reranker: Reranker | None = None,
 ) -> SearchResponse:
     vector = None
     if request.mode != "bm25":
@@ -125,10 +142,23 @@ async def search(
             (dense_order, dense) if request.mode == "dense" else (lexical_order, lexical)
         )
         scores = {index: source[index] for index in order}
-    selected = sorted(scores, key=lambda index: (-scores[index], ids[index]))[: request.top_k]
+    selected = sorted(scores, key=lambda index: (-scores[index], ids[index]))
+    rerank_scores: dict[int, float] = {}
+    if request.rerank:
+        if reranker is None:
+            raise RerankError("Reranker unavailable")
+        selected = selected[: request.rerank_candidates]
+        values = await asyncio.to_thread(
+            reranker.score, request.query, [rows[index]["content"] for index in selected]
+        )
+        validate_scores(values, len(selected))
+        rerank_scores = dict(zip(selected, values, strict=True))
+        selected.sort(key=lambda index: (-rerank_scores[index], ids[index]))
+    selected = selected[: request.top_k]
     return SearchResponse(
         mode=request.mode,
         model_id=embedder.model_id,
+        reranker_model_id=reranker.model_id if request.rerank and reranker else None,
         results=[
             SearchHit(
                 **{
@@ -143,7 +173,9 @@ async def search(
                         "locator",
                     )
                 },
-                score=scores[index],
+                score=rerank_scores.get(index, scores[index]),
+                retrieval_score=scores[index] if request.rerank else None,
+                rerank_score=rerank_scores.get(index),
                 dense_score=dense[index] if vector else None,
                 bm25_score=lexical[index] if request.mode != "dense" else None,
                 dense_rank=dense_ranks.get(index),

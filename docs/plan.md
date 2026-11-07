@@ -1,6 +1,6 @@
 # Plan de implementación
 
-Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan después de integrar la anterior. Las pruebas acompañan cada entrega. No se fusionan PR automáticamente.
+Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tiene su propia rama y PR, y las PR dependientes se encadenan para revisar únicamente su incremento. Las fases dependientes comienzan después de integrar la anterior. Las pruebas acompañan cada entrega. No se fusionan PR automáticamente.
 
 ## Fase 1 — Base reproducible (`phase/01-foundation`)
 
@@ -27,10 +27,12 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 - [x] Embeddings, búsqueda densa, BM25 real y RRF; comprobar aislamiento antes del ranking final.
 - [x] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
 
-## Fase 5 — Generación (`phase/05-reranking-generation`)
+## Fase 5 — Generación, por funcionalidades
 
-- [ ] Cross-encoder, adaptador LLM, SSE, citas verificadas y abstención sin evidencia.
-- [ ] Probar desconexiones, errores, límites y documentos con instrucciones maliciosas.
+- [x] 5a — `phase/05a-reranking`: cross-encoder multilingüe local sobre candidatos autorizados; límites, modelo fijado y referencias conservadas. [Contrato y validación](reranking.md).
+- [ ] 5b — `phase/05b-llm-adapter`: adaptador LLM configurable, secretos, límites, cancelación y errores sanitizados.
+- [ ] 5c — `phase/05c-grounded-answers`: respuestas con citas verificadas contra fragmentos autorizados y abstención sin evidencia; documentos tratados como datos no confiables.
+- [ ] 5d — `phase/05d-answer-streaming`: SSE, eventos de progreso y respuesta verificada, desconexiones y limpieza de recursos.
 
 ## Fase 6 — Demo (`phase/06-demo-interface`)
 
@@ -59,4 +61,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). OCR y fase 4 están completados en la [PR #9](https://github.com/jaisato/enterprise-hybrid-rag/pull/9), con [validación y mediciones](validation-phase04.md). La siguiente etapa es la fase 5: reranking y generación con citas; todavía no se ha iniciado. El despliegue público corresponde a la fase 9.
+Las fases 1 a 4 están fusionadas, incluidas las PR #8 y #9. La fase 5 se implementa por funcionalidades en PR separadas, empezando por 5a. El despliegue público corresponde a la fase 9.

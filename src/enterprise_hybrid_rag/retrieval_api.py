@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from enterprise_hybrid_rag.access import Context, Role
 from enterprise_hybrid_rag.embeddings import Embedder, EmbeddingError
+from enterprise_hybrid_rag.reranking import Reranker, RerankError
 from enterprise_hybrid_rag.retrieval import (
     IndexNotReady,
     ScopeTooLarge,
@@ -25,7 +26,11 @@ async def retrieve(
     await context.require_role(tenant_id, Role.VIEWER, "search.query")
     try:
         response = await search(
-            context.connection, tenant_id, body, cast(Embedder, request.app.state.embedder)
+            context.connection,
+            tenant_id,
+            body,
+            cast(Embedder, request.app.state.embedder),
+            cast(Reranker, request.app.state.reranker),
         )
     except IndexNotReady:
         raise HTTPException(
@@ -35,5 +40,9 @@ async def retrieve(
         raise HTTPException(422, "Search scope exceeds 10000 chunks; narrow document_ids") from None
     except EmbeddingError:
         raise HTTPException(503, "Search model temporarily unavailable") from None
+    except RerankError:
+        raise HTTPException(
+            503, "Search reranker temporarily unavailable", headers={"Retry-After": "2"}
+        ) from None
     context.record("search.query", "allowed", tenant_id)
     return response

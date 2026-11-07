@@ -23,7 +23,9 @@ Compose provisiona los roles y aplica las migraciones antes de iniciar API, work
 
 `make bootstrap` genera contraseñas locales aleatorias en `.env` con permisos `600`, completa las variables nuevas y conserva los valores existentes. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
 
-Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 143 MB en total. La inferencia y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan embeddings deterministas de prueba; el smoke Docker y la [medición preliminar](docs/validation-phase04.md) usan E5 real.
+Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 279 MB en total, incluido el reranker. La inferencia y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan adaptadores deterministas de prueba; el smoke Docker y las mediciones usan modelos reales.
+
+La fase 5 se entrega en PR por funcionalidad. La primera incorpora [reranking multilingüe local](docs/reranking.md), opcional mediante `rerank: true` en el endpoint de búsqueda; generación y streaming se entregan en las siguientes.
 
 ## Calidad
 

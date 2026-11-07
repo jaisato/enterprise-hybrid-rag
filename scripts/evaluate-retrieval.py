@@ -12,22 +12,31 @@ import numpy as np
 
 from enterprise_hybrid_rag.embeddings import LocalEmbedder
 from enterprise_hybrid_rag.ranking import bm25, ranked, rrf, term_counts
+from enterprise_hybrid_rag.reranking import LocalReranker
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--corpus", type=Path, default=Path("docs/benchmarks/phase04-corpus.json"))
-parser.add_argument("--output", type=Path, default=Path("docs/benchmarks/phase04-results.json"))
+parser.add_argument("--output", type=Path)
+parser.add_argument("--rerank", action="store_true")
 args = parser.parse_args()
+args.output = args.output or Path(
+    "docs/benchmarks/phase05a-results.json"
+    if args.rerank
+    else "docs/benchmarks/phase04-results.json"
+)
 raw = args.corpus.read_bytes()
 data = json.loads(raw)
 documents, queries = data["documents"], data["queries"]
 ids = [document["id"] for document in documents]
 corpus = [term_counts(document["text"]) for document in documents]
 embedder = LocalEmbedder()
+reranker = LocalReranker() if args.rerank else None
 start = time.perf_counter()
 vectors = np.asarray(embedder.passages([document["text"] for document in documents]))
 index_seconds = time.perf_counter() - start
 metrics = {
-    mode: {"recall@1": [], "recall@3": [], "mrr": []} for mode in ("dense", "bm25", "hybrid")
+    mode: {"recall@1": [], "recall@3": [], "mrr": []}
+    for mode in ("dense", "bm25", "hybrid") + (("hybrid_reranked",) if reranker else ())
 }
 rows, timings = [], []
 for query in queries:
@@ -37,10 +46,17 @@ for query in queries:
     lexical = ranked(bm25(query["text"], corpus), ids, positive=True)
     scores = rrf([dense[:100], lexical[:100]])
     hybrid = sorted(scores, key=lambda index: (-scores[index], ids[index]))
+    orders = [("dense", dense), ("bm25", lexical), ("hybrid", hybrid)]
+    if reranker:
+        pool = hybrid[:50]
+        logits = reranker.score(query["text"], [documents[index]["text"] for index in pool])
+        orders.append(
+            ("hybrid_reranked", [pool[index] for index in ranked(logits, [ids[i] for i in pool])])
+        )
     timings.append((time.perf_counter() - start) * 1000)
     result = {"id": query["id"], "query": query["text"], "relevant": query["relevant"], "ranks": {}}
     relevant = set(query["relevant"])
-    for mode, order in (("dense", dense), ("bm25", lexical), ("hybrid", hybrid)):
+    for mode, order in orders:
         ordered_ids = [ids[index] for index in order]
         positions = [ordered_ids.index(key) + 1 for key in relevant if key in ordered_ids]
         for k in (1, 3):
@@ -53,6 +69,7 @@ for query in queries:
 report = {
     "recorded_at": datetime.now(UTC).isoformat(),
     "model_id": embedder.model_id,
+    "reranker_model_id": reranker.model_id if reranker else None,
     "corpus_sha256": hashlib.sha256(raw).hexdigest(),
     "document_count": len(documents),
     "query_count": len(queries),

@@ -17,6 +17,7 @@ from enterprise_hybrid_rag.database import Database, DatabaseProbe
 from enterprise_hybrid_rag.embeddings import Embedder, LocalEmbedder
 from enterprise_hybrid_rag.ingestion_api import BodyLimitMiddleware
 from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
+from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
 
 logger = logging.getLogger(__name__)
@@ -36,6 +37,7 @@ def create_app(
     *,
     database: DatabaseProbe | None = None,
     embedder: Embedder | None = None,
+    reranker: Reranker | None = None,
 ) -> FastAPI:
     config = settings if settings is not None else Settings()
 
@@ -44,6 +46,7 @@ def create_app(
         pool = database if database is not None else Database(config)
         app.state.database = pool
         app.state.embedder = embedder if embedder is not None else LocalEmbedder()
+        app.state.reranker = reranker if reranker is not None else LocalReranker()
         try:
             yield
         finally:

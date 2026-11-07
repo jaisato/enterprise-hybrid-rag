@@ -107,7 +107,9 @@ def test_asset_cli_selects_models_and_reports_safe_failure(
     monkeypatch.setattr(assets, "provision", provision)
     monkeypatch.setattr(sys, "argv", ["rag-assets", "--directory", str(tmp_path)])
     assets.main()
-    assert provision.call_args.args[1] == assets.OCR_ARTIFACTS + assets.EMBEDDING_ARTIFACTS
+    assert provision.call_args.args[1] == (
+        assets.OCR_ARTIFACTS + assets.EMBEDDING_ARTIFACTS + assets.RERANK_ARTIFACTS
+    )
     monkeypatch.setattr(sys, "argv", ["rag-assets", "--ocr-only"])
     assets.main()
     assert provision.call_args.args[1] == assets.OCR_ARTIFACTS
