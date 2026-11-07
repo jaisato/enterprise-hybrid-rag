@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 4 implementada, pendiente de revisión.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La generación de respuestas corresponde a la fase 5.
+**Estado: OCR y fase 4 completados.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La generación de respuestas corresponde a la fase 5.
 
 ## Arranque local
 

@@ -2,6 +2,8 @@
 
 Fecha: 2026-11-06. Rama: `phase/04-hybrid-retrieval`, basada en `main` después de fusionar la PR #6 y la actualización de mypy de la PR #3. OCR se entrega en el primer commit; búsqueda híbrida en el siguiente.
 
+Revisión de cierre, 2026-11-07: contrastados los requisitos de OCR y fase 4, los cambios de la PR #9 y las correcciones de sus dos revisiones automáticas. La PR #8 actualiza únicamente ReportLab de desarrollo a 5.1.0 y su bloqueo de dependencias. Ambas PR se comprobaron juntas con `make check`: **238 pruebas, 98,50 % de cobertura, Ruff y mypy correctos**, sin nuevos cambios necesarios en la implementación.
+
 ## Calidad y aislamiento
 
 `make check`: **238 pruebas y 98,50 % de cobertura**, incluyendo ramas; Ruff, formato y mypy estricto correctos. PostgreSQL/pgvector efímero. Se comprueban OCR real en PDF e imágenes DOCX, publicación atómica, reintentos, modelo/pooling, BM25 con cálculo manual, RRF, variantes de búsqueda, versiones activas y espacios de embeddings. El conjunto cubre lectura SQL directa, permisos por documento, revocación, actor con acceso a dos empresas y ausencia de efectos de documentos ocultos en las puntuaciones. Suite repetida con SQLAlchemy 2.1.6 tras integrar las actualizaciones de `main`.

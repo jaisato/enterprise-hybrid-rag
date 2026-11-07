@@ -59,4 +59,4 @@ Cada fase tiene una rama y PR independientes. Las fases dependientes comienzan d
 
 ## Próximo paso
 
-Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). OCR y fase 4 están implementados en `phase/04-hybrid-retrieval`, con [validación y mediciones](validation-phase04.md). Pendiente: revisar y fusionar su PR antes de iniciar la fase 5. El despliegue público corresponde a la fase 9.
+Las fases 1 a 3 están fusionadas, incluida la [PR #6](https://github.com/jaisato/enterprise-hybrid-rag/pull/6). OCR y fase 4 están completados en la [PR #9](https://github.com/jaisato/enterprise-hybrid-rag/pull/9), con [validación y mediciones](validation-phase04.md). La siguiente etapa es la fase 5: reranking y generación con citas; todavía no se ha iniciado. El despliegue público corresponde a la fase 9.
