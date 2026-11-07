@@ -13,7 +13,7 @@ logs:
 	docker compose logs -f api worker indexer db
 
 run:
-	uv run --locked uvicorn enterprise_hybrid_rag.main:create_app --factory --reload
+	uv run --locked uvicorn enterprise_hybrid_rag.main:create_app --factory --no-access-log --reload
 
 worker:
 	uv run --locked rag-worker

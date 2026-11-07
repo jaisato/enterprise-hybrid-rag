@@ -22,6 +22,7 @@ from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
 from enterprise_hybrid_rag.llm import ChatGenerator, Generator
 from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
+from enterprise_hybrid_rag.telemetry import CorrelationMiddleware, configure_logging
 from enterprise_hybrid_rag.ui import mount_ui
 
 logger = logging.getLogger(__name__)
@@ -45,6 +46,7 @@ def create_app(
     generator: Generator | None = None,
 ) -> FastAPI:
     config = settings if settings is not None else Settings()
+    configure_logging()
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -54,6 +56,7 @@ def create_app(
         app.state.reranker = reranker if reranker is not None else LocalReranker()
         llm = generator if generator is not None else ChatGenerator(config)
         app.state.generator = llm
+        app.state.llm_model = config.llm_model
         app.state.answer_min_rerank_score = config.answer_min_rerank_score
         try:
             yield
@@ -77,6 +80,7 @@ def create_app(
     app.include_router(answers_router)
     app.include_router(streaming_router)
     app.add_middleware(BodyLimitMiddleware)
+    app.add_middleware(CorrelationMiddleware)
 
     @app.get("/health/live", tags=["health"])
     async def liveness() -> Liveness:

@@ -1,0 +1,11 @@
+# Trazabilidad y consumo
+
+Cada petición HTTP recibe un UUID generado por el servidor en `X-Request-ID`. Ese identificador se conserva en el contrato JSON/SSE y en los eventos de auditoría. No se confía en el identificador enviado por el cliente. Los logs JSON contienen método conocido, plantilla de ruta (sin identificadores ni query string), estado, duración y finalización del cuerpo; incluyen fallos de autenticación, validación y desconexiones. `make run` y Docker desactivan el access log de Uvicorn para evitar registrar URLs sin filtrar.
+
+`private.audit_events.details` acepta metadatos limitados a 8 KiB y una lista explícita de claves. Los eventos de respuestas guardan tiempos de recuperación/generación, modelos de embeddings y reranking con sus revisiones fijadas, modelo LLM configurado, identificadores de fragmentos/versiones y consumo comunicado por el proveedor. No se guardan preguntas, contenido, citas, títulos, cabeceras, tokens, URLs de proveedores ni mensajes de excepción. El modelo de datos Python rechaza campos no previstos y valores inválidos; el usuario SQL de la aplicación solo puede añadir eventos mediante la función autenticada.
+
+El consumo se captura antes de validar la respuesta: también se conserva si el modelo se abstiene o devuelve citas inválidas. La ausencia de `usage` significa consumo desconocido, nunca cero. `no_evidence` indica que no se llamó al LLM. No se calculan importes monetarios sin una tarifa/configuración verificable. El identificador configurado del modelo LLM no garantiza una revisión inmutable del proveedor; debe fijarse operativamente si se requiere reproducibilidad.
+
+Los registros de error/cancelación se intentan guardar durante un máximo de dos segundos, sin ocultar el error original. Si la base no está disponible o la credencial ha sido revocada, puede no existir evento terminal durable: el registro HTTP y su correlación permanecen disponibles. Un evento `answers.complete` autorizado significa validación y autorización final correctas, no confirma recepción por parte del navegador. La entrega SSE puede interrumpirse posteriormente.
+
+Estas trazas son logs estructurados y eventos PostgreSQL correlacionados; no requieren ni simulan un colector OpenTelemetry. La política de retención y el envío a almacenamiento externo se concretarán en producción.

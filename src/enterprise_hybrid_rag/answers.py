@@ -1,13 +1,14 @@
 """Grounded answer contract and source validation, independent of HTTP and storage."""
 
 import json
+from collections.abc import Callable
 from typing import Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from enterprise_hybrid_rag.ingestion_models import Locator
-from enterprise_hybrid_rag.llm import Generator, Usage
+from enterprise_hybrid_rag.llm import Completion, Generator, Usage
 from enterprise_hybrid_rag.retrieval import SearchHit, SearchRequest
 
 ABSTENTION = "No hay evidencia suficiente en los documentos disponibles para responder."
@@ -87,7 +88,11 @@ def abstain(
 
 
 async def generate_answer(
-    query: str, evidence: list[SearchHit], generator: Generator, request_id: UUID
+    query: str,
+    evidence: list[SearchHit],
+    generator: Generator,
+    request_id: UUID,
+    on_completion: Callable[[Completion], None] | None = None,
 ) -> AnswerResponse:
     if not evidence:
         return abstain(request_id, "no_evidence")
@@ -100,6 +105,8 @@ async def generate_answer(
         ensure_ascii=False,
     )
     completion = await generator.complete(SYSTEM_PROMPT, user)
+    if on_completion is not None:
+        on_completion(completion)
     try:
         draft = _Draft.model_validate_json(completion.text)
     except ValidationError:

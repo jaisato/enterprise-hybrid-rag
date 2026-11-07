@@ -44,7 +44,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 ## Fase 7 — Auditoría (`phase/07-audit-observability`)
 
-- [ ] 7a — `phase/07a-observability`: trazas correlacionadas, tiempos, consumo y versiones; redacción de secretos.
+- [x] 7a — `phase/07a-observability`: trazas correlacionadas, tiempos, consumo y versiones; redacción de secretos.
 - [ ] 7b — `phase/07b-audit-integrity`: registro protegido, detección de alteraciones, verificación y exportación de anclajes.
 - [ ] 7c — `phase/07c-usage-controls`: límites compartidos por empresa y consulta administrativa de métricas/auditoría.
 
@@ -65,4 +65,4 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 ## Próximo paso
 
-Las fases 1 a 6 están implementadas, incluida la interfaz de documentos y consultas con fuentes. Tras integrar las tres entregas de fase 6 se inicia la fase 7 por features: observabilidad, integridad de auditoría y límites/consulta administrativa. La generación real requiere configurar servidor y modelo; la calibración y evaluación de calidad corresponden a la fase 8. Producción y release corresponden a las fases 9 y 10.
+Las fases 1 a 6 están implementadas, incluida la interfaz de documentos y consultas con fuentes. Las PR #14, #15 y #16 están fusionadas. La fase 7 avanza por features: observabilidad, integridad de auditoría y límites/consulta administrativa. La generación real requiere configurar servidor y modelo; la calibración y evaluación de calidad corresponden a la fase 8. Producción y release corresponden a las fases 9 y 10.
