@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fase 5 implementada en PR por funcionalidades, pendiente de integración.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
+**Estado: fases 1 a 5 integradas en `main`; siguiente fase: interfaz de demo.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
 
 ## Arranque local
 
@@ -23,7 +23,7 @@ Compose provisiona los roles y aplica las migraciones antes de iniciar API, work
 
 `make bootstrap` genera contraseñas locales aleatorias en `.env` con permisos `600`, completa las variables nuevas y conserva los valores existentes. Los puertos se publican en `127.0.0.1`. `make down` conserva el volumen de desarrollo.
 
-Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 279 MB en total, incluido el reranker. La inferencia y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan adaptadores deterministas de prueba; el smoke Docker y las mediciones de recuperación usan OCR, embeddings y reranker reales. El LLM de generación se prueba con proveedores simulados.
+Bootstrap y la construcción Docker descargan modelos fijados por revisión y SHA-256: unos 279 MB en total, incluido el reranker. Los embeddings, el reranking y el OCR funcionan localmente, sin claves de proveedores ni descargas en ejecución. Los tests de calidad usan adaptadores deterministas de prueba; el smoke Docker y las mediciones de recuperación usan OCR, embeddings y reranker reales. El LLM de generación se prueba con proveedores simulados.
 
 La fase 5 se entrega en PR por funcionalidad. La primera incorpora [reranking multilingüe local](docs/reranking.md), opcional mediante `rerank: true` en el endpoint de búsqueda. El [adaptador LLM configurable](docs/generation-provider.md) queda desactivado hasta indicar servidor y modelo. Ya está disponible el endpoint de [respuestas con citas y abstención](docs/answers.md) y [SSE con cancelación](docs/answer-streaming.md).
 
@@ -38,7 +38,7 @@ make typecheck         # mypy estricto
 make check             # Todos los controles anteriores salvo test unitario duplicado
 ```
 
-Cada PR ejecuta los mismos controles y verifica la imagen Docker. `coverage.xml` queda disponible como artefacto de CI. No se necesitan claves de modelos para esta fase.
+Cada PR ejecuta los mismos controles y verifica la imagen Docker. `coverage.xml` queda disponible como artefacto de CI. Las pruebas no requieren claves de proveedores. La generación real necesita configurar un servidor, un modelo y, si el proveedor lo exige, su clave.
 
 ## Organización
 

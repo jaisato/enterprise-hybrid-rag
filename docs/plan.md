@@ -1,6 +1,6 @@
 # Plan de implementación
 
-Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tiene su propia rama y PR, y las PR dependientes se encadenan para revisar únicamente su incremento. Las fases dependientes comienzan después de integrar la anterior. Las pruebas acompañan cada entrega. No se fusionan PR automáticamente.
+Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tiene su propia rama y PR, y las PR dependientes se encadenan para revisar únicamente su incremento. Las fases dependientes comienzan después de integrar la anterior. Las pruebas acompañan cada entrega. Las PR se revisan antes de fusionarlas.
 
 ## Fase 1 — Base reproducible (`phase/01-foundation`)
 
@@ -28,6 +28,8 @@ Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tie
 - [x] Medir baseline vectorial y recuperación híbrida; validar extensiones y licencias.
 
 ## Fase 5 — Generación, por funcionalidades
+
+Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-rag/pull/10) → [#11](https://github.com/jaisato/enterprise-hybrid-rag/pull/11) → [#12](https://github.com/jaisato/enterprise-hybrid-rag/pull/12) → [#13](https://github.com/jaisato/enterprise-hybrid-rag/pull/13). Validación del conjunto: 336 pruebas, 98,77 % de cobertura y smoke Docker con modelos locales reales; el proveedor de generación se simula en las pruebas.
 
 - [x] 5a — `phase/05a-reranking`: cross-encoder multilingüe local sobre candidatos autorizados; límites, modelo fijado y referencias conservadas. [Contrato y validación](reranking.md).
 - [x] 5b — `phase/05b-llm-adapter`: adaptador LLM configurable, secretos, límites, cancelación y errores sanitizados. [Configuración y contrato](generation-provider.md).
@@ -61,4 +63,4 @@ Cada fase tiene entregas independientes. Desde la fase 5, cada funcionalidad tie
 
 ## Próximo paso
 
-Las fases 1 a 4 están fusionadas, incluidas las PR #8 y #9. La fase 5 está implementada en cuatro PR encadenadas por funcionalidades, pendientes de integración. La generación admite un proveedor configurable; su calidad con un LLM real queda pendiente de configurarlo y evaluarlo. El despliegue público corresponde a la fase 9.
+Las fases 1 a 5 están integradas en `main`, incluido el OCR. El siguiente desarrollo es la fase 6: interfaz React/TypeScript para chat, fuentes, documentos y estados de ingesta, con recorridos Playwright por permisos. Antes de probar generación real en la demo hay que configurar servidor y modelo LLM; la calibración y evaluación de calidad corresponden a la fase 8. También quedan la auditoría avanzada (fase 7), producción (fase 9) y documentación pública/release (fase 10).
