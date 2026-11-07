@@ -1,11 +1,15 @@
 """Short authorization transactions around generation; no DB lease while awaiting an LLM."""
 
+import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from typing import Annotated, cast
-from uuid import UUID, uuid4
+from time import perf_counter
+from typing import Annotated, Literal, cast
+from uuid import UUID
 
+import anyio
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import text
@@ -13,7 +17,7 @@ from sqlalchemy import text
 from enterprise_hybrid_rag.access import AccessContext, Role, access_context, bearer
 from enterprise_hybrid_rag.answers import AnswerRequest, AnswerResponse, generate_answer
 from enterprise_hybrid_rag.embeddings import Embedder, EmbeddingError
-from enterprise_hybrid_rag.llm import Generator, LLMError
+from enterprise_hybrid_rag.llm import Completion, Generator, LLMError
 from enterprise_hybrid_rag.reranking import Reranker, RerankError
 from enterprise_hybrid_rag.retrieval import (
     IndexNotReady,
@@ -22,7 +26,9 @@ from enterprise_hybrid_rag.retrieval import (
     SearchRequest,
     search,
 )
+from enterprise_hybrid_rag.telemetry import AuditDetails, SourceVersion, elapsed_ms, request_id
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/v1", tags=["answers"])
 Credentials = Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]
 
@@ -32,7 +38,13 @@ class AnswerSession:
     request: Request = field(repr=False)
     credentials: HTTPAuthorizationCredentials | None = field(repr=False)
     tenant_id: UUID
-    request_id: UUID = field(default_factory=uuid4)
+    request_id: UUID = field(init=False)
+    started: float = field(default_factory=perf_counter)
+    details: AuditDetails = field(default_factory=AuditDetails)
+
+    def __post_init__(self) -> None:
+        self.request_id = request_id(self.request)
+        self.details.llm_model = getattr(self.request.app.state, "llm_model", None)
 
     @asynccontextmanager
     async def access(self) -> AsyncIterator[AccessContext]:
@@ -43,6 +55,9 @@ class AnswerSession:
     async def prepare(self, body: AnswerRequest) -> list[SearchHit]:
         async with self.access() as context:
             await context.require_role(self.tenant_id, Role.VIEWER, "answers.request")
+            started = perf_counter()
+            self.details.embedder = self.request.app.state.embedder.model_id
+            self.details.reranker = self.request.app.state.reranker.model_id
             try:
                 result = await search(
                     context.connection,
@@ -57,10 +72,14 @@ class AnswerSession:
                     cast(Reranker, self.request.app.state.reranker),
                 )
             except ScopeTooLarge:
+                self.details.reason = "scope_too_large"
+                context.record("answers.request", "denied", self.tenant_id, details=self.details)
                 raise HTTPException(
                     422, "Search scope exceeds 10000 chunks; narrow document_ids"
                 ) from None
             except (IndexNotReady, EmbeddingError, RerankError):
+                self.details.reason = "retrieval_unavailable"
+                context.record("answers.request", "denied", self.tenant_id, details=self.details)
                 raise HTTPException(
                     503, "Answer evidence temporarily unavailable", headers={"Retry-After": "2"}
                 ) from None
@@ -70,14 +89,21 @@ class AnswerSession:
                 for hit in result.results
                 if hit.rerank_score is not None and hit.rerank_score >= threshold
             ]
-            context.record("answers.request", "allowed", self.tenant_id)
+            self.details.retrieval_ms = elapsed_ms(started)
+            self.details.sources = [
+                SourceVersion(chunk_id=hit.chunk_id, version_id=hit.version_id, version=hit.version)
+                for hit in evidence
+            ]
+            context.record("answers.request", "allowed", self.tenant_id, details=self.details)
             return evidence
 
     async def finish(self, evidence: list[SearchHit]) -> None:
         # New READ COMMITTED transaction rechecks token expiry, revocation, membership,
         # document permissions, active version and source content before returning any answer.
         async with self.access() as context:
-            await context.require_role(self.tenant_id, Role.VIEWER, "answers.complete")
+            await context.require_role(
+                self.tenant_id, Role.VIEWER, "answers.complete", self.details
+            )
             if evidence:
                 rows = (
                     await context.connection.execute(
@@ -93,26 +119,64 @@ class AnswerSession:
                 ).all()
                 visible = {row.id: row.content for row in rows}
                 if any(visible.get(hit.chunk_id) != hit.content for hit in evidence):
-                    context.record("answers.complete", "denied", self.tenant_id)
+                    self.details.status = "rejected"
+                    self.details.reason = "authorization_changed"
+                    context.record(
+                        "answers.complete", "denied", self.tenant_id, details=self.details
+                    )
                     raise HTTPException(409, "Answer sources changed; retry the query")
-            context.record("answers.complete", "allowed", self.tenant_id)
+            context.record("answers.complete", "allowed", self.tenant_id, details=self.details)
 
     async def generate(self, body: AnswerRequest, evidence: list[SearchHit]) -> AnswerResponse:
+        started = perf_counter()
+
+        def completed(completion: Completion) -> None:
+            self.details.usage = completion.usage
+
         try:
             answer = await generate_answer(
                 body.query,
                 evidence,
                 cast(Generator, self.request.app.state.generator),
                 self.request_id,
+                on_completion=completed,
             )
         except LLMError:
+            await self.failed("provider_unavailable", started)
             raise HTTPException(
                 503,
                 "Generation provider unavailable or not configured",
                 headers={"Retry-After": "2"},
             ) from None
+        except asyncio.CancelledError:
+            await self.failed("cancelled", started)
+            raise
+        except Exception:
+            await self.failed("internal_error", started)
+            raise
+        self.details.generation_ms = elapsed_ms(started)
+        self.details.total_ms = elapsed_ms(self.started)
+        self.details.status = answer.status
+        self.details.reason = answer.reason
         await self.finish(evidence)
         return answer
+
+    async def failed(
+        self, reason: Literal["provider_unavailable", "cancelled", "internal_error"], started: float
+    ) -> None:
+        self.details.generation_ms = elapsed_ms(started)
+        self.details.total_ms = elapsed_ms(self.started)
+        self.details.status = "cancelled" if reason == "cancelled" else "failed"
+        self.details.reason = reason
+        # Cleanup cannot replace the original error or hang after a disconnected client.
+        with anyio.move_on_after(2, shield=True):
+            try:
+                async with self.access() as context:
+                    context.record(
+                        "answers.complete", "denied", self.tenant_id, details=self.details
+                    )
+            except Exception:
+                logger.warning("answer_failure_audit_unavailable")
 
 
 @router.post("/tenants/{tenant_id}/answers")

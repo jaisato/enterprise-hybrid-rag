@@ -11,7 +11,7 @@ from sqlalchemy.pool import NullPool
 
 from enterprise_hybrid_rag import indexer, retrieval
 from enterprise_hybrid_rag.access import set_credential
-from enterprise_hybrid_rag.llm import Completion, LLMError
+from enterprise_hybrid_rag.llm import Completion, LLMError, Usage
 from enterprise_hybrid_rag.reranking import RerankError
 from enterprise_hybrid_rag.tokens import token_digest
 from tests.integration.test_access import authorization
@@ -147,6 +147,7 @@ async def test_revocation_during_generation_prevents_answer_and_releases_databas
     adapters: tuple[FakeEmbedder, MagicMock, AsyncMock],
     change: str,
     expected: int,
+    owner: AsyncConnection,
 ) -> None:
     embedder, _, generator = adapters
     doc = await publish(client, auth_data, worker_engine, "Las vacaciones son veinte días.")
@@ -175,12 +176,25 @@ async def test_revocation_during_generation_prevents_answer_and_releases_databas
                 assert result.rowcount == 1
         finally:
             await engine.dispose()
-        return completion(system, user)
+        result = completion(system, user)
+        result.usage = Usage(prompt_tokens=40, completion_tokens=2, total_tokens=42)
+        return result
 
     generator.complete.side_effect = change_permissions
     result = answer(client, auth_data)
     assert result.status_code == expected, result.text
     assert "veinte" not in result.text
+    if change in {"membership", "document", "version"}:
+        details = await owner.scalar(
+            text(
+                "SELECT details FROM private.audit_events WHERE request_id=:id "
+                "AND action='answers.complete'"
+            ),
+            {"id": UUID(result.headers["x-request-id"])},
+        )
+        assert details["usage"]["total_tokens"] == 42
+        assert details["status"] == "rejected"
+        assert details["generation_ms"] >= 0
 
 
 async def test_provider_and_retrieval_failure_paths_are_safe(
