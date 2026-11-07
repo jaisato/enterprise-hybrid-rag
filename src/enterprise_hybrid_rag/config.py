@@ -1,5 +1,6 @@
 """Validated runtime configuration; credentials never appear in representations."""
 
+from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -78,6 +79,13 @@ class LLMSettings(BaseSettings):
 
 
 class Settings(LLMSettings):
+    ui_directory: Path | None = None
+
+    @field_validator("ui_directory", mode="before")
+    @classmethod
+    def empty_ui_directory(cls, value: object) -> object:
+        return None if value == "" else value
+
     answer_min_rerank_score: float = Field(default=0, ge=-100, le=100, allow_inf_nan=False)
     app_env: Literal["development", "test", "production"] = "development"
     database_url: SecretStr

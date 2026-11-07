@@ -38,13 +38,15 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 ## Fase 6 — Demo (`phase/06-demo-interface`)
 
-- [ ] React/TypeScript: chat, fuentes, gestión documental y estados de ingesta.
-- [ ] Identidades de demo controladas y recorridos Playwright con distintos permisos.
+- [x] 6a — `phase/06a-workspace`: React/TypeScript, sesión en memoria, espacios autorizados y biblioteca; distribución Docker y pruebas de navegador.
+- [ ] 6b — `phase/06b-document-workflows`: subida, versiones, estados de ingesta y procedencia OCR.
+- [ ] 6c — `phase/06c-cited-chat`: chat SSE, fuentes, cancelación y recorridos Playwright con identidades controladas contra la API real.
 
 ## Fase 7 — Auditoría (`phase/07-audit-observability`)
 
-- [ ] Trazas, consumo, límites, versiones, métricas y eventos protegidos con detección de alteraciones.
-- [ ] Verificar redacción de secretos, acceso a logs y correlación de eventos.
+- [ ] 7a — `phase/07a-observability`: trazas correlacionadas, tiempos, consumo y versiones; redacción de secretos.
+- [ ] 7b — `phase/07b-audit-integrity`: registro protegido, detección de alteraciones, verificación y exportación de anclajes.
+- [ ] 7c — `phase/07c-usage-controls`: límites compartidos por empresa y consulta administrativa de métricas/auditoría.
 
 ## Fase 8 — Evaluación (`phase/08-quality-benchmarks`)
 

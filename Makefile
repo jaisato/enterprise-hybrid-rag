@@ -54,3 +54,15 @@ smoke:
 
 migrate:
 	uv run --locked rag-migrate upgrade head
+
+.PHONY: ui-install ui-dev ui-check
+ui-install:
+	npm --prefix frontend ci
+
+ui-dev:
+	npm --prefix frontend run dev
+
+ui-check:
+	npm --prefix frontend run check
+	npm --prefix frontend run build
+	npm --prefix frontend test

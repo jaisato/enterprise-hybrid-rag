@@ -22,6 +22,7 @@ from enterprise_hybrid_rag.ingestion_api import router as ingestion_router
 from enterprise_hybrid_rag.llm import ChatGenerator, Generator
 from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 from enterprise_hybrid_rag.retrieval_api import router as retrieval_router
+from enterprise_hybrid_rag.ui import mount_ui
 
 logger = logging.getLogger(__name__)
 
@@ -94,4 +95,5 @@ def create_app(
             return Readiness(status="unavailable", checks={"database": "unavailable"})
         return Readiness(status="ok", checks={"database": "ok"})
 
+    mount_ui(app, config.ui_directory)
     return app

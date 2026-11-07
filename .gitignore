@@ -21,3 +21,6 @@ build/
 .aws/
 data/
 *.token.json
+node_modules/
+frontend/test-results/
+frontend/playwright-report/
