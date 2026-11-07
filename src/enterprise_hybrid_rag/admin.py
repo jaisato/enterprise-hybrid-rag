@@ -131,6 +131,22 @@ async def run_admin(args: argparse.Namespace, url: str) -> dict[str, str]:
     engine = create_async_engine(url, poolclass=NullPool, hide_parameters=True)
     try:
         async with engine.begin() as connection:
+            if args.command == "limits":
+                await connection.execute(
+                    text(
+                        "INSERT INTO private.tenant_limits"
+                        "(tenant_id,requests_per_minute,max_concurrent) "
+                        "VALUES(:tenant,:rate,:capacity) ON CONFLICT(tenant_id) DO UPDATE SET "
+                        "requests_per_minute=EXCLUDED.requests_per_minute, "
+                        "max_concurrent=EXCLUDED.max_concurrent"
+                    ),
+                    {
+                        "tenant": args.tenant,
+                        "rate": args.requests_per_minute,
+                        "capacity": args.max_concurrent,
+                    },
+                )
+                return {"status": "ok"}
             if args.command == "tenant":
                 return {"tenant_id": str(await create_tenant(connection, args.name))}
             if args.command == "user":
@@ -167,6 +183,10 @@ async def run_admin(args: argparse.Namespace, url: str) -> dict[str, str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Trusted local identity administration")
     commands = parser.add_subparsers(dest="command", required=True)
+    limits = commands.add_parser("limits")
+    limits.add_argument("--tenant", type=UUID, required=True)
+    limits.add_argument("--requests-per-minute", type=int, choices=range(1, 601), default=30)
+    limits.add_argument("--max-concurrent", type=int, choices=range(1, 9), default=2)
     tenant = commands.add_parser("tenant")
     tenant.add_argument("--name", required=True)
     user = commands.add_parser("user")

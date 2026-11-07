@@ -242,7 +242,7 @@ async def test_security_definers_are_private_and_use_fixed_search_path(
         .mappings()
         .all()
     )
-    assert len(rows) == 6
+    assert len(rows) == 11
     assert all(row["prosecdef"] and row["proconfig"] == ["search_path=pg_catalog"] for row in rows)
     assert all(not any(entry.startswith("=") for entry in row["proacl"]) for row in rows)
     assert await owner.scalar(text("SELECT count(*) FROM rag.documents")) == 0

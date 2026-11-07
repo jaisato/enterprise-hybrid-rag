@@ -2,7 +2,7 @@
 
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, respuestas con citas y auditoría verificable.
 
-**Estado: fases 1 a 6 implementadas; siguiente entrega: auditoría y observabilidad.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
+**Estado: fases 1 a 7 implementadas; siguiente entrega: evaluación de calidad y rendimiento.** PDF/DOCX con OCR local español/inglés, versiones y referencias al origen. Búsqueda semántica con E5 y pgvector, BM25 real y fusión RRF, con permisos aplicados antes de puntuar. Un indexador incorpora automáticamente los fragmentos nuevos y existentes. La fase 5 añade reranking local y generación con citas comprobadas contra las fuentes.
 
 ## Arranque local
 
@@ -54,3 +54,5 @@ docs/                      Plan, desarrollo y decisiones de arquitectura
 ```
 
 Consulta [el plan por fases](docs/plan.md), [la guía WSL2](docs/development.md), [la arquitectura](docs/architecture.md) y [las instrucciones de contribución](AGENTS.md).
+
+La fase 7 incorpora [trazabilidad y consumo](docs/observability.md), [verificación de integridad y anclajes](docs/audit-integrity.md), y [límites compartidos/panel administrativo](docs/usage-controls.md). El operador puede usar `rag-audit verify` para comprobar el registro y `rag-admin limits` para ajustar capacidad por empresa. La evaluación de calidad/rendimiento queda en la fase 8.

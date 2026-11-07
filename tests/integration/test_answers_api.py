@@ -184,6 +184,13 @@ async def test_revocation_during_generation_prevents_answer_and_releases_databas
     result = answer(client, auth_data)
     assert result.status_code == expected, result.text
     assert "veinte" not in result.text
+    assert (
+        await owner.scalar(
+            text("SELECT count(*) FROM private.answer_leases WHERE tenant_id=:tenant"),
+            {"tenant": UUID(auth_data["tenant_id"])},
+        )
+        == 0
+    )
     if change in {"membership", "document", "version"}:
         details = await owner.scalar(
             text(
