@@ -66,3 +66,9 @@ ajustado después de ver el holdout para presentar una mejora artificial. La sig
 iteración de calidad debe calibrar el umbral, idioma y modelo con desarrollo y preparar
 un nuevo conjunto reservado independiente. El perfil actual queda como baseline de
 investigación, no como configuración aprobada para desplegar respuestas a usuarios.
+
+[Ragas holdout](results/v1-judge-holdout.json): fidelidad observada
+0.8750 sobre 16 respuestas; exactitud operativa
+0.3594 sobre 32 consultas contestables
+(incluye ceros por abstención). Errores del juez: 0. El juez detecta el fallo
+adversarial, pero estas medias no sustituyen los defectos cualitativos descritos arriba.
