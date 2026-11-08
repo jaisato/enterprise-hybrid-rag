@@ -63,11 +63,22 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 ## Fase 10 — Portfolio (`phase/10-portfolio-release`)
 
-- [ ] Publicar documentación, decisiones, demo guiada e informe de evaluación reproducible.
+- [x] 10a — `phase/10a-portfolio-documentation`: arquitectura, decisiones, demo guiada, capturas e informe reproducible.
 - [ ] Validar onboarding independiente y preparar release.
 
-## Próximo paso
+## Estado y próximos pasos
 
-Las fases 1 a 7 están implementadas, incluido OCR, interfaz de documentos y consultas con fuentes, auditoría verificable y límites compartidos. La fase 6 se integró mediante #14 → #15 → #16. La fase 7 se entrega mediante #17 → #18 → #19, con revisión y CI antes de fusionar.
+Fases 1–7 integradas (OCR, búsqueda, generación, UI, auditoría y límites). Fase 8 integrada
+mediante [#20](https://github.com/jaisato/enterprise-hybrid-rag/pull/20),
+[#21](https://github.com/jaisato/enterprise-hybrid-rag/pull/21) y
+[#22](https://github.com/jaisato/enterprise-hybrid-rag/pull/22), con mediciones reales
+publicadas. Fase 9: [#23](https://github.com/jaisato/enterprise-hybrid-rag/pull/23),
+[#24](https://github.com/jaisato/enterprise-hybrid-rag/pull/24) y
+[#25](https://github.com/jaisato/enterprise-hybrid-rag/pull/25), con TLS, backup cifrado,
+restauración y rollback ensayados. La fase 10 completa documentación y release candidata.
 
-Sigue la fase 8: dataset reservado, comparación de recuperación, calidad/citas/abstención, carga, latencias y coste. Es necesario configurar un proveedor/modelo real para evaluar generación; las pruebas automatizadas utilizan dobles deterministas. Producción y release corresponden a las fases 9 y 10, incluyendo custodia externa periódica de anclajes de auditoría.
+Pendientes de aceptación: calidad de generación y casos adversariales, capacidad del
+reranker bajo concurrencia y nuevo holdout independiente. Pendientes operativos:
+servidor/Coolify, dominio, presupuesto, custodia externa de backups/anclajes y validación
+remota de disponibilidad/recuperación. No se ha contratado ni desplegado infraestructura
+remota. El detalle medido y sus límites están en [el informe](evaluation-report.md).
