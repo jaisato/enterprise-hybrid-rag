@@ -82,3 +82,6 @@ Validación inicial (2026-11-08): el ensayo completo de topología pasó con TLS
 redirección, UI, permisos por rol/tenant, OCR DOCX, indexación y SSE de abstención. La
 suite completa pasó 397 tests y dos opt-in omitidos (94,32 % cobertura); se ampliaron
 además las pruebas de configuración privada a 10 casos antes de la revisión de PR.
+
+[Revisión de dependencias opcionales](dependency-review.md): dos avisos sin parche
+publicado declarados por GitHub; los componentes afectados no forman parte del runtime.

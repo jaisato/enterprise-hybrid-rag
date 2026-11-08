@@ -28,6 +28,7 @@ services:
 YAML
 docker build --tag "$smoke_image" .
 "${compose[@]}" up --wait --wait-timeout 180
+"${compose[@]}" run --rm --no-deps -T api python -c 'import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ("ragas", "diskcache", "pytest"))'
 "${compose[@]}" cp gateway:/data/caddy/pki/authorities/local/root.crt "$smoke_dir/root.crt"
 https_port=$("${compose[@]}" port gateway 443 | sed 's/.*://')
 http_port=$("${compose[@]}" port gateway 80 | sed 's/.*://')
