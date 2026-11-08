@@ -1,0 +1,59 @@
+name: Publish tested image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-image
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      checks: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require successful CI for this exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > /tmp/checks.json
+          python - <<'PY'
+          import json
+          checks = json.load(open('/tmp/checks.json'))['check_runs']
+          for name in ('Quality and coverage', 'Browser quality and journeys', 'Container build and smoke'):
+              matches = [c for c in checks if c['name'] == name and c['app']['slug'] == 'github-actions']
+              assert matches and max(matches, key=lambda c: c['id'])['conclusion'] == 'success', name
+          PY
+      - name: Build and publish immutable release candidate
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$image:sha-$GITHUB_SHA" .
+          docker push "$image:sha-$GITHUB_SHA"
+          digest=$(docker buildx imagetools inspect "$image:sha-$GITHUB_SHA" --format '{{.Manifest.Digest}}')
+          printf 'APP_IMAGE=%s@%s\nCOMMIT=%s\n' "$image" "$digest" "$GITHUB_SHA" > image-release.txt
+          cat image-release.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve immutable image reference
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: image-release
+          path: image-release.txt
+          retention-days: 90
+      - name: Remove registry session
+        if: always()
+        run: docker logout ghcr.io

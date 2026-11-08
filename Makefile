@@ -77,3 +77,7 @@ test-browser:
 eval-system:
 	uv run --locked rag-assets
 	RUN_SYSTEM_EVALUATION=1 TEST_DATABASE_PORT=55434 TEST_COMPOSE_PROJECT_NAME=enterprise-hybrid-rag-evaluation bash scripts/test-integration.sh tests/integration/test_system_evaluation.py -s
+
+.PHONY: smoke-production
+smoke-production:
+	bash scripts/smoke-production.sh

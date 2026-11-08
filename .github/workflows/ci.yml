@@ -74,6 +74,7 @@ jobs:
       - run: make bootstrap
       - run: make dev
       - run: make smoke
+      - run: make smoke-production
       - name: Show container logs on failure
         if: failure()
         run: docker compose logs --no-color
