@@ -72,3 +72,8 @@ test-browser:
 	uv run --locked rag-assets --ocr-only
 	npm --prefix frontend run build
 	RUN_BROWSER_TESTS=1 bash scripts/test-integration.sh tests/integration/test_browser_journeys.py -m browser -s
+
+.PHONY: eval-system
+eval-system:
+	uv run --locked rag-assets
+	RUN_SYSTEM_EVALUATION=1 TEST_DATABASE_PORT=55434 TEST_COMPOSE_PROJECT_NAME=enterprise-hybrid-rag-evaluation bash scripts/test-integration.sh tests/integration/test_system_evaluation.py -s
