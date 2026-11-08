@@ -3,14 +3,13 @@
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, OCR, respuestas
 con citas y auditoría verificable. Python/FastAPI, PostgreSQL 17/pgvector y React.
 
-**Fases 1–8 implementadas y medidas; herramientas operativas de fase 9 integradas.**
-La fase 10 documenta y prepara la versión candidata. El despliegue remoto está
+**Versión candidata 0.1.0-rc.1: fases 1–10 implementadas, con evaluación y ensayos operativos.** El despliegue remoto está
 pendiente. La evaluación detectó límites de calidad y concurrencia que deben
 resolverse antes de aceptar el perfil de generación para producción.
 
 [Demo guiada](docs/demo-walkthrough.md) · [Arquitectura](docs/architecture.md) ·
 [Decisiones](docs/decisions.md) · [Resultados medidos](docs/evaluation-report.md) ·
-[Plan y pendientes](docs/plan.md)
+[Plan y pendientes](docs/plan.md) · [Changelog](CHANGELOG.md)
 
 ![Biblioteca con identidad administrativa y documentos sintéticos](docs/screenshots/admin-library.png)
 
@@ -83,11 +82,12 @@ make ui-install
 make ui-check         # Requiere Chromium: cd frontend && npx playwright install chromium
 make test-browser     # Recorridos contra API/worker/PostgreSQL reales; modelos simulados
 make smoke-production # HTTPS real con CA local, UI, límites de red y smoke funcional
+make test-onboarding  # Arranque del commit actual desde un clon y una base nuevos
 make test-recovery    # Requiere age; cifrado, manipulación, restauración y datos/RLS
 bash scripts/test-release.sh /ruta/al/checkout-anterior # Ver deploy/releases.md
 ```
 
-Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación y rollback.
+Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación, rollback y [onboarding independiente](docs/onboarding.md).
 Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/README.md),
 [generación](evaluation/generation.md) y [carga/coste](evaluation/system.md).
 
@@ -105,3 +105,5 @@ configurados. Los ensayos locales no acreditan disponibilidad, RPO/RTO o coste d
 Código en `src/enterprise_hybrid_rag/`, interfaz en `frontend/`, pruebas en `tests/`,
 operación en `scripts/` y `deploy/`. [Guía de desarrollo](docs/development.md) e
 [instrucciones de contribución](AGENTS.md).
+
+[Preparación de la release candidata](docs/release-readiness.md).

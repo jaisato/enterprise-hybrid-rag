@@ -85,3 +85,7 @@ smoke-production:
 .PHONY: test-recovery
 test-recovery:
 	bash scripts/test-recovery.sh
+
+.PHONY: test-onboarding
+test-onboarding:
+	bash scripts/test-onboarding.sh
