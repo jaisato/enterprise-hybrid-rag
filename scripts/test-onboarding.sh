@@ -23,8 +23,13 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-git clone --quiet --local --no-hardlinks "$source_root" "$checkout"
-git -C "$checkout" checkout --quiet --detach "$revision"
+# Versioned init scripts are mounted into PostgreSQL, whose uid must read them.
+# The enclosing mktemp directory remains private; generated credentials stay 0600.
+(
+    umask 022
+    git clone --quiet --local --no-hardlinks "$source_root" "$checkout"
+    git -C "$checkout" checkout --quiet --detach "$revision"
+)
 for path in .env .venv node_modules frontend/node_modules data; do
     [[ ! -e "$checkout/$path" ]] || { echo 'Clone contains unexpected local state.' >&2; exit 1; }
 done
