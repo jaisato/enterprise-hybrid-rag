@@ -52,7 +52,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 - [x] 8a — `phase/08a-retrieval-benchmarks`: dataset congelado por temas, métricas de recuperación e informe con modelos locales reales.
 - [x] 8b — `phase/08b-generation-evaluation`: generación real, Ragas, citas, abstención y consumo, con procedencia de modelos.
-- [ ] 8c — `phase/08c-system-benchmarks`: carga HTTP/PostgreSQL, p50/p95, errores y coste explícito; ejecución reproducible.
+- [x] 8c — `phase/08c-system-benchmarks`: carga HTTP/PostgreSQL, p50/p95, errores y coste explícito; ejecución reproducible.
 
 ## Fase 9 — Producción (`phase/09-production`)
 

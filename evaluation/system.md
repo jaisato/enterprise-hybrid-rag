@@ -45,3 +45,30 @@ informes con consumo desconocido. El coste del juez queda fuera del servicio. Ba
 impuestos, tráfico y operación deben añadirse al supuesto de alojamiento o presupuestarse
 aparte. En la medición local no hay facturación por tokens; hardware y energía no están
 valorados. Sin VPS/presupuesto definido, no se publica un coste real de producción.
+
+## Medición del 8 de noviembre de 2026
+
+[Informe completo](results/v1-system.json), código `2c2d0ce`.
+Equipo compartido WSL2/12 CPU/47 GiB y RTX 4070 Laptop (8 GiB).
+Las comprobaciones de calidad se ejecutaron en otra base durante parte de la medición;
+la competencia de recursos limita comparaciones finas de rendimiento.
+
+| Endpoint/modo | Concurrencia | HTTP 2xx / total | p50 éxito (ms) | p95 éxito (ms) | Error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| search/dense | 1 | 37/37 | 63.9 | 67.9 | 0.0% |
+| search/dense | 4 | 37/37 | 64.0 | 70.7 | 0.0% |
+| search/bm25 | 1 | 37/37 | 56.1 | 61.1 | 0.0% |
+| search/bm25 | 4 | 37/37 | 59.9 | 64.6 | 0.0% |
+| search/hybrid | 1 | 37/37 | 63.9 | 68.0 | 0.0% |
+| search/hybrid | 4 | 37/37 | 67.4 | 72.2 | 0.0% |
+| search/hybrid_reranked | 1 | 37/37 | 500.2 | 533.7 | 0.0% |
+| search/hybrid_reranked | 4 | 2/37 | 518.0 | 523.4 | 94.6% |
+| answers/hybrid_reranked | 1 | 8/8 | 968.0 | 5117.3 | 0.0% |
+| answers/hybrid_reranked | 2 | 1/8 | 899.9 | 899.9 | 87.5% |
+
+Cero resultados/citas no autorizados u obsoletos; acceso entre tenants rechazado con
+403. HTTP 2xx incluye abstenciones: no equivale a respuesta correcta. Los 503 bajo
+concurrencia reflejan saturación del reranker de un único proceso. No aceptar este
+perfil como servicio de alta concurrencia: requiere dimensionado y una estrategia
+de admisión/replicación medida. No se oculta el 94,6 % de rechazos tras un p95 global
+bajo causado por errores rápidos.
