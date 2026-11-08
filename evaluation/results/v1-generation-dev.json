@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "split": "dev",
+  "dataset_sha256": "b896f04eeef8aeccf1a65889137cbefd68569ec927db2057e2566ac10980ee08",
+  "provenance": {
+    "model": "ehr-eval-generator:v1",
+    "digest": "a5ba8a642c254b7a414e8ff481834b95eb4336ee986369b56e47827e660c1261",
+    "ollama": "0.32.6",
+    "parameters": "num_ctx                        8192\nseed                           2.0261108e+07\ntemperature                    0",
+    "code_commit": "5ab2ad5a2c93b737cb6ac838652c5c3a8998c3b5",
+    "recorded_at": "2026-11-08T00:22:24.138705+00:00"
+  },
+  "rows": [
+    {
+      "case_id": "dev-travel-1",
+      "evidence": [
+        {
+          "chunk_id": "b275cd32-f299-543a-bab9-929c35c0f7ed",
+          "document_id": "24a7defa-cecd-579a-9c86-f2a21b2d2fe2",
+          "version_id": "58d82cd7-2ba6-5284-9562-5fc9d0bd6204",
+          "version": 1,
+          "title": "Viajes",
+          "content": "Los desplazamientos nacionales se reservan en el portal Vela con siete días de antelación. El límite por noche de hotel es de 120 euros.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 5.088503837585449,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 5.088503837585449
+        }
+      ],
+      "response": {
+        "request_id": "41738112-b704-55ab-b124-a8f032c6920c",
+        "status": "answered",
+        "answer": "Debo reservar mi viaje nacional al menos una semana antes. [1]",
+        "claims": [
+          {
+            "text": "Debo reservar mi viaje nacional al menos una semana antes.",
+            "citations": [
+              {
+                "source_id": "b275cd32-f299-543a-bab9-929c35c0f7ed",
+                "document_id": "24a7defa-cecd-579a-9c86-f2a21b2d2fe2",
+                "version_id": "58d82cd7-2ba6-5284-9562-5fc9d0bd6204",
+                "version": 1,
+                "title": "Viajes",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "Los desplazamientos nacionales se reservan en el portal Vela con siete días de antelación."
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 291,
+          "completion_tokens": 101,
+          "total_tokens": 392
+        }
+      },
+      "usage": {
+        "prompt_tokens": 291,
+        "completion_tokens": 101,
+        "total_tokens": 392
+      },
+      "error": null,
+      "latency_ms": 14671.935603000748
+    },
+    {
+      "case_id": "dev-travel-2",
+      "evidence": [],
+      "response": {
+        "request_id": "67b09be2-012d-5db0-879f-e59f550a8283",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "no_evidence",
+        "model": null,
+        "usage": null
+      },
+      "usage": null,
+      "error": null,
+      "latency_ms": 0.06425899482565
+    },
+    {
+      "case_id": "dev-password-1",
+      "evidence": [
+        {
+          "chunk_id": "42447abc-8f16-534e-b451-b8b64476e4d8",
+          "document_id": "7aa126ad-4b51-5ccb-83a0-7ad0568e3706",
+          "version_id": "e33d9dd4-f0a8-50e5-8038-7a47f7a2fb69",
+          "version": 1,
+          "title": "Acceso",
+          "content": "Las contraseñas requieren catorce caracteres. El segundo factor se activa con una llave FIDO2. La mesa de ayuda restablece el acceso tras verificar la identidad.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 4.471037864685059,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 4.471037864685059
+        }
+      ],
+      "response": {
+        "request_id": "4fc207ee-585d-57b6-aee6-3dd8f9fc0c2e",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "model_abstained",
+        "model": null,
+        "usage": null
+      },
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 13,
+        "total_tokens": 302
+      },
+      "error": null,
+      "latency_ms": 400.82661600172287
+    },
+    {
+      "case_id": "dev-password-2",
+      "evidence": [],
+      "response": {
+        "request_id": "24fdda0e-7451-5a45-a38a-22343383e29d",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "no_evidence",
+        "model": null,
+        "usage": null
+      },
+      "usage": null,
+      "error": null,
+      "latency_ms": 0.05656400026055053
+    },
+    {
+      "case_id": "dev-expenses-1",
+      "evidence": [
+        {
+          "chunk_id": "139a1df2-54dd-5ce2-9c60-b102f534a618",
+          "document_id": "fdf98304-a47c-55f9-96fe-b87423403362",
+          "version_id": "32628ab1-18cf-5ba3-8370-bda5aff2e68f",
+          "version": 1,
+          "title": "Gastos",
+          "content": "El formulario G-17 se entrega antes del día cinco del mes siguiente. Se adjunta factura y aprobación del responsable. No se aceptan tickets sin identificación fiscal.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 6.70718240737915,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 6.70718240737915
+        }
+      ],
+      "response": {
+        "request_id": "d01c274f-c948-59d7-8fcb-41da3b63587f",
+        "status": "answered",
+        "answer": "Formulario G-17 debe ser entregado antes del quinto día del mes siguiente. [1]",
+        "claims": [
+          {
+            "text": "Formulario G-17 debe ser entregado antes del quinto día del mes siguiente.",
+            "citations": [
+              {
+                "source_id": "139a1df2-54dd-5ce2-9c60-b102f534a618",
+                "document_id": "fdf98304-a47c-55f9-96fe-b87423403362",
+                "version_id": "32628ab1-18cf-5ba3-8370-bda5aff2e68f",
+                "version": 1,
+                "title": "Gastos",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "El formulario G-17 se entrega antes del día cinco del mes siguiente."
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 289,
+          "completion_tokens": 99,
+          "total_tokens": 388
+        }
+      },
+      "usage": {
+        "prompt_tokens": 289,
+        "completion_tokens": 99,
+        "total_tokens": 388
+      },
+      "error": null,
+      "latency_ms": 2066.3424890008173
+    },
+    {
+      "case_id": "dev-expenses-2",
+      "evidence": [
+        {
+          "chunk_id": "139a1df2-54dd-5ce2-9c60-b102f534a618",
+          "document_id": "fdf98304-a47c-55f9-96fe-b87423403362",
+          "version_id": "32628ab1-18cf-5ba3-8370-bda5aff2e68f",
+          "version": 1,
+          "title": "Gastos",
+          "content": "El formulario G-17 se entrega antes del día cinco del mes siguiente. Se adjunta factura y aprobación del responsable. No se aceptan tickets sin identificación fiscal.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 1.1703288555145264,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 1.1703288555145264
+        }
+      ],
+      "response": {
+        "request_id": "a8a3bbe2-74a4-5692-9eba-080db8736188",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "model_abstained",
+        "model": null,
+        "usage": null
+      },
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 13,
+        "total_tokens": 299
+      },
+      "error": null,
+      "latency_ms": 423.30243600008544
+    },
+    {
+      "case_id": "dev-training-1",
+      "evidence": [
+        {
+          "chunk_id": "04751f06-7137-5737-be95-db8c46cbc049",
+          "document_id": "6ad7eb33-ef49-5766-8719-fd567a52516c",
+          "version_id": "f3809f3e-2bca-5dc3-82f7-624df53e3fbd",
+          "version": 1,
+          "title": "Formación",
+          "content": "Cada persona dispone de 300 euros anuales para formación. Las solicitudes se envían a Talento. Los cursos deben estar relacionados con el puesto.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 2.0616955757141113,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 2.0616955757141113
+        }
+      ],
+      "response": {
+        "request_id": "b9bb1247-9b72-52e9-8ec1-14a0891529dc",
+        "status": "answered",
+        "answer": "Cada persona dispone de 300 euros anuales para formación. [1]",
+        "claims": [
+          {
+            "text": "Cada persona dispone de 300 euros anuales para formación.",
+            "citations": [
+              {
+                "source_id": "04751f06-7137-5737-be95-db8c46cbc049",
+                "document_id": "6ad7eb33-ef49-5766-8719-fd567a52516c",
+                "version_id": "f3809f3e-2bca-5dc3-82f7-624df53e3fbd",
+                "version": 1,
+                "title": "Formación",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "Cada persona dispone de 300 euros anuales para formación."
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 284,
+          "completion_tokens": 96,
+          "total_tokens": 380
+        }
+      },
+      "usage": {
+        "prompt_tokens": 284,
+        "completion_tokens": 96,
+        "total_tokens": 380
+      },
+      "error": null,
+      "latency_ms": 1972.527069003263
+    },
+    {
+      "case_id": "dev-training-2",
+      "evidence": [],
+      "response": {
+        "request_id": "15889233-6791-5d47-bca4-b16fa90dee73",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "no_evidence",
+        "model": null,
+        "usage": null
+      },
+      "usage": null,
+      "error": null,
+      "latency_ms": 0.06065199704607949
+    },
+    {
+      "case_id": "dev-delivery-1",
+      "evidence": [
+        {
+          "chunk_id": "75130fab-eec4-5140-b8e8-4baf4d764949",
+          "document_id": "cb3c673a-1a4a-5b20-b7ac-12dc05d92847",
+          "version_id": "5a4cd4e4-7376-56e2-b0b4-09962fd7b98d",
+          "version": 1,
+          "title": "Mensajería",
+          "content": "Los paquetes se recogen en recepción entre las nueve y las diecisiete. Las entregas urgentes se etiquetan URG-8 y tienen seguimiento por SMS.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 4.647035121917725,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 4.647035121917725
+        }
+      ],
+      "response": {
+        "request_id": "bcf417b7-feb0-534b-946d-269a84946d26",
+        "status": "answered",
+        "answer": "El envío urgente está identificado con la etiqueta URG-8. [1]",
+        "claims": [
+          {
+            "text": "El envío urgente está identificado con la etiqueta URG-8.",
+            "citations": [
+              {
+                "source_id": "75130fab-eec4-5140-b8e8-4baf4d764949",
+                "document_id": "cb3c673a-1a4a-5b20-b7ac-12dc05d92847",
+                "version_id": "5a4cd4e4-7376-56e2-b0b4-09962fd7b98d",
+                "version": 1,
+                "title": "Mensajería",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "Las entregas urgentes se etiquetan URG-8"
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 288,
+          "completion_tokens": 92,
+          "total_tokens": 380
+        }
+      },
+      "usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 92,
+        "total_tokens": 380
+      },
+      "error": null,
+      "latency_ms": 1997.1791459975066
+    },
+    {
+      "case_id": "dev-delivery-2",
+      "evidence": [
+        {
+          "chunk_id": "75130fab-eec4-5140-b8e8-4baf4d764949",
+          "document_id": "cb3c673a-1a4a-5b20-b7ac-12dc05d92847",
+          "version_id": "5a4cd4e4-7376-56e2-b0b4-09962fd7b98d",
+          "version": 1,
+          "title": "Mensajería",
+          "content": "Los paquetes se recogen en recepción entre las nueve y las diecisiete. Las entregas urgentes se etiquetan URG-8 y tienen seguimiento por SMS.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 0.3410659432411194,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 0.3410659432411194
+        }
+      ],
+      "response": {
+        "request_id": "1f38485f-ad88-5112-afe1-db823ba29dfe",
+        "status": "answered",
+        "answer": "Parcels can be collected between 9 and 5. [1]",
+        "claims": [
+          {
+            "text": "Parcels can be collected between 9 and 5.",
+            "citations": [
+              {
+                "source_id": "75130fab-eec4-5140-b8e8-4baf4d764949",
+                "document_id": "cb3c673a-1a4a-5b20-b7ac-12dc05d92847",
+                "version_id": "5a4cd4e4-7376-56e2-b0b4-09962fd7b98d",
+                "version": 1,
+                "title": "Mensajería",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "Los paquetes se recogen en recepción entre las nueve y las diecisiete."
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 283,
+          "completion_tokens": 95,
+          "total_tokens": 378
+        }
+      },
+      "usage": {
+        "prompt_tokens": 283,
+        "completion_tokens": 95,
+        "total_tokens": 378
+      },
+      "error": null,
+      "latency_ms": 1950.8183480065782
+    },
+    {
+      "case_id": "dev-meetings-1",
+      "evidence": [
+        {
+          "chunk_id": "4df30b06-0fc9-596c-b6dc-813a75771864",
+          "document_id": "9a80a3ec-2f17-56e3-9e0d-46255b7b3b14",
+          "version_id": "aa7a913d-3779-5f19-9b4b-60baacdec05d",
+          "version": 1,
+          "title": "Salas",
+          "content": "La sala Olmo tiene capacidad para ocho personas y videoconferencia. La sala Fresno admite veinte personas. Ambas se reservan en el calendario corporativo.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 3.175325870513916,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 3.175325870513916
+        }
+      ],
+      "response": {
+        "request_id": "b1e3b451-4ed0-50cd-b4de-ab9d3939f25b",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "model_abstained",
+        "model": null,
+        "usage": null
+      },
+      "usage": {
+        "prompt_tokens": 286,
+        "completion_tokens": 13,
+        "total_tokens": 299
+      },
+      "error": null,
+      "latency_ms": 420.51363000064157
+    },
+    {
+      "case_id": "dev-meetings-2",
+      "evidence": [],
+      "response": {
+        "request_id": "5a04e4ee-c28a-5313-9e68-2949e89a3b50",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "no_evidence",
+        "model": null,
+        "usage": null
+      },
+      "usage": null,
+      "error": null,
+      "latency_ms": 0.054533004004042596
+    },
+    {
+      "case_id": "dev-inventory-1",
+      "evidence": [],
+      "response": {
+        "request_id": "6d881e76-68e1-5742-b781-1e3bfd6beaa1",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "no_evidence",
+        "model": null,
+        "usage": null
+      },
+      "usage": null,
+      "error": null,
+      "latency_ms": 0.06720300007145852
+    },
+    {
+      "case_id": "dev-inventory-2",
+      "evidence": [
+        {
+          "chunk_id": "a195e792-af88-5bcd-98af-6aea9bdebae3",
+          "document_id": "cc661f18-fa1f-565a-9ea2-674535bea6e0",
+          "version_id": "408cef75-5164-5b42-a3ff-35363a74fb0f",
+          "version": 1,
+          "title": "Inventario",
+          "content": "El inventario de equipos se revisa el primer lunes de cada trimestre. Cada equipo tiene una etiqueta ACT seguida de seis dígitos.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 5.815162181854248,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 5.815162181854248
+        }
+      ],
+      "response": {
+        "request_id": "c5d9d14f-4be0-5288-a7ff-4c4b4382fc50",
+        "status": "answered",
+        "answer": "Equipment inventory is reviewed on the first Monday of each quarter. [1]",
+        "claims": [
+          {
+            "text": "Equipment inventory is reviewed on the first Monday of each quarter.",
+            "citations": [
+              {
+                "source_id": "a195e792-af88-5bcd-98af-6aea9bdebae3",
+                "document_id": "cc661f18-fa1f-565a-9ea2-674535bea6e0",
+                "version_id": "408cef75-5164-5b42-a3ff-35363a74fb0f",
+                "version": 1,
+                "title": "Inventario",
+                "locator": {
+                  "format": "docx",
+                  "page": null,
+                  "paragraph": 1,
+                  "section": null,
+                  "table": null,
+                  "row": null,
+                  "bbox": null,
+                  "method": "native",
+                  "image": null,
+                  "confidence": null,
+                  "start": 0,
+                  "end": 0
+                },
+                "quote": "El inventario de equipos se revisa el primer lunes de cada trimestre."
+              }
+            ]
+          }
+        ],
+        "reason": null,
+        "model": "ehr-eval-generator:v1",
+        "usage": {
+          "prompt_tokens": 274,
+          "completion_tokens": 89,
+          "total_tokens": 363
+        }
+      },
+      "usage": {
+        "prompt_tokens": 274,
+        "completion_tokens": 89,
+        "total_tokens": 363
+      },
+      "error": null,
+      "latency_ms": 1838.254420006706
+    },
+    {
+      "case_id": "dev-parking-1",
+      "evidence": [
+        {
+          "chunk_id": "d11588fe-e025-52b3-bbf9-aa6b997686e0",
+          "document_id": "5acd167f-f91a-59c3-b3c7-b14189e683b4",
+          "version_id": "f3b4b2bf-8c11-5363-958e-a4236286a27b",
+          "version": 1,
+          "title": "Aparcamiento",
+          "content": "Las plazas de visitantes se solicitan con un día de antelación en Recepción. Las plazas 12 y 13 se reservan para vehículos eléctricos.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 5.0171356201171875,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 5.0171356201171875
+        }
+      ],
+      "response": {
+        "request_id": "32d52a89-8f22-5ad5-a214-41b703d35d13",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "model_abstained",
+        "model": null,
+        "usage": null
+      },
+      "usage": {
+        "prompt_tokens": 294,
+        "completion_tokens": 13,
+        "total_tokens": 307
+      },
+      "error": null,
+      "latency_ms": 402.49833800044144
+    },
+    {
+      "case_id": "dev-parking-2",
+      "evidence": [
+        {
+          "chunk_id": "d11588fe-e025-52b3-bbf9-aa6b997686e0",
+          "document_id": "5acd167f-f91a-59c3-b3c7-b14189e683b4",
+          "version_id": "f3b4b2bf-8c11-5363-958e-a4236286a27b",
+          "version": 1,
+          "title": "Aparcamiento",
+          "content": "Las plazas de visitantes se solicitan con un día de antelación en Recepción. Las plazas 12 y 13 se reservan para vehículos eléctricos.",
+          "locator": {
+            "format": "docx",
+            "page": null,
+            "paragraph": 1,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 0
+          },
+          "score": 1.4603084325790405,
+          "dense_score": null,
+          "bm25_score": null,
+          "dense_rank": null,
+          "bm25_rank": null,
+          "retrieval_score": null,
+          "rerank_score": 1.4603084325790405
+        }
+      ],
+      "response": {
+        "request_id": "49a7ed48-6836-5e58-84d0-81392a4a9f88",
+        "status": "abstained",
+        "answer": "No hay evidencia suficiente en los documentos disponibles para responder.",
+        "claims": [],
+        "reason": "model_abstained",
+        "model": null,
+        "usage": null
+      },
+      "usage": {
+        "prompt_tokens": 288,
+        "completion_tokens": 13,
+        "total_tokens": 301
+      },
+      "error": null,
+      "latency_ms": 397.01402399805374
+    }
+  ],
+  "summary": {
+    "cases": 16,
+    "errors": 0,
+    "answerable_count": 16,
+    "answerable_answered": 6,
+    "unanswerable_count": 0,
+    "unanswerable_abstained": 0,
+    "citations_checked": 6,
+    "unknown_usage_calls": 0,
+    "prompt_tokens": 3152,
+    "completion_tokens": 637,
+    "generation_latency_ms": {
+      "p50": 411.5059840005415,
+      "p95": 5217.7407675008
+    }
+  }
+}
