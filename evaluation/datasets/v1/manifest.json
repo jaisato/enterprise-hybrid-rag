@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "provenance": "Original synthetic fictional workplace policies and questions authored for this project; no personal or company data. Not an independent real-world benchmark.",
+  "split_policy": "Document-topic groups are disjoint between dev and holdout. Frozen before first measured run; no tuning on holdout.",
+  "sha256": {
+    "dev.json": "6e7d392149bd8a1e0610202959be0cc4200bfff31b98ac27d731da05ae3ff233",
+    "documents.json": "3a0c302a9b08604f7c9acf30163ca6c83a9156a12867151d0980d2ee238109b0",
+    "holdout.json": "e126080bbc9cdfff2cf36c8acf259c9f2b435af5ee91c4af7ddfded6bc899891"
+  }
+}
