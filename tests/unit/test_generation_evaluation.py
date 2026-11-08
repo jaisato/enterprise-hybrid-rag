@@ -122,3 +122,24 @@ async def test_judge_counts_abstentions_and_records_nan_and_errors(monkeypatch) 
     report.rows.pop()
     with pytest.raises(ValueError, match="every case"):
         await evaluation.judge(report, data, object())
+
+
+async def test_retrieval_failures_preserve_cases_and_continue() -> None:
+    from enterprise_hybrid_rag.embeddings import EmbeddingError
+    from enterprise_hybrid_rag.reranking import RerankError
+
+    data = load_dataset(Path("evaluation/datasets/v1"))
+    bench = MagicMock(data=data)
+    bench.retrieve.side_effect = [
+        RerankError("private path"),
+        EmbeddingError("private"),
+        *[[]] * 14,
+    ]
+    generator = AsyncMock()
+    report = await evaluation.generate(bench, "dev", generator, {})
+    assert len(report.rows) == 16 and report.summary["errors"] == 2
+    assert report.rows[0].error == report.rows[1].error == "retrieval_error"
+    assert report.rows[2].response.reason == "no_evidence"
+    assert report.summary["unknown_usage_calls"] == 0
+    assert "private" not in report.model_dump_json()
+    generator.complete.assert_not_called()
