@@ -55,6 +55,12 @@ if EHR_RELEASE_DRILL=1 DEPLOY_COMPOSE_FILE="$drill_dir/removed-override.yaml" ba
     exit 1
 fi
 grep -qF 'Runtime configuration differs' "$drill_dir/rejected.log"
+sed 's/command: \[rag-worker\]/command: [nonexistent-worker]/' compose.production.yaml > "$drill_dir/changed-command.yaml"
+if EHR_RELEASE_DRILL=1 DEPLOY_COMPOSE_FILE="$drill_dir/changed-command.yaml" bash scripts/switch-release.sh "$drill_dir/env" "$project" enterprise-hybrid-rag:release-candidate "$drill_dir/backup" "$drill_dir/trusted-checkpoint.json" > "$drill_dir/rejected.log" 2>&1; then
+    echo 'Changed worker command was accepted' >&2
+    exit 1
+fi
+grep -qF 'Runtime configuration differs' "$drill_dir/rejected.log"
 
 for rejected in incompatible broken; do
     if EHR_RELEASE_DRILL=1 RELEASE_WAIT_SECONDS=25 bash scripts/switch-release.sh \

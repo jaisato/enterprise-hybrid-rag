@@ -21,7 +21,11 @@ bash scripts/switch-release.sh /ruta/privada/.env.production enterprise-hybrid-r
 ```
 
 El controlador cambia solo la imagen: rechaza diferencias entre la configuración de
-API/worker/indexador en ejecución y la del fichero. Cambios de secretos/proveedor/límites
+API/worker/indexador y migrador existentes y la del fichero, usando el hash de servicio
+de Docker Compose y normalizando únicamente la imagen. Esto incluye comandos,
+entrypoint, variables, mounts, puertos, healthchecks y recursos declarados. Usar la misma
+versión de Compose que creó los contenedores; no se soportan cambios manuales con
+`docker update` ni sustitución de etiquetas de gestión. Cambios de secretos/proveedor/límites
 requieren su propio procedimiento y copia de configuración.
 
 El script serializa actualizaciones con un lock, valida configuración e imagen, comprueba

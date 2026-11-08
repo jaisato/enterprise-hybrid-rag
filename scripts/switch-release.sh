@@ -70,16 +70,27 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-# This controller changes only the image. Refuse config drift that an image rollback cannot undo.
-"${compose[@]}" config --format json > "$temporary/compose.json"
-for service in api worker indexer; do
-    current_container=$("${compose[@]}" ps -q "$service")
-    [[ -n "$current_container" ]] || { echo 'All current services must be running.' >&2; exit 1; }
-    docker inspect --format '{{json .Config.Env}}' "$current_container" > "$temporary/$service-env.json"
-    current_image=$(docker inspect --format '{{.Image}}' "$current_container")
-    docker image inspect --format '{{json .Config.Env}}' "$current_image" > "$temporary/$service-image-env.json"
+# Compose's service hash includes deployment overrides (command, environment, mounts,
+# ports, healthcheck, resources, etc.). Normalize only the image to each existing
+# service's image, including the completed migration container from an earlier rollout.
+for service in api worker indexer migrate; do
+    current_container=$("${compose[@]}" ps --all --quiet "$service")
+    [[ -n "$current_container" && "$current_container" != *$'\n'* ]] || {
+        echo 'Exactly one existing container per application service is required.' >&2
+        exit 1
+    }
+    service_image=$(docker inspect --format '{{.Config.Image}}' "$current_container")
+    if [[ "$service" != migrate && "$service_image" != "$previous" ]]; then
+        echo 'Existing application services do not use the same image.' >&2
+        exit 1
+    fi
+    actual_hash=$(docker inspect --format '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$current_container")
+    expected_hash=$(APP_IMAGE="$service_image" "${compose[@]}" config --hash "$service" | awk '{print $2}')
+    [[ -n "$expected_hash" && "$actual_hash" == "$expected_hash" ]] || {
+        echo 'Runtime configuration differs; use a separate configuration change procedure.' >&2
+        exit 1
+    }
 done
-python3 scripts/verify_runtime_config.py "$temporary"
 # Read the live schema through the existing runtime identity and its role/readiness guard.
 "${compose[@]}" exec -T api python - > "$temporary/current.json" <<'PY'
 import asyncio, json
