@@ -4,6 +4,7 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from importlib.metadata import version
 from typing import Literal, cast
 
 from asyncpg.exceptions import PostgresError  # type: ignore[import-untyped]
@@ -69,7 +70,7 @@ def create_app(
 
     app = FastAPI(
         title="Enterprise Hybrid RAG",
-        version="0.1.0",
+        version=version("enterprise-hybrid-rag"),
         lifespan=lifespan,
         docs_url="/docs" if config.app_env == "development" else None,
         redoc_url=None,

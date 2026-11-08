@@ -1,6 +1,6 @@
 [project]
 name = "enterprise-hybrid-rag"
-version = "0.1.0"
+version = "0.1.0rc1"
 description = "Permission-aware hybrid retrieval with verifiable answers and audit trails"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"

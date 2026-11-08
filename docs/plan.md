@@ -64,7 +64,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 ## Fase 10 — Portfolio (`phase/10-portfolio-release`)
 
 - [x] 10a — `phase/10a-portfolio-documentation`: arquitectura, decisiones, demo guiada, capturas e informe reproducible.
-- [ ] Validar onboarding independiente y preparar release.
+- [x] 10b — `phase/10b-release-readiness`: onboarding desde clon limpio, versión candidata y publicación condicionada a CI.
 
 ## Estado y próximos pasos
 
@@ -75,7 +75,7 @@ mediante [#20](https://github.com/jaisato/enterprise-hybrid-rag/pull/20),
 publicadas. Fase 9: [#23](https://github.com/jaisato/enterprise-hybrid-rag/pull/23),
 [#24](https://github.com/jaisato/enterprise-hybrid-rag/pull/24) y
 [#25](https://github.com/jaisato/enterprise-hybrid-rag/pull/25), con TLS, backup cifrado,
-restauración y rollback ensayados. La fase 10 completa documentación y release candidata.
+restauración y rollback ensayados. La fase 10 entrega documentación/demo y preparación de la candidata `v0.1.0-rc.1`; publicación tras CI del commit exacto.
 
 Pendientes de aceptación: calidad de generación y casos adversariales, capacidad del
 reranker bajo concurrencia y nuevo holdout independiente. Pendientes operativos:
