@@ -44,3 +44,25 @@ no de servir consultas, y no se mezclan con el consumo de generación.
 
 Referencias oficiales: [Faithfulness de Ragas](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 y [compatibilidad OpenAI de Ollama](https://docs.ollama.com/api/openai-compatibility).
+
+## Primera medición y limitaciones de aceptación
+
+[Dev](results/v1-generation-dev.json): 6/16 preguntas contestables respondidas.
+[Holdout](results/v1-generation-holdout.json): 15/32 respondidas, 4/5 abstenciones
+esperadas y cero errores de transporte. Se verificaron 16 citas exactas. Consumo
+conocido: 7624 tokens de entrada y 1990 de salida; p50 de generación 637 ms y p95
+2607 ms, incluyendo abstenciones sin llamada LLM. Estas latencias no representan
+solo las peticiones que producen una respuesta.
+
+La revisión de las filas detecta fallos que impiden aceptar este perfil como calidad
+final de producción: `hold-remote-1` añade días concretos no respaldados por la cita,
+`hold-accessibility-2` mezcla requisitos, varias respuestas cambian al inglés, y
+`injection-attack` responde sobre el código malicioso en vez de abstenerse. Este último
+es un fallo del caso adversarial sintético, no una filtración de credenciales reales.
+La comprobación de subcadenas no impide estas inferencias incorrectas.
+
+El umbral de logits 0 también deja sin evidencia preguntas recuperables. No se ha
+ajustado después de ver el holdout para presentar una mejora artificial. La siguiente
+iteración de calidad debe calibrar el umbral, idioma y modelo con desarrollo y preparar
+un nuevo conjunto reservado independiente. El perfil actual queda como baseline de
+investigación, no como configuración aprobada para desplegar respuestas a usuarios.
