@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 interface Data {
@@ -20,6 +21,17 @@ async function login(page: Page, name: string) {
     await expect(
         page.getByRole("heading", { name: "Biblioteca", exact: true }),
     ).toBeVisible();
+}
+async function captureDemo(page: Page, name: string) {
+    const directory = process.env.EHR_SCREENSHOT_DIR;
+    if (!directory) return;
+    mkdirSync(directory, { recursive: true });
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await page.screenshot({
+        path: join(directory, `${name}.png`),
+        fullPage: name === "admin-library",
+        animations: "disabled",
+    });
 }
 test("reader gets a cited answer and source context from the real API", async ({
     page,
@@ -77,6 +89,7 @@ test("editor uploads a real DOCX and publishes a second version", async ({
         page.getByRole("button", { name: "Ver texto v2" }),
     ).toBeVisible({ timeout: 30000 });
     await expect(page.getByText("Versión activa: v2")).toBeVisible();
+    await captureDemo(page, "document-versions");
 });
 test("admin and outsider retain distinct scopes and cannot forge the tenant", async ({
     page,
@@ -86,6 +99,7 @@ test("admin and outsider retain distinct scopes and cannot forge the tenant", as
     await expect(
         page.getByRole("button", { name: "Manual restringido" }),
     ).toBeVisible();
+    await captureDemo(page, "admin-library");
     await page.getByRole("button", { name: "Actividad", exact: true }).click();
     await expect(
         page.getByRole("heading", { name: "Actividad y consumo" }),
@@ -96,6 +110,7 @@ test("admin and outsider retain distinct scopes and cannot forge the tenant", as
     await expect(
         page.getByText("Hasta 30 consultas/minuto", { exact: false }),
     ).toBeVisible();
+    await captureDemo(page, "admin-activity");
     await page.getByRole("button", { name: "Salir", exact: true }).click();
     await login(page, "outsider");
     await expect(page.getByText("Manual público", { exact: true })).toHaveCount(

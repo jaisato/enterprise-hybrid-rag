@@ -1,50 +1,106 @@
-# Arquitectura y decisiones iniciales
+# Arquitectura implementada
 
-## Alcance actual
-
-API FastAPI con factoría de aplicación y pool SQLAlchemy asíncrono. El pool se crea y cierra durante el lifespan, evitando conexiones globales abiertas durante imports. Liveness no consulta PostgreSQL; readiness valida el rol limitado, el acceso al esquema y la revisión de Alembic esperada dentro de un plazo acotado. Los errores de conectividad producen `503` sin publicar credenciales ni mensajes internos.
-
-PostgreSQL 17 con pgvector es la única dependencia operativa de la fase 1. No se añaden Redis, colas, proveedores de IA o interfaces vacías antes de necesitarlos. La base de tests utiliza su propio proyecto Compose y almacenamiento efímero.
-
-## Identidad y permisos implementados en la fase 2
-
-La API usa una cuenta PostgreSQL limitada y credenciales Bearer opacas, con digest, caducidad y revocación en un esquema privado. Cada petición valida la credencial y limita su contexto a una transacción. PostgreSQL vuelve a validar ese digest en las políticas RLS forzadas de documentos, sin confiar en roles o identificadores elegidos por el cliente. Las membresías se resuelven por empresa con niveles `viewer`, `editor` y `admin`.
-
-El provisionamiento de roles, Alembic y la administración de identidades tienen credenciales separadas y no se ejecutan desde la API. Los eventos de acceso usan un esquema privado y un escritor con actor derivado de la credencial; la cuenta de aplicación no puede leerlos ni modificarlos. Los detalles y límites están en [Identidad y permisos](access-control.md).
-
-## Ingesta y búsqueda implementadas
-
-La fase 3 añade un worker independiente, versiones inmutables de originales y fragmentos con procedencia. Originales de hasta 10 MiB y cola se almacenan en PostgreSQL para que la aceptación de una subida sea una única transacción durable. Las reclamaciones usan `FOR UPDATE SKIP LOCKED`, leases de 120 segundos y un token por intento. El worker publica todos los fragmentos y la versión activa en una sola transacción. Un intento atrasado no puede sobrescribir otro ni sustituir una versión más reciente. Los detalles y límites de extracción están en [ingesta documental](document-ingestion.md).
+El navegador y la API comparten origen. FastAPI abre el pool SQLAlchemy durante el
+lifespan y usa exclusivamente el rol limitado `rag_app`. PostgreSQL contiene identidad,
+permisos, documentos, originales, versiones, trabajos, características de búsqueda,
+consumo y auditoría. Worker e indexador son procesos separados con `rag_worker`.
 
 ```mermaid
 flowchart LR
-    U[Usuario autenticado] --> A[Autorización]
-    A --> V[Recuperación vectorial autorizada]
-    A --> B[BM25 autorizado]
-    V --> F[RRF]
-    B --> F
-    F --> R[Cross-encoder]
-    R --> G[Generación con citas]
-    G --> S[SSE]
+    Browser[React: sesión en memoria] --> TLS[Proxy HTTPS: Coolify o Caddy]
+    TLS --> API[FastAPI: identidad y límites]
+    API --> DB[(PostgreSQL + pgvector + RLS)]
+    Worker[Worker: PDF / DOCX / OCR] --> DB
+    Indexer[Indexador: E5 ONNX] --> DB
+    API --> Rank[Cross-encoder local]
+    API --> LLM[Servidor LLM configurable]
+    Admin[Administración / migraciones] --> DB
+    DB --> Backup[pg_dump cifrado con age]
+    Backup --> Custody[Custodia independiente pendiente]
 ```
 
-La ingesta PDF/DOCX conserva texto, tablas compatibles y referencias de página o bloque; los encabezados DOCX proporcionan secciones. El OCR local español/inglés procesa páginas escaneadas e imágenes DOCX dentro de los límites del parser.
+El diagrama representa los componentes disponibles, incluida la ruta de producción
+preparada. El proxy se ha probado con TLS local; todavía no hay instancia remota.
 
-La fase 4 utiliza E5 multilingüe pequeño cuantizado, mediante un adaptador local ONNX fijado por revisión y checksum. pgvector calcula distancias coseno exactas. BM25 calcula frecuencias e IDF exclusivamente sobre los fragmentos activos que el usuario puede leer; RRF combina ambos rankings. Una CTE materializada bajo RLS delimita ese corpus antes de acceder a las características. No se instala `pg_search`: la implementación explícita permite mantener también las estadísticas de BM25 dentro del ámbito autorizado, sin incorporar otra extensión. [Contrato, decisiones y licencias](hybrid-retrieval.md).
+## Identidad y ámbito de datos
 
-El indexador usa el rol de contenido `rag_worker`; las características ausentes forman su backlog durable. Calcula fuera de la transacción y publica por clave `(chunk_id, model_id)`, comprobando el hash del texto. La API devuelve `503` si falta indexar algún fragmento activo visible y limita cada ámbito de búsqueda a 10.000 fragmentos. La fase 5 completa ese flujo con cross-encoder local, generación con validación de citas y SSE con cancelación. La interfaz de fase 6 se sirve desde el mismo origen que la API y conserva la credencial solo en memoria.
+Los Bearer opacos se guardan como digest, con caducidad y revocación. Cada transacción
+recibe el digest, no un rol elegido por el cliente. Funciones SQL con privilegios
+acotados vuelven a resolver membresías; RLS forzado filtra documentos, versiones y
+fragmentos. Una misma identidad puede tener roles distintos por empresa. Oculto e
+inexistente producen el mismo 404. El navegador no es una autoridad de permisos.
 
-## Límites de la propuesta
+El provisionamiento, la administración y Alembic usan credenciales distintas. Readiness
+valida el rol de aplicación y el contrato de esquema; liveness solo comprueba el proceso.
+La cuenta del servicio no puede escribir directamente en identidad o auditoría privada.
+Los administradores de la base/host siguen siendo autoridades privilegiadas.
+[Detalle de acceso](access-control.md).
 
-- La demo de roles usará identidades de prueba y documentos sintéticos. Los roles no se confiarán al cliente.
-- La auditoría empezará con eventos estructurados y evolucionará a registros protegidos y detección de alteraciones con anclaje externo. No se presentará como certificación normativa.
-- Los porcentajes del PDF son objetivos por evaluar, no resultados del proyecto. Se publicarán datos reproducibles, incluyendo regresiones y coste.
-- Producción propone Hetzner y Coolify. VPS, dominio, presupuesto y proveedor de modelos siguen pendientes; no se han contratado recursos.
+## Ingesta y publicación
 
-## Referencias
+Una subida aceptada guarda original (máximo 10 MiB), versión y trabajo en una transacción.
+Los workers reclaman con `SKIP LOCKED`, lease y token de intento; extraen fuera de la
+transacción y publican fragmentos y versión activa de forma atómica. Un intento atrasado
+no sustituye una publicación posterior. Los PDF escaneados e imágenes DOCX usan OCR
+local español/inglés, con límites de páginas, píxeles y tiempo.
 
-- [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)
-- [uv y Docker](https://docs.astral.sh/uv/guides/integration/docker/)
-- [pgvector](https://github.com/pgvector/pgvector)
-- [Ragas Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
-- [GitHub Actions y Coolify](https://coolify.io/docs/applications/sources/github/actions)
+El indexador detecta características ausentes, calcula E5 fuera de la transacción y
+publica por `(chunk_id, model_id)` comprobando el hash del texto. Una versión extraída
+puede seguir pendiente de indexar: la API devuelve 503 si faltan características activas
+visibles. Originales, fragmentos y versiones anteriores se conservan en PostgreSQL.
+[Ingesta](document-ingestion.md), [OCR](validation-ocr.md).
+
+## Consulta, generación y respuesta
+
+```mermaid
+flowchart TD
+    Q[Pregunta autenticada] --> S[Transacción: identidad, empresa y cuota]
+    S --> C[Corpus activo autorizado bajo RLS]
+    C --> D[Distancia coseno exacta]
+    C --> B[BM25: estadísticas del corpus visible]
+    D --> F[RRF]
+    B --> F
+    F --> R[Reranker local y umbral]
+    R --> E{Evidencia suficiente}
+    E -->|No| A[Abstención]
+    E -->|Sí| G[LLM: documentos como datos no confiables]
+    G --> V[Validar JSON, IDs y citas literales]
+    V --> O[Respuesta validada o abstención]
+    A --> SSE[SSE: resultado y done]
+    O --> SSE
+```
+
+La CTE materializada delimita el corpus autorizado antes del ranking y las estadísticas
+BM25. El corpus visible se limita a 10.000 fragmentos; pgvector usa distancia exacta,
+sin índice ANN. RRF combina rankings y el reranker puntúa solo candidatos autorizados.
+
+El adaptador LLM tiene tiempos, tamaño, concurrencia y errores acotados. La validación
+comprueba que las citas procedan de la evidencia y sean subcadenas exactas; no demuestra
+implicación semántica. La evaluación real encontró afirmaciones sin apoyo suficiente.
+SSE no publica tokens del borrador: la UI acepta el resultado después del evento `done`
+coherente. La cancelación libera recursos. No se envía historial de conversación.
+[Recuperación](hybrid-retrieval.md), [respuestas](answers.md), [SSE](answer-streaming.md).
+
+## Auditoría y operación
+
+La auditoría conserva identidad derivada del token, resultados, correlación, versiones,
+tiempos y consumo, con campos sensibles redactados. La cadena SHA-256 detecta cambios
+contra un checkpoint retenido independientemente; el administrador del host puede
+reescribir una cadena si controla también todos sus anclajes. Los límites de consumo
+se coordinan en PostgreSQL entre procesos. [Integridad](audit-integrity.md).
+
+Producción separa red interna de base y red de proxy; no publica API ni PostgreSQL al
+host. La imagen inmutable contiene UI y modelos locales, se ejecuta sin root y con
+sistema de archivos de solo lectura. El backup cifra el dump completo y su confianza
+requiere un manifiesto y checkpoint fuera del bundle. Restore exige base vacía. El
+rollout compara configuración Compose, acepta solo el mismo esquema y recupera la
+imagen anterior ante fallos de salud/smoke, sin bajar esquema ni reemplazar datos.
+[Operación](../deploy/README.md), [decisiones](decisions.md).
+
+## Límites demostrados
+
+El benchmark pequeño no representa un corpus empresarial real. Las búsquedas con
+reranker fallan por saturación bajo concurrencia y el perfil LLM no cumple aceptación
+de calidad. No hay SSO, alta disponibilidad, custodia externa activa ni servicio remoto.
+Los mecanismos implementados y sus ensayos no constituyen certificación normativa.
+[Resultados y siguientes decisiones](evaluation-report.md).
