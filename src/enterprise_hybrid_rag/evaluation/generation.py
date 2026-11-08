@@ -285,7 +285,7 @@ async def run_cli(args: argparse.Namespace) -> None:
                 temperature=0,
                 max_tokens=2048,
                 max_retries=1,
-                extra_body={"think": False},
+                reasoning_effort="none",
             )
             raw = args.input.read_bytes()
             report_input = GenerationReport.model_validate_json(raw)
