@@ -1,0 +1,194 @@
+[
+  {
+    "id": "dev-travel-1",
+    "group": "dev-travel",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Con cuánta antelación reservo un viaje nacional?",
+    "relevant": [
+      "d01"
+    ],
+    "reference": "Siete días.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-travel-2",
+    "group": "dev-travel",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué importe máximo por noche admite un hotel?",
+    "relevant": [
+      "d01"
+    ],
+    "reference": "120 euros.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-password-1",
+    "group": "dev-password",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué llave necesito para el segundo factor?",
+    "relevant": [
+      "d02"
+    ],
+    "reference": "Una llave FIDO2.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-password-2",
+    "group": "dev-password",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "How long must a password be?",
+    "relevant": [
+      "d02"
+    ],
+    "reference": "At least fourteen characters.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-expenses-1",
+    "group": "dev-expenses",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Cuándo vence la entrega del G-17?",
+    "relevant": [
+      "d03"
+    ],
+    "reference": "Antes del día cinco del mes siguiente.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-expenses-2",
+    "group": "dev-expenses",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "What attachments does expense form G-17 require?",
+    "relevant": [
+      "d03"
+    ],
+    "reference": "Invoice and manager approval.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-training-1",
+    "group": "dev-training",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué presupuesto anual de formación tengo?",
+    "relevant": [
+      "d04"
+    ],
+    "reference": "300 euros.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-training-2",
+    "group": "dev-training",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Quién recibe las peticiones de cursos?",
+    "relevant": [
+      "d04"
+    ],
+    "reference": "Talento.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-delivery-1",
+    "group": "dev-delivery",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué etiqueta identifica un envío urgente?",
+    "relevant": [
+      "d05"
+    ],
+    "reference": "URG-8.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-delivery-2",
+    "group": "dev-delivery",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "When can I collect a parcel?",
+    "relevant": [
+      "d05"
+    ],
+    "reference": "Between nine and seventeen.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-meetings-1",
+    "group": "dev-meetings",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Cuántas personas caben en Olmo?",
+    "relevant": [
+      "d06"
+    ],
+    "reference": "Ocho personas.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-meetings-2",
+    "group": "dev-meetings",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "Where do I book a meeting room?",
+    "relevant": [
+      "d06"
+    ],
+    "reference": "In the corporate calendar.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-inventory-1",
+    "group": "dev-inventory",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué formato tiene la etiqueta de inventario?",
+    "relevant": [
+      "d07"
+    ],
+    "reference": "ACT seguida de seis dígitos.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-inventory-2",
+    "group": "dev-inventory",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "When is equipment inventory reviewed?",
+    "relevant": [
+      "d07"
+    ],
+    "reference": "On the first Monday of each quarter.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-parking-1",
+    "group": "dev-parking",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "¿Qué plazas son para coches eléctricos?",
+    "relevant": [
+      "d08"
+    ],
+    "reference": "Las plazas 12 y 13.",
+    "category": "answerable"
+  },
+  {
+    "id": "dev-parking-2",
+    "group": "dev-parking",
+    "tenant": "acme",
+    "role": "viewer",
+    "query": "How early should I request visitor parking?",
+    "relevant": [
+      "d08"
+    ],
+    "reference": "One day in advance.",
+    "category": "answerable"
+  }
+]
