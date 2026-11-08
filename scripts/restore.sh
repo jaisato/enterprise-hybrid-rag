@@ -14,20 +14,13 @@ bundle=$(realpath -- "$3")
 identity=$(realpath -- "$4")
 checkpoint=$(realpath -- "$5")
 compose=(docker compose --env-file "$env_file" --project-name "$project" -f "${DEPLOY_COMPOSE_FILE:-compose.production.yaml}")
-python3 - "$bundle" "$identity" "$checkpoint" <<'PY'
-import hashlib, json, pathlib, sys
-root, identity, checkpoint = map(pathlib.Path, sys.argv[1:])
+python3 scripts/verify_backup.py "$bundle" "$checkpoint"
+python3 - "$identity" <<'PYCODE'
+import pathlib, sys
+identity = pathlib.Path(sys.argv[1])
 assert identity.is_file() and not identity.stat().st_mode & 0o077, 'Identity must be private'
-assert checkpoint.is_file(), 'An independently retained checkpoint is required'
-assert not checkpoint.is_relative_to(root), 'Use an independently retained checkpoint outside the bundle'
-manifest = json.loads((root / 'manifest.json').read_text())
-assert manifest['format'] == 1
-assert set(manifest['sha256']) == {'database.dump.age', 'checkpoint.json', 'images.txt'}
-for name, expected in manifest['sha256'].items():
-    assert not (root / name).is_symlink(), 'Backup entries cannot be symlinks'
-    with (root / name).open('rb') as source:
-        assert hashlib.file_digest(source, 'sha256').hexdigest() == expected, 'Backup checksum mismatch'
-PY
+PYCODE
+
 empty=$("${compose[@]}" exec -T db sh -c 'export PGPASSWORD="$POSTGRES_PASSWORD"; exec psql --no-psqlrc --no-password --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --tuples-only --no-align --command="SELECT to_regnamespace('\''rag'\'') IS NULL AND to_regnamespace('\''private'\'') IS NULL AND to_regclass('\''public.alembic_version'\'') IS NULL"')
 if [[ "$empty" != t ]]; then
     echo 'Restore refused: destination contains application data or schema.' >&2

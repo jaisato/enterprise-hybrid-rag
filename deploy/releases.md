@@ -32,7 +32,8 @@ solo API/worker/indexador y espera salud. El smoke comprueba permisos, OCR, recu
 SSE y después readiness/UI por HTTPS público con validación de certificado. Solo tras
 pasar guarda el nuevo digest atómicamente, conservando permisos privados del fichero.
 
-El script comprueba que se aporta un anclaje fuera del bundle; no puede demostrar que
+El script exige anclaje y su manifiesto compañero `.manifest.json` fuera del bundle
+y contrasta todos los hashes con esa copia de confianza; no puede demostrar que
 una ruta local tenga custodia externa. Esa custodia y la antigüedad aceptable de la copia
 son responsabilidades operativas explícitas. En Coolify usar el Compose desplegable real
 mediante `DEPLOY_COMPOSE_FILE`; no ejecutar simultáneamente un deploy desde su panel.

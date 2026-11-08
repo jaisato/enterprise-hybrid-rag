@@ -40,6 +40,7 @@ age-keygen -o "$drill_dir/identity" 2>/dev/null
 recipient=$(age-keygen -y "$drill_dir/identity")
 bash scripts/backup.sh "$drill_dir/env" "$project" "$drill_dir/backup" "$recipient"
 cp "$drill_dir/backup/checkpoint.json" "$drill_dir/trusted-checkpoint.json"
+cp "$drill_dir/backup/manifest.json" "$drill_dir/trusted-checkpoint.json.manifest.json"
 printf 'LLM_TIMEOUT_SECONDS=45\n' >> "$drill_dir/env"
 if EHR_RELEASE_DRILL=1 bash scripts/switch-release.sh "$drill_dir/env" "$project" enterprise-hybrid-rag:release-candidate "$drill_dir/backup" "$drill_dir/trusted-checkpoint.json" > "$drill_dir/rejected.log" 2>&1; then
     echo 'Configuration drift was accepted' >&2

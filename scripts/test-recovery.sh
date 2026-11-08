@@ -35,6 +35,7 @@ age-keygen -o "$drill_dir/wrong-identity" 2>/dev/null
 bash scripts/backup.sh "$drill_dir/source.env" "$source_project" "$drill_dir/bundle" "$recipient"
 # Represents separate checkpoint custody; never use the bundled anchor as independent trust.
 cp "$drill_dir/bundle/checkpoint.json" "$drill_dir/trusted-checkpoint.json"
+cp "$drill_dir/bundle/manifest.json" "$drill_dir/trusted-checkpoint.json.manifest.json"
 cp -r "$drill_dir/bundle" "$drill_dir/corrupted"
 python3 - "$drill_dir/corrupted" <<'PYCODE'
 import hashlib, json, pathlib, sys
@@ -48,9 +49,10 @@ manifest['sha256']['database.dump.age'] = hashlib.sha256(raw).hexdigest()
 (root / 'manifest.json').write_text(json.dumps(manifest))
 PYCODE
 if bash scripts/restore.sh "$drill_dir/target.env" "$target_project" "$drill_dir/corrupted" "$drill_dir/identity" "$drill_dir/trusted-checkpoint.json" > "$drill_dir/expected-failure.log" 2>&1; then
-    echo 'Authenticated decryption accepted tampered ciphertext' >&2
+    echo 'Trusted manifest accepted a replaced backup' >&2
     exit 1
 fi
+grep -qF "Trusted backup manifest mismatch" "$drill_dir/expected-failure.log"
 
 if bash scripts/restore.sh "$drill_dir/target.env" "$target_project" "$drill_dir/bundle" "$drill_dir/wrong-identity" "$drill_dir/trusted-checkpoint.json" > "$drill_dir/expected-failure.log" 2>&1; then
     echo 'Wrong-key restore unexpectedly succeeded' >&2

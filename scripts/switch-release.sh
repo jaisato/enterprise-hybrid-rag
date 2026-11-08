@@ -105,23 +105,16 @@ asyncio.run(check())
 PY
 docker run --rm --network none --read-only --cap-drop ALL --entrypoint python "$candidate" \
     -m enterprise_hybrid_rag.schema_contract > "$temporary/candidate.json"
-python3 - "$temporary" "$bundle" "$checkpoint" <<'PY'
-import hashlib, json, pathlib, sys
-root, bundle, checkpoint = map(pathlib.Path, sys.argv[1:])
+python3 scripts/verify_backup.py "$bundle" "$checkpoint"
+python3 - "$temporary" <<'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
 current = json.loads((root / 'current.json').read_text())['revision']
 contract = json.loads((root / 'candidate.json').read_text())
 assert contract['format'] == 1
 assert contract['migration_target'] == current, 'Cross-schema rollout requires a separately reviewed expand/contract migration'
 assert current in contract['readable'] and current in contract['writable'], 'Incompatible candidate'
-assert not checkpoint.is_relative_to(bundle), 'An independently retained checkpoint is required'
-assert json.loads(checkpoint.read_text()) == json.loads((bundle / 'checkpoint.json').read_text())
-manifest = json.loads((bundle / 'manifest.json').read_text())
-assert manifest['format'] == 1
-assert set(manifest['sha256']) == {'database.dump.age', 'checkpoint.json', 'images.txt'}
-for name, expected in manifest['sha256'].items():
-    assert not (bundle / name).is_symlink()
-    with (bundle / name).open('rb') as source:
-        assert hashlib.file_digest(source, 'sha256').hexdigest() == expected, 'Invalid backup'
+
 PY
 "${compose[@]}" run --rm --no-deps -T migrate rag-audit verify --checkpoint /dev/stdin < "$checkpoint"
 # The guard above requires the target revision to equal the installed revision (idempotent upgrade).
