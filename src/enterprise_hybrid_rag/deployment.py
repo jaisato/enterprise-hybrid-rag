@@ -6,11 +6,12 @@ import os
 import re
 import secrets
 from pathlib import Path
+from typing import Any
 
 from dotenv import dotenv_values
 from pydantic import ValidationError
 
-from enterprise_hybrid_rag.config import LLMSettings
+from enterprise_hybrid_rag.config import Settings
 
 PASSWORD_KEYS = (
     "POSTGRES_PASSWORD",
@@ -41,12 +42,22 @@ def validate(values: dict[str, str | None], *, allow_local: bool = False) -> lis
     if len(set(passwords)) != len(passwords):
         errors.append("Database roles must have distinct passwords")
     try:
-        LLMSettings.model_validate(
-            {
-                name.lower(): values.get(name)
-                for name in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY")
-            }
+        # Provide every field explicitly so ambient .env/process values cannot override this file.
+        runtime: dict[str, Any] = {
+            name: field.get_default()
+            for name, field in Settings.model_fields.items()
+            if not field.is_required()
+        }
+        runtime.update(
+            database_url="postgresql+asyncpg://validation@localhost/validation",
+            app_env="production",
         )
+        for name in Settings.model_fields:
+            if name.startswith("llm_") or name == "answer_min_rerank_score":
+                value = values.get(name.upper())
+                if value:
+                    runtime[name] = value
+        Settings(_env_file=None, **runtime)
     except ValidationError:
         errors.append(
             "Generation configuration invalid; configure the provider or leave it disabled"

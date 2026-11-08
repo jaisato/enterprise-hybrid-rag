@@ -36,6 +36,11 @@ def test_initialize_private_distinct_credentials_and_preserve_existing(tmp_path:
         {"POSTGRES_PASSWORD": "weak"},
         {"LLM_BASE_URL": "https://provider.example/v1"},
         {"LLM_API_KEY": "private-key"},
+        {"LLM_TIMEOUT_SECONDS": "0"},
+        {"LLM_MAX_CONCURRENCY": "9"},
+        {"LLM_TOKEN_PARAMETER": "invalid"},
+        {"LLM_MAX_OUTPUT_TOKENS": "9000"},
+        {"ANSWER_MIN_RERANK_SCORE": "nan"},
     ],
 )
 def test_reject_unsafe_inputs(tmp_path: Path, change: dict[str, str]) -> None:
@@ -86,3 +91,10 @@ def test_cli_rejects_public_environment_file_without_printing_secrets(
     output = capsys.readouterr()
     assert "Deployment configuration rejected" in output.err
     assert dotenv_values(target)["POSTGRES_PASSWORD"] not in output.out + output.err
+
+
+def test_preflight_uses_file_defaults_instead_of_process_environment(tmp_path, monkeypatch):
+    target = tmp_path / "env"
+    initialize(target, IMAGE, "rag.example.org")
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "0")
+    assert not validate(dict(dotenv_values(target)))
