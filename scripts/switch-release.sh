@@ -76,16 +76,10 @@ for service in api worker indexer; do
     current_container=$("${compose[@]}" ps -q "$service")
     [[ -n "$current_container" ]] || { echo 'All current services must be running.' >&2; exit 1; }
     docker inspect --format '{{json .Config.Env}}' "$current_container" > "$temporary/$service-env.json"
+    current_image=$(docker inspect --format '{{.Image}}' "$current_container")
+    docker image inspect --format '{{json .Config.Env}}' "$current_image" > "$temporary/$service-image-env.json"
 done
-python3 - "$temporary" <<'PYCODE'
-import json, pathlib, sys
-root = pathlib.Path(sys.argv[1])
-config = json.loads((root / 'compose.json').read_text())
-for service in ('api', 'worker', 'indexer'):
-    live = dict(item.split('=', 1) for item in json.loads((root / (service + '-env.json')).read_text()))
-    expected = config['services'][service]['environment']
-    assert all(live.get(key) == str(value) for key, value in expected.items()), 'Runtime configuration differs; use a separate configuration change procedure'
-PYCODE
+python3 scripts/verify_runtime_config.py "$temporary"
 # Read the live schema through the existing runtime identity and its role/readiness guard.
 "${compose[@]}" exec -T api python - > "$temporary/current.json" <<'PY'
 import asyncio, json

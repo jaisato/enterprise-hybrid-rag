@@ -32,6 +32,7 @@ docker build --tag enterprise-hybrid-rag:release-incompatible "$drill_dir"
 uv run --locked python -m enterprise_hybrid_rag.deployment init --env-file "$drill_dir/env" \
     --image "ghcr.io/jaisato/enterprise-hybrid-rag@sha256:$(printf 'a%.0s' {1..64})" --host localhost --allow-local
 sed -i 's|^APP_IMAGE=.*|APP_IMAGE=enterprise-hybrid-rag:release-previous|' "$drill_dir/env"
+printf 'ANSWER_MIN_RERANK_SCORE=0.8\n' >> "$drill_dir/env"
 "${compose[@]}" up --wait --wait-timeout 180
 fixture=$(realpath scripts/recovery-fixture.py)
 "${compose[@]}" run --rm --no-deps -T --volume "$fixture:/tmp/recovery-fixture.py:ro" migrate \
@@ -48,6 +49,13 @@ if EHR_RELEASE_DRILL=1 bash scripts/switch-release.sh "$drill_dir/env" "$project
 fi
 grep -qF 'Runtime configuration differs' "$drill_dir/rejected.log"
 sed -i '/^LLM_TIMEOUT_SECONDS=/d' "$drill_dir/env"
+sed '/^      ANSWER_MIN_RERANK_SCORE:/d' compose.production.yaml > "$drill_dir/removed-override.yaml"
+if EHR_RELEASE_DRILL=1 DEPLOY_COMPOSE_FILE="$drill_dir/removed-override.yaml" bash scripts/switch-release.sh "$drill_dir/env" "$project" enterprise-hybrid-rag:release-candidate "$drill_dir/backup" "$drill_dir/trusted-checkpoint.json" > "$drill_dir/rejected.log" 2>&1; then
+    echo 'Removed runtime override was accepted' >&2
+    exit 1
+fi
+grep -qF 'Runtime configuration differs' "$drill_dir/rejected.log"
+
 for rejected in incompatible broken; do
     if EHR_RELEASE_DRILL=1 RELEASE_WAIT_SECONDS=25 bash scripts/switch-release.sh \
         "$drill_dir/env" "$project" "enterprise-hybrid-rag:release-$rejected" \
