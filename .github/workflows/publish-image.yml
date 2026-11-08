@@ -31,7 +31,7 @@ jobs:
           python - <<'PY'
           import json
           checks = json.load(open('/tmp/checks.json'))['check_runs']
-          for name in ('Quality and coverage', 'Browser quality and journeys', 'Container build and smoke', 'Encrypted recovery drill'):
+          for name in ('Quality and coverage', 'Browser quality and journeys', 'Container build and smoke', 'Encrypted recovery drill', 'Release rollback drill'):
               matches = [c for c in checks if c['name'] == name and c['app']['slug'] == 'github-actions']
               assert matches and max(matches, key=lambda c: c['id'])['conclusion'] == 'success', name
           PY

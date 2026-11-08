@@ -28,6 +28,14 @@ El bundle contiene `database.dump.age`, `checkpoint.json`, imágenes configurada
 manifiesto SHA-256. El manifiesto detecta corrupción accidental; no es una firma ni
 una raíz de confianza. Copiar el bundle cifrado a almacenamiento externo y el checkpoint
 a custodia independiente/inmutable con permisos diferentes de los del servidor.
+Guardar también el manifiesto completo junto a ese checkpoint con el nombre
+`checkpoint.json.manifest.json` (si el anclaje tiene otro nombre, añadir `.manifest.json`
+a ese nombre completo). Ambos ficheros deben quedar fuera del bundle y sin permiso de
+escritura para grupo/otros. La restauración exige que el manifiesto del bundle coincida
+con esta copia de confianza antes de descifrar o ejecutar SQL. Age autentica el cifrado,
+pero cualquiera que conozca la clave pública puede crear otro archivo cifrado válido:
+el manifiesto retenido independientemente vincula **todo** el archivo original a la
+custodia. El anclaje aislado solo protege el historial de auditoría.
 La clave privada permite descifrar datos y tokens: no almacenarla junto a las copias.
 Nunca tratar el checkpoint incluido en un bundle sustituible como custodia independiente.
 
@@ -49,7 +57,7 @@ TMPDIR=/ruta/temporal-cifrada bash scripts/restore.sh /ruta/privada/restore.env 
   /ruta/copia /ruta/offline/age-identity /ruta/custodio/checkpoint.json
 ```
 
-Se verifican hashes y se autentica **todo** el cifrado antes de pasar datos a PostgreSQL.
+Se contrasta el manifiesto con la copia de confianza, se verifican hashes y se autentica **todo** el cifrado antes de pasar datos a PostgreSQL.
 La identidad debe tener permisos 600. El descifrado usa un temporal privado eliminado
 al salir: elegir tmpfs o disco cifrado con espacio suficiente; su borrado no garantiza
 borrado forense. `pg_restore --single-transaction --exit-on-error` preserva propietarios

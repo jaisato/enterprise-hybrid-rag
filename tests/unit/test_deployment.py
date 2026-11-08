@@ -98,3 +98,26 @@ def test_preflight_uses_file_defaults_instead_of_process_environment(tmp_path, m
     initialize(target, IMAGE, "rag.example.org")
     monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "0")
     assert not validate(dict(dotenv_values(target)))
+
+
+def test_candidate_preflight_does_not_rewrite_environment(tmp_path, monkeypatch):
+    from enterprise_hybrid_rag.deployment import main
+
+    target = tmp_path / "env"
+    initialize(target, IMAGE, "rag.example.org")
+    original = target.read_bytes()
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "deployment",
+            "check",
+            "--env-file",
+            str(target),
+            "--image",
+            "ghcr.io/jaisato/enterprise-hybrid-rag:latest",
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 1
+    assert target.read_bytes() == original

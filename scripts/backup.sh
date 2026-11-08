@@ -42,4 +42,4 @@ for name in ('database.dump.age', 'checkpoint.json', 'images.txt'):
 (root / 'manifest.json').write_text(json.dumps({'format': 1, 'sha256': hashes}, indent=2) + '\n')
 PY
 complete=true
-printf 'Encrypted backup created. Copy bundle and checkpoint to independently controlled storage.\n'
+printf 'Encrypted backup created. Retain checkpoint AND manifest independently; copy the encrypted bundle off-host.\n'
