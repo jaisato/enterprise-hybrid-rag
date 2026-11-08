@@ -57,7 +57,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 ## Fase 9 — Producción (`phase/09-production`)
 
 - [x] 9a — `phase/09a-production-deployment`: imágenes GHCR por digest, Compose/Coolify, HTTPS y configuración privada.
-- [ ] 9b — `phase/09b-backup-recovery`: copias cifradas, anclajes y restauración comprobada.
+- [x] 9b — `phase/09b-backup-recovery`: copias cifradas, anclajes y restauración comprobada.
 - [ ] 9c — `phase/09c-release-rollback`: compatibilidad de esquema, actualización y rollback ensayado.
 - [ ] Puesta en servicio remota: VPS/Coolify, dominio, presupuesto y custodia externa aún por concretar.
 

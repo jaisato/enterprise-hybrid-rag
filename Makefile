@@ -81,3 +81,7 @@ eval-system:
 .PHONY: smoke-production
 smoke-production:
 	bash scripts/smoke-production.sh
+
+.PHONY: test-recovery
+test-recovery:
+	bash scripts/test-recovery.sh
