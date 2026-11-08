@@ -31,3 +31,23 @@ en las filas y latencias, sin inventar una relevancia para ellas. Los intervalos
 95 % usan 1000 remuestreos por tema, semilla fija, para no tratar paráfrasis del mismo
 tema como observaciones independientes. Se informa el tamaño de muestra. Las latencias
 son locales, secuenciales y con modelos calientes; no son un SLA ni una prueba de carga.
+
+## Primera medición: 8 de noviembre de 2026
+
+[Resultados dev](results/v1-retrieval-dev.json) y
+[resultados holdout](results/v1-retrieval-holdout.json), commit `23c4bd5`.
+Equipo: WSL2, 12 CPU lógicos, 47 GiB RAM; ONNX ejecutado en CPU.
+
+| Modo | Recall@5 holdout | MRR@5 | nDCG@5 | p95 local (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Denso | 1,0000 | 1,0000 | 1,0000 | 6,2 |
+| BM25 | 0,7188 | 0,7031 | 0,7072 | 0,8 |
+| Híbrido RRF | 0,9062 | 0,8906 | 0,8947 | 6,7 |
+| Híbrido + reranker | 1,0000 | 0,9844 | 0,9885 | 515,7 |
+
+El híbrido sin reranking empeora frente al denso en este corpus; el reranker recupera
+recall a cambio de latencia, sin superar al denso en MRR. No hay evidencia aquí para
+atribuir una mejora general al híbrido. En desarrollo, el recall denso/reranked fue
+0,9375: el resultado perfecto del holdout no se extrapola a datos reales. Todos los
+modos devolvieron cero documentos no autorizados/obsoletos bajo el filtro simulado.
+Los intervalos completos están en los JSON, con 16 temas contestables de holdout.
