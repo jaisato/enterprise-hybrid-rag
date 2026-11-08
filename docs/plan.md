@@ -58,7 +58,7 @@ Entrega integrada mediante [#10](https://github.com/jaisato/enterprise-hybrid-ra
 
 - [x] 9a — `phase/09a-production-deployment`: imágenes GHCR por digest, Compose/Coolify, HTTPS y configuración privada.
 - [x] 9b — `phase/09b-backup-recovery`: copias cifradas, anclajes y restauración comprobada.
-- [ ] 9c — `phase/09c-release-rollback`: compatibilidad de esquema, actualización y rollback ensayado.
+- [x] 9c — `phase/09c-release-rollback`: compatibilidad de esquema, actualización y rollback ensayado.
 - [ ] Puesta en servicio remota: VPS/Coolify, dominio, presupuesto y custodia externa aún por concretar.
 
 ## Fase 10 — Portfolio (`phase/10-portfolio-release`)

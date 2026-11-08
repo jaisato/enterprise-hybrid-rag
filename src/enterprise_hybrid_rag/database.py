@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncConnection, create_async_engine
 
 from enterprise_hybrid_rag.config import Settings
+from enterprise_hybrid_rag.schema_contract import READABLE_SCHEMAS, WRITABLE_SCHEMAS
 
 
 class DatabaseProbe(Protocol):
@@ -38,7 +39,7 @@ class Database:
             await connection.execute(text("SELECT id FROM rag.documents LIMIT 0"))
             if (
                 await connection.scalar(text("SELECT version_num FROM public.alembic_version"))
-                != "0007_usage_controls"
+                not in READABLE_SCHEMAS & WRITABLE_SCHEMAS
             ):
                 raise SQLAlchemyError("Missing database migration")
 

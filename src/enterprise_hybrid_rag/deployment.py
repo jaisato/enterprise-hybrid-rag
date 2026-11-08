@@ -95,9 +95,10 @@ def main() -> None:
         else:
             if args.env_file.stat().st_mode & 0o077:
                 raise ValueError("Environment file must be private (chmod 600)")
-            errors = validate(
-                dict(dotenv_values(args.env_file, interpolate=False)), allow_local=args.allow_local
-            )
+            values = dict(dotenv_values(args.env_file, interpolate=False))
+            if args.image:
+                values["APP_IMAGE"] = args.image
+            errors = validate(values, allow_local=args.allow_local)
             if errors:
                 raise ValueError("; ".join(errors))
     except (OSError, ValueError) as error:

@@ -85,3 +85,9 @@ además las pruebas de configuración privada a 10 casos antes de la revisión d
 
 [Revisión de dependencias opcionales](dependency-review.md): dos avisos sin parche
 publicado declarados por GitHub; los componentes afectados no forman parte del runtime.
+
+Primera imagen publicada y verificada en GHCR mediante [Actions 42431832285](https://github.com/jaisato/enterprise-hybrid-rag/actions/runs/42431832285):
+`ghcr.io/jaisato/enterprise-hybrid-rag@sha256:1794e04321f4ff2fe3bf1e9b68e0d415d0a779c6fb959c9533074bea426fe407`,
+commit `3fa784823d0a7d592ebe78c56a41b07201fffc53` (entrega 9a). Para una entrega posterior,
+publicar su propio commit probado; no asumir que este digest contiene cambios futuros.
+Ver [actualización y rollback](releases.md).

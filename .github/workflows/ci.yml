@@ -96,3 +96,23 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y age
       - run: uv sync --locked --python 3.12
       - run: make test-recovery
+
+  release:
+    name: Release rollback drill
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3fa784823d0a7d592ebe78c56a41b07201fffc53
+          path: previous-release
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.11.16"
+      - run: sudo apt-get update && sudo apt-get install -y age
+      - run: uv sync --locked --python 3.12
+      - run: bash scripts/test-release.sh previous-release
