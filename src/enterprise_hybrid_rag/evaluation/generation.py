@@ -20,13 +20,13 @@ from pydantic import BaseModel, Field
 
 from enterprise_hybrid_rag.answers import AnswerResponse, generate_answer
 from enterprise_hybrid_rag.config import LLMSettings
-from enterprise_hybrid_rag.embeddings import LocalEmbedder
+from enterprise_hybrid_rag.embeddings import EmbeddingError, LocalEmbedder
 from enterprise_hybrid_rag.evaluation.dataset import Dataset, Document, load_dataset
 from enterprise_hybrid_rag.evaluation.metrics import percentile
 from enterprise_hybrid_rag.evaluation.retrieval import Benchmark
 from enterprise_hybrid_rag.ingestion_models import Locator
 from enterprise_hybrid_rag.llm import ChatGenerator, Completion, Generator, LLMError, Usage
-from enterprise_hybrid_rag.reranking import LocalReranker
+from enterprise_hybrid_rag.reranking import LocalReranker, RerankError
 from enterprise_hybrid_rag.retrieval import SearchHit
 
 
@@ -141,7 +141,22 @@ async def generate(
     rows = []
     for case in getattr(benchmark.data, split):
         # Same top-k and default evidence threshold as the serving answer pipeline.
-        evidence = [hit_for(d, s) for d, s in benchmark.retrieve(case, "hybrid_reranked") if s >= 0]
+        try:
+            evidence = [
+                hit_for(d, s) for d, s in benchmark.retrieve(case, "hybrid_reranked") if s >= 0
+            ]
+        except (EmbeddingError, RerankError):
+            # Generation never started; retain the case without exposing inference errors.
+            rows.append(
+                GenerationRow(
+                    case_id=case.id,
+                    evidence=[],
+                    error="retrieval_error",
+                    latency_ms=0,
+                )
+            )
+            print(f"{case.id}: retrieval_error", flush=True)
+            continue
         completions: list[Completion] = []
         started = perf_counter()
         response, error = None, None
