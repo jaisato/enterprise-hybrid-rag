@@ -1,0 +1,130 @@
+# Use an immutable GHCR digest. No source builds or host database/API ports.
+name: enterprise-hybrid-rag-production
+
+x-application: &application
+  image: ${APP_IMAGE:?Set an immutable GHCR image digest}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  logging: &logging
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+services:
+  api:
+    <<: *application
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 2.0
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://rag_app:${RAG_APP_PASSWORD:?}@db:5432/rag
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-30}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-1024}
+      LLM_MAX_CONCURRENCY: ${LLM_MAX_CONCURRENCY:-2}
+      LLM_TOKEN_PARAMETER: ${LLM_TOKEN_PARAMETER:-max_completion_tokens}
+      LLM_JSON_MODE: ${LLM_JSON_MODE:-true}
+      ANSWER_MIN_RERANK_SCORE: ${ANSWER_MIN_RERANK_SCORE:-0}
+    expose: ["8000"]
+    networks: [backend, edge]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  worker:
+    <<: *application
+    command: [rag-worker]
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?}@db:5432/rag
+    healthcheck:
+      test: [CMD, rag-worker, --healthcheck]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    networks: [backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  indexer:
+    <<: *application
+    command: [rag-index]
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?}@db:5432/rag
+    healthcheck:
+      test: [CMD, rag-index, --healthcheck]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    networks: [backend]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  provision:
+    image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    entrypoint: [bash, /roles.sh]
+    environment:
+      PGHOST: db
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      RAG_APP_PASSWORD: ${RAG_APP_PASSWORD:?}
+      RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_PASSWORD:?}
+    volumes: [./docker/postgres/roles.sh:/roles.sh:ro]
+    networks: [backend]
+    depends_on:
+      db: {condition: service_healthy}
+    logging: *logging
+
+  migrate:
+    <<: *application
+    command: [rag-migrate, upgrade, head]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://rag_migrator:${RAG_MIGRATOR_PASSWORD:?}@db:5432/rag
+    healthcheck: {disable: true}
+    networks: [backend]
+    depends_on:
+      provision: {condition: service_completed_successfully}
+
+  db:
+    image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    restart: unless-stopped
+    mem_limit: 1536m
+    cpus: 2.0
+    shm_size: 256m
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      RAG_APP_PASSWORD: ${RAG_APP_PASSWORD:?}
+      RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_PASSWORD:?}
+    volumes:
+      - production-postgres:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+      - ./docker/postgres/roles.sh:/docker-entrypoint-initdb.d/010-roles.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [backend]
+    logging: *logging
+
+networks:
+  backend: {internal: true}
+  edge: {}
+volumes:
+  production-postgres: {}
