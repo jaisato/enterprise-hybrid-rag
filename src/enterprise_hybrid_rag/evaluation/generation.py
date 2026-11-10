@@ -18,7 +18,13 @@ from uuid import NAMESPACE_URL, uuid5
 import httpx2
 from pydantic import BaseModel, Field
 
-from enterprise_hybrid_rag.answers import AnswerResponse, generate_answer
+from enterprise_hybrid_rag.answers import (
+    EXTRACTIVE_PROMPT,
+    SYSTEM_PROMPT,
+    AnswerMode,
+    AnswerResponse,
+    generate_answer,
+)
 from enterprise_hybrid_rag.config import LLMSettings
 from enterprise_hybrid_rag.embeddings import EmbeddingError, LocalEmbedder
 from enterprise_hybrid_rag.evaluation.dataset import Dataset, Document, load_dataset
@@ -79,6 +85,7 @@ async def model_provenance(url: str, model: str) -> dict[str, Any]:
         "digest": entry["digest"],
         "ollama": version.json()["version"],
         "parameters": show.json().get("parameters", ""),
+        "template_sha256": hashlib.sha256(show.json().get("template", "").encode()).hexdigest(),
         "code_commit": (
             await asyncio.to_thread(
                 subprocess.check_output, ["git", "rev-parse", "HEAD"], text=True
@@ -137,13 +144,18 @@ async def generate(
     split: Literal["dev", "holdout"],
     generator: Generator,
     provenance: dict[str, Any],
+    *,
+    threshold: float = 0,
+    mode: AnswerMode = "extractive",
 ) -> GenerationReport:
     rows = []
     for case in getattr(benchmark.data, split):
         # Same top-k and default evidence threshold as the serving answer pipeline.
         try:
             evidence = [
-                hit_for(d, s) for d, s in benchmark.retrieve(case, "hybrid_reranked") if s >= 0
+                hit_for(d, s)
+                for d, s in benchmark.retrieve(case, "hybrid_reranked")
+                if s >= threshold
             ]
         except (EmbeddingError, RerankError):
             # Generation never started; retain the case without exposing inference errors.
@@ -167,6 +179,7 @@ async def generate(
                 generator,
                 uuid5(NAMESPACE_URL, f"eval/{case.id}"),
                 on_completion=completions.append,
+                mode=mode,
             )
         except LLMError:
             error = "provider_error"
@@ -266,20 +279,41 @@ async def run_cli(args: argparse.Namespace) -> None:
     url = local_url(args.ollama_url)
     provenance = await model_provenance(url, args.model)
     if args.command == "generate":
+        provenance["answer_settings"] = {
+            "mode": args.answer_mode,
+            "api_style": args.api_style,
+            "min_rerank_score": args.min_rerank_score,
+            "reasoning_effort": "none",
+            "temperature": 0.7,
+            "seed": 20261110,
+            "system_prompt_sha256": hashlib.sha256(
+                (EXTRACTIVE_PROMPT if args.answer_mode == "extractive" else SYSTEM_PROMPT).encode()
+            ).hexdigest(),
+        }
+    if args.command == "generate":
         generator = ChatGenerator(
             LLMSettings(
                 _env_file=None,
-                llm_base_url=f"{url}/v1",
+                llm_base_url=f"{url}/api" if args.api_style == "ollama" else f"{url}/v1",
+                llm_api_style=args.api_style,
                 llm_model=args.model,
                 llm_api_key=None,
                 llm_timeout_seconds=60,
                 llm_token_parameter="max_tokens",
                 llm_max_output_tokens=1024,
+                llm_reasoning_effort="none",
+                llm_temperature=0.7,
+                llm_seed=20261110,
             )
         )
         try:
             report = await generate(
-                Benchmark(data, LocalEmbedder(), LocalReranker()), args.split, generator, provenance
+                Benchmark(data, LocalEmbedder(), LocalReranker()),
+                args.split,
+                generator,
+                provenance,
+                threshold=args.min_rerank_score,
+                mode=args.answer_mode,
             )
         finally:
             await generator.close()
@@ -328,10 +362,17 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, default=Path("evaluation/datasets/v1"))
     parser.add_argument("--ollama-url", default="http://127.0.0.1:11434")
     parser.add_argument("--model", required=True)
+    parser.add_argument("--api-style", choices=("ollama", "openai"), default="ollama")
     parser.add_argument("--split", choices=("dev", "holdout"), default="dev")
     parser.add_argument("--input", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--answer-mode", choices=("extractive", "abstractive"), default="extractive"
+    )
+    parser.add_argument("--min-rerank-score", type=float, default=0)
     args = parser.parse_args()
+    if not math.isfinite(args.min_rerank_score) or not -100 <= args.min_rerank_score <= 100:
+        parser.error("min-rerank-score must be finite and between -100 and 100")
     if args.command == "judge" and args.input is None:
         parser.error("judge requires --input")
     asyncio.run(run_cli(args))

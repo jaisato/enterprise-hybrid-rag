@@ -72,7 +72,7 @@ async def test_judge_counts_abstentions_and_records_nan_and_errors(monkeypatch) 
                         "text": hit.content,
                         "citations": [
                             {
-                                "source_id": str(hit.chunk_id),
+                                "source_id": "S1",
                                 "quote": hit.content,
                             }
                         ],

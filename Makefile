@@ -89,3 +89,17 @@ test-recovery:
 .PHONY: test-onboarding
 test-onboarding:
 	bash scripts/test-onboarding.sh
+
+.PHONY: local-up local-down local-demo local-check local-status local-logs
+local-up:
+	bash scripts/local-stack.sh up
+local-down:
+	bash scripts/local-stack.sh down
+local-demo:
+	bash scripts/local-stack.sh demo
+local-check:
+	bash scripts/local-stack.sh check
+local-status:
+	bash scripts/local-stack.sh status
+local-logs:
+	bash scripts/local-stack.sh logs

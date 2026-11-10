@@ -158,6 +158,7 @@ class AnswerSession:
                 cast(Generator, self.request.app.state.generator),
                 self.request_id,
                 on_completion=completed,
+                mode=self.request.app.state.answer_mode,
             )
         except LLMError:
             await self.failed("provider_unavailable", started)

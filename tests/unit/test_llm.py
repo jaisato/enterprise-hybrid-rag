@@ -235,3 +235,88 @@ def test_disabled_config_and_secret_redaction() -> None:
     with pytest.raises(ValidationError):
         LLMSettings(_env_file=None, llm_api_key="private-key")
     assert "private-key" not in repr(config(llm_api_key="private-key"))
+
+
+async def test_local_reasoning_and_sampling_are_explicit_optional_controls() -> None:
+    seen = []
+
+    def handle(request):
+        seen.append(json.loads(request.content))
+        return httpx.Response(200, json=response())
+
+    for settings in (config(), config(llm_reasoning_effort="none", llm_temperature=0, llm_seed=42)):
+        model = ChatGenerator(settings, transport=httpx.MockTransport(handle))
+        try:
+            await model.complete("system", "question")
+        finally:
+            await model.close()
+    assert not {"reasoning_effort", "temperature", "seed"} & seen[0].keys()
+    assert seen[1]["reasoning_effort"] == "none"
+    assert seen[1]["temperature"] == 0 and seen[1]["seed"] == 42
+
+
+@pytest.mark.parametrize("configured", [False, True])
+async def test_native_ollama_payload_and_usage(configured: bool) -> None:
+    seen = []
+
+    def handle(request):
+        seen.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "message": {"role": "assistant", "content": '{"ok":true}'},
+                "done": True,
+                "done_reason": "stop",
+                **({"prompt_eval_count": 10, "eval_count": 4} if configured else {}),
+            },
+        )
+
+    settings = config(
+        llm_api_style="ollama",
+        llm_base_url="http://localhost:11434/api",
+        llm_json_mode=configured,
+        llm_reasoning_effort="none" if configured else None,
+        llm_temperature=0.7 if configured else None,
+        llm_seed=42 if configured else None,
+    )
+    model = ChatGenerator(settings, transport=httpx.MockTransport(handle))
+    result = await model.complete("JSON", "question")
+    await model.close()
+    assert str(seen[0].url) == "http://localhost:11434/api/chat"
+    payload = json.loads(seen[0].content)
+    assert payload["options"]["num_predict"] == 1024
+    assert "response_format" not in payload and "max_tokens" not in payload
+    if configured:
+        assert payload["think"] is False and payload["format"] == "json"
+        assert payload["options"] == {"num_predict": 1024, "temperature": 0.7, "seed": 42}
+        assert result.usage.total_tokens == 14
+    else:
+        assert "think" not in payload and "format" not in payload
+        assert result.usage is None
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"done": False},
+        {"done_reason": "length"},
+        {"eval_count": -1},
+        {"message": {"role": "assistant", "content": "ok", "tool_calls": [{}]}},
+    ],
+)
+async def test_native_ollama_rejects_incomplete_or_unsupported_results(overrides) -> None:
+    body = {
+        "message": {"role": "assistant", "content": "ok"},
+        "done": True,
+        "done_reason": "stop",
+        **overrides,
+    }
+    model = ChatGenerator(
+        config(llm_api_style="ollama"),
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body)),
+    )
+    try:
+        with pytest.raises(LLMError):
+            await model.complete("JSON", "question")
+    finally:
+        await model.close()

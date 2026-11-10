@@ -48,18 +48,24 @@ async def test_real_models_http_load(
     )
     data = load_dataset(Path("evaluation/datasets/v1"))
     model = os.environ.get("EVALUATION_MODEL", "ehr-eval-generator:v1")
-    provenance = await model_provenance("http://127.0.0.1:11434", model)
+    ollama_url = os.environ.get("EVALUATION_OLLAMA_URL", "http://127.0.0.1:11434")
+    provenance = await model_provenance(ollama_url, model)
     embedder, reranker = LocalEmbedder(), LocalReranker()
     settings = Settings(
         _env_file=None,
         app_env="test",
         database_url=integration_url,
-        llm_base_url="http://127.0.0.1:11434/v1",
+        llm_base_url=f"{ollama_url}/api",
+        llm_api_style="ollama",
         llm_model=model,
         llm_api_key=None,
         llm_timeout_seconds=60,
         llm_token_parameter="max_tokens",
         llm_max_output_tokens=1024,
+        llm_reasoning_effort="none",
+        llm_temperature=0.7,
+        llm_seed=20261110,
+        answer_min_rerank_score=float(os.environ.get("EVALUATION_THRESHOLD", "0")),
     )
     worker_settings = WorkerSettings(_env_file=None, worker_database_url=worker_url)
     app = create_app(settings, embedder=embedder, reranker=reranker)

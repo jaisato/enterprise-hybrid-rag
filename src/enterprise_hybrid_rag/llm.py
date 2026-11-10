@@ -54,6 +54,15 @@ class _Response(BaseModel):
     usage: Usage | None = None
 
 
+class _OllamaResponse(BaseModel):
+    model_config = ConfigDict(strict=True)
+    message: _Message
+    done: Literal[True]
+    done_reason: Literal["stop"]
+    prompt_eval_count: int | None = Field(default=None, ge=0)
+    eval_count: int | None = Field(default=None, ge=0)
+
+
 class ChatGenerator:
     def __init__(
         self, config: LLMSettings, *, transport: httpx.AsyncBaseTransport | None = None
@@ -96,10 +105,36 @@ class ChatGenerator:
         }
         if config.llm_json_mode:
             payload["response_format"] = {"type": "json_object"}
+        for name, value in (
+            ("reasoning_effort", config.llm_reasoning_effort),
+            ("temperature", config.llm_temperature),
+            ("seed", config.llm_seed),
+        ):
+            if value is not None:
+                payload[name] = value
+        endpoint = "chat/completions"
+        if config.llm_api_style == "ollama":
+            endpoint = "chat"
+            options: dict[str, object] = {"num_predict": config.llm_max_output_tokens}
+            for name, value in (("temperature", config.llm_temperature), ("seed", config.llm_seed)):
+                if value is not None:
+                    options[name] = value
+            payload = {
+                "model": config.llm_model,
+                "messages": payload["messages"],
+                "stream": False,
+                "options": options,
+            }
+            if config.llm_reasoning_effort is not None:
+                payload["think"] = (
+                    False if config.llm_reasoning_effort == "none" else config.llm_reasoning_effort
+                )
+            if config.llm_json_mode:
+                payload["format"] = "json"
         try:
             async with self._slots, asyncio.timeout(config.llm_timeout_seconds):
                 async with self._client.stream(
-                    "POST", f"{config.llm_base_url}/chat/completions", headers=headers, json=payload
+                    "POST", f"{config.llm_base_url}/{endpoint}", headers=headers, json=payload
                 ) as response:
                     if response.status_code != 200:
                         raise LLMError("Generation provider temporarily unavailable")
@@ -110,8 +145,20 @@ class ChatGenerator:
                         if len(data) + len(part) > MAX_RESPONSE_BYTES:
                             raise LLMError("Generation response exceeds supported limits")
                         data.extend(part)
-                    result = _Response.model_validate_json(data)
-                    message = result.choices[0].message
+                    if config.llm_api_style == "ollama":
+                        native = _OllamaResponse.model_validate_json(data)
+                        message = native.message
+                        usage = None
+                        if native.prompt_eval_count is not None and native.eval_count is not None:
+                            usage = Usage(
+                                prompt_tokens=native.prompt_eval_count,
+                                completion_tokens=native.eval_count,
+                                total_tokens=native.prompt_eval_count + native.eval_count,
+                            )
+                    else:
+                        result = _Response.model_validate_json(data)
+                        message = result.choices[0].message
+                        usage = result.usage
                     if (
                         not message.content.strip()
                         or message.refusal
@@ -119,8 +166,6 @@ class ChatGenerator:
                         or message.function_call is not None
                     ):
                         raise LLMError("Generation provider returned an unsupported response")
-                    return Completion(
-                        text=message.content, model=config.llm_model, usage=result.usage
-                    )
+                    return Completion(text=message.content, model=config.llm_model, usage=usage)
         except (httpx.HTTPError, TimeoutError, ValidationError, ValueError):
             raise LLMError("Generation provider temporarily unavailable") from None

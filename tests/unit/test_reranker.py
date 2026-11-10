@@ -1,4 +1,5 @@
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
@@ -46,9 +47,46 @@ def test_missing_artifacts_and_busy_fail_without_leaking_input(tmp_path: Path) -
     model = LocalReranker(tmp_path)
     with pytest.raises(RerankError, match="Local reranking unavailable"):
         model.score("private query", ["private document"])
-    with model._lock:
+    with model._capacity:
+        for _ in range(reranking.MAX_PENDING - 1):
+            model._capacity.acquire()
         with pytest.raises(RerankError, match="busy"):
             model.score("query", ["document"])
+        for _ in range(reranking.MAX_PENDING - 1):
+            model._capacity.release()
+
+
+def test_overlapping_queries_wait_with_serial_native_inference(monkeypatch, tmp_path) -> None:
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    active = 0
+    maximum = 0
+
+    def run(outputs, inputs, options):
+        nonlocal active, maximum
+        active += 1
+        maximum = max(maximum, active)
+        time.sleep(0.025)
+        active -= 1
+        return [np.array([[1.0]])]
+
+    session.run.side_effect = run
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: model.score("query", ["passage"]), range(4)))
+    assert results == [[1.0]] * 4
+    assert maximum == 1
+
+
+def test_queue_deadline_does_not_start_native_work_and_releases_admission(
+    monkeypatch, tmp_path
+) -> None:
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    monkeypatch.setattr(reranking, "MAX_SECONDS", 0.01)
+    with model._lock:
+        with pytest.raises(RerankError):
+            model.score("query", ["passage"])
+    session.run.assert_not_called()
+    monkeypatch.setattr(reranking, "MAX_SECONDS", 1)
+    assert model.score("query", ["passage"]) == [-2.0]
 
 
 @pytest.mark.parametrize(

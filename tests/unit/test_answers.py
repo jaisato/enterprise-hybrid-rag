@@ -36,7 +36,7 @@ def draft(evidence: list[SearchHit]) -> dict[str, Any]:
             {
                 "text": "Hay veinte días de vacaciones.",
                 "citations": [
-                    {"source_id": str(evidence[0].chunk_id), "quote": "veinte días por año"},
+                    {"source_id": "S1", "quote": "veinte días por año"},
                 ],
             }
         ],
@@ -51,10 +51,46 @@ async def test_sources_and_quotes_are_server_resolved(evidence: list[SearchHit])
     citation = answer.claims[0].citations[0]
     assert citation.version == 2 and citation.locator.page == 3
     assert citation.document_id == evidence[0].document_id
+    assert citation.source_id == evidence[0].chunk_id
     assert answer.model == "fake"
+    assert answer.mode == "extractive"
+    assert answer.claims[0].text == evidence[0].content
+    assert citation.quote == evidence[0].content
     system, user = model.complete.call_args.args
     assert "untrusted" in system
     assert json.loads(user)["evidence"][0]["text"] == evidence[0].content
+    assert json.loads(user)["evidence"][0]["source_id"] == "S1"
+
+
+async def test_extractive_output_preserves_negation_and_discards_unsupported_claim(
+    evidence,
+) -> None:
+    evidence[0].content = "No se permite aprobar un pago sin autorización previa."
+    output = draft(evidence)
+    output["claims"][0]["text"] = "Puedes aprobar pagos sin autorización y hasta 900 euros."
+    output["claims"][0]["citations"][0]["quote"] = "aprobar un pago"
+    model = AsyncMock()
+    model.complete.return_value = Completion(text=json.dumps(output), model="fake")
+    response = await generate_answer("¿Puedo aprobar un pago?", evidence, model, uuid4())
+    assert response.claims[0].text == evidence[0].content
+    assert "900" not in response.answer and response.answer.startswith("No se permite")
+
+
+async def test_abstractive_paraphrasing_requires_explicit_mode(evidence) -> None:
+    model = AsyncMock()
+    model.complete.return_value = Completion(text=json.dumps(draft(evidence)), model="fake")
+    response = await generate_answer("q", evidence, model, uuid4(), mode="abstractive")
+    assert response.mode == "abstractive"
+    assert response.claims[0].text == "Hay veinte días de vacaciones."
+
+
+async def test_request_local_labels_cannot_reference_an_unsupplied_source(evidence) -> None:
+    output = draft(evidence)
+    output["claims"][0]["citations"][0]["source_id"] = "S2"
+    model = AsyncMock()
+    model.complete.return_value = Completion(text=json.dumps(output), model="fake")
+    response = await generate_answer("q", evidence, model, uuid4())
+    assert response.reason == "unverified_output" and not response.claims
 
 
 async def test_no_evidence_skips_provider() -> None:

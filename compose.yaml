@@ -27,6 +27,11 @@ services:
       LLM_TOKEN_PARAMETER: ${LLM_TOKEN_PARAMETER:-max_completion_tokens}
       ANSWER_MIN_RERANK_SCORE: ${ANSWER_MIN_RERANK_SCORE:-0}
       LLM_JSON_MODE: ${LLM_JSON_MODE:-true}
+      LLM_API_STYLE: ${LLM_API_STYLE:-openai}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
+      LLM_SEED: ${LLM_SEED:-}
+      ANSWER_MODE: ${ANSWER_MODE:-extractive}
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
