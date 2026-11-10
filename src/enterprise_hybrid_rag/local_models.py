@@ -1,10 +1,13 @@
 """Explicit, pinned local model provisioning for the complete Docker stack."""
 
 import asyncio
+import json
 import os
 import sys
 
 import httpx2
+
+from enterprise_hybrid_rag.prompts import EXTRACTIVE_PROMPT
 
 MODEL = "qwen3:4b"
 MODEL_DIGEST = "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
@@ -68,10 +71,37 @@ async def provision(url: str, transport: httpx2.AsyncBaseTransport | None = None
         response.raise_for_status()
         response = await client.post(
             "/api/generate",
-            json={"model": ALIAS, "prompt": "", "stream": False, "keep_alive": "5m"},
+            json={"model": ALIAS, "prompt": "", "stream": False, "keep_alive": -1},
             timeout=120,
         )
         response.raise_for_status()
+        # A small CPU can spend most of the first request budget evaluating the
+        # shared system prompt. Warm that prefix before readiness, then keep the
+        # model resident so ordinary idle periods do not cause another cold start.
+        response = await client.post(
+            "/api/chat",
+            json={
+                "model": ALIAS,
+                "messages": [
+                    {"role": "system", "content": EXTRACTIVE_PROMPT},
+                    {"role": "user", "content": '{"question": "Warmup", "evidence": []}'},
+                ],
+                "stream": False,
+                "think": False,
+                "format": "json",
+                "options": {"num_predict": 128},
+                "keep_alive": -1,
+            },
+            timeout=120,
+        )
+        response.raise_for_status()
+        warmup = response.json()
+        if (
+            warmup.get("done") is not True
+            or warmup.get("done_reason") != "stop"
+            or json.loads(warmup["message"]["content"]) != {"abstain": True, "claims": []}
+        ):
+            raise ModelSetupError("Local model warmup failed; refusing startup")
         print(f"Verified {MODEL}@sha256:{MODEL_DIGEST}; {ALIAS} is ready.", flush=True)
 
 

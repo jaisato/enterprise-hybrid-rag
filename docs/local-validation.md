@@ -147,6 +147,13 @@ En CI se detectó además que Docker rechaza una cuota de cuatro CPU en un daemo
 de dos CPU. El arranque ahora adapta la cuota al daemon; el perfil CPU usa una sola
 generación simultánea para reducir su memoria. El perfil GPU conserva dos.
 
+El segundo ensayo de CI mostró que la primera consulta en dos CPU agotaba los
+60 segundos durante el procesamiento inicial del prompt. El provisionador ahora
+prepara y verifica ese contexto antes de habilitar la API y mantiene el modelo residente.
+Los límites de tiempo de las consultas siguen siendo 60 segundos. La reproducción
+local con cuota de **dos CPU** pasó tras la corrección: respuesta HTTP en 24,6 s y
+recorrido SSE con fuente OCR en 23,0 s, además de permisos, versiones y abstención.
+
 ## Pendientes que conserva esta entrega
 
 - Relevancia semántica y abstenciones incorrectas fuera del corpus medido; modo

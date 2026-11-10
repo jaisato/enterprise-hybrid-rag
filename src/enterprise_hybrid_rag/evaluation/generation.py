@@ -19,8 +19,6 @@ import httpx2
 from pydantic import BaseModel, Field
 
 from enterprise_hybrid_rag.answers import (
-    EXTRACTIVE_PROMPT,
-    SYSTEM_PROMPT,
     AnswerMode,
     AnswerResponse,
     generate_answer,
@@ -32,6 +30,7 @@ from enterprise_hybrid_rag.evaluation.metrics import percentile
 from enterprise_hybrid_rag.evaluation.retrieval import Benchmark
 from enterprise_hybrid_rag.ingestion_models import Locator
 from enterprise_hybrid_rag.llm import ChatGenerator, Completion, Generator, LLMError, Usage
+from enterprise_hybrid_rag.prompts import EXTRACTIVE_PROMPT, SYSTEM_PROMPT
 from enterprise_hybrid_rag.reranking import LocalReranker, RerankError
 from enterprise_hybrid_rag.retrieval import SearchHit
 

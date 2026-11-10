@@ -65,7 +65,10 @@ está ejecutándose el modelo. CPU funciona con más latencia.
 
 Ollama tiene límite de 8 GiB RAM y hasta cuatro CPU, ajustadas a las disponibles en
 el daemon (también arranca en runners de dos CPU). Ejecuta una generación en CPU
-y hasta dos en GPU; la cola es acotada. Deja RAM
+y hasta dos en GPU; la cola es acotada. Antes de habilitar la API prepara el contexto
+del prompt y comprueba una respuesta de calentamiento. El modelo permanece cargado
+mientras el servicio está activo para evitar arranques en frío tras periodos de inactividad;
+`make local-down` libera esos recursos. Deja RAM
 adicional para PostgreSQL, API, workers y el resto de WSL. Los rechazos por cuota o una
 cola saturada siguen siendo posibles; no es un servicio de concurrencia ilimitada.
 
