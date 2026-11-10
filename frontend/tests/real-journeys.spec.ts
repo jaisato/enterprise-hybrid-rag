@@ -52,7 +52,7 @@ test("reader gets a cited answer and source context from the real API", async ({
     ).toBeVisible();
     await page.getByText("Manual público", { exact: true }).click();
     await expect(
-        page.getByText("Las vacaciones son veinte días."),
+        page.getByText("Las vacaciones son veinte días.", { exact: true }),
     ).toBeVisible();
     await page
         .getByRole("button", { name: "Ver documento y contexto" })
