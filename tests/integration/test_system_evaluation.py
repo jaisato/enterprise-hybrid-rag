@@ -67,6 +67,14 @@ async def test_real_models_http_load(
         llm_seed=20261110,
         answer_min_rerank_score=float(os.environ.get("EVALUATION_THRESHOLD", "0")),
     )
+    provenance["answer_settings"] = {
+        "api_style": settings.llm_api_style,
+        "mode": settings.answer_mode,
+        "min_rerank_score": settings.answer_min_rerank_score,
+        "reasoning_effort": settings.llm_reasoning_effort,
+        "temperature": settings.llm_temperature,
+        "seed": settings.llm_seed,
+    }
     worker_settings = WorkerSettings(_env_file=None, worker_database_url=worker_url)
     app = create_app(settings, embedder=embedder, reranker=reranker)
     ready = threading.Event()
