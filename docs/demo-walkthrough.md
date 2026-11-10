@@ -6,18 +6,19 @@ una base con datos reales.
 
 ## Preparación
 
-Desde un clon con `make bootstrap`, `make dev` y `make smoke` completados:
+Desde un clon, con Docker nativo y Compose:
 
 ```bash
-uv run --locked rag-admin demo --output demo.token.json
-uv run --locked python scripts/demo-documents.py data/portfolio-demo
+make local-up
+make local-demo
+make local-check
 ```
 
-Ambos comandos rechazan destinos existentes. Si ya creaste el token en el arranque,
-reutiliza ese archivo mientras sea válido (una hora por defecto). No lo publiques:
-contiene credenciales. El generador crea dos DOCX de vacaciones (20 y 25 días), uno
-reservado con un código ficticio y un PDF compuesto solo por una imagen para OCR.
-Los documentos son originales sintéticos, no normas de una empresa real.
+Las identidades quedan en `data/local/demo.token.json`, con permisos privados y una
+hora de validez. Los documentos están en `data/local/documents/`. El comando conserva
+archivos existentes; consulta [renovación y configuración](local-docker.md).
+El generador crea dos DOCX de vacaciones (20 y 25 días), uno reservado con un código
+ficticio y un PDF compuesto solo por una imagen para OCR. Son datos sintéticos.
 
 ## Recorrido y resultados esperados
 
@@ -34,12 +35,11 @@ Los documentos son originales sintéticos, no normas de una empresa real.
    para revisar eventos, tiempos y consumo. Vuelve a `viewer`: el reservado no aparece.
 6. Entra como `outsider`: pertenece a otra empresa y no ve los documentos anteriores.
    Los recorridos automatizados prueban además que forzar el UUID ajeno devuelve 403.
-7. En «Consultas» pregunta «¿Cuántos días de vacaciones hay?». Sin LLM configurado,
-   el sistema se abstiene; eso no es una demostración de calidad generativa. Para una
-   respuesta real configura explícitamente el [proveedor](generation-provider.md),
-   recrea la API y compara cada afirmación con su cita y la versión v2. Pregunta también
-   por un dato ausente y por el código reservado como lector. No aceptar información
-   inventada o sin autorización aunque exista una cita literal.
+7. En «Consultas» pregunta «¿Cuántos días de vacaciones hay?». El stack completo usa
+   el LLM dentro de Docker y muestra extractos literales con sus citas. Comprueba que
+   responda 25 días y cite v2. Pregunta por un dato ausente y por el código reservado
+   como lector: debe abstenerse. La selección de fuentes sigue siendo falible; revisa
+   [las mediciones y límites](local-validation.md).
 
 Al salir, la UI borra la credencial y las consultas en memoria; recargar también cierra
 sesión. La salida del navegador no revoca un token. Para invalidarlo usa `rag-admin revoke`
@@ -61,6 +61,6 @@ Para regenerarlas después de instalar Chromium:
 EHR_SCREENSHOT_DIR="$PWD/docs/screenshots" make test-browser
 ```
 
-Para OCR y modelos locales reales usa `make smoke`; para generación real, las
-[mediciones reproducibles](../evaluation/generation.md). `make down` conserva tus datos;
+Para OCR y generación locales reales usa `make local-check`; para más casos, las
+[mediciones reproducibles](../evaluation/generation.md). `make local-down` conserva tus datos;
 no ejecutes borrados de volúmenes compartidos para limpiar una demo.

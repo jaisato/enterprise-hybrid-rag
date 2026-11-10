@@ -82,6 +82,7 @@ export interface AnswerClaim {
     citations: Citation[];
 }
 export interface Answer {
+    mode?: "extractive" | "abstractive";
     request_id: string;
     status: "answered" | "abstained";
     answer: string;

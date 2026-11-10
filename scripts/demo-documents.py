@@ -5,8 +5,6 @@ from pathlib import Path
 
 from docx import Document
 from PIL import Image, ImageDraw, ImageFont
-from reportlab.lib.utils import ImageReader
-from reportlab.pdfgen.canvas import Canvas
 
 
 def main() -> None:
@@ -38,9 +36,7 @@ def main() -> None:
         )
     ):
         draw.text((100, 180 + row * 90), line, fill="black", font=font)
-    pdf = Canvas(str(output / "inventario-escaneado.pdf"), pagesize=(595, 842))
-    pdf.drawImage(ImageReader(scan), 0, 0, width=595, height=842)
-    pdf.save()
+    scan.save(output / "inventario-escaneado.pdf", "PDF", resolution=200)
     print(f"Created four synthetic demo files in {output}")
 
 

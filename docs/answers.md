@@ -8,11 +8,23 @@
 
 `document_ids` permite restringir documentos. `query` admite 1–1000 caracteres; `top_k`, 1–8. La API aplica recuperación híbrida y reranking local obligatorios sobre hasta 50 candidatos. Solo envía al LLM los fragmentos autorizados de las versiones activas cuya puntuación de reranking alcanza `ANSWER_MIN_RERANK_SCORE` (0 por defecto). Este logit no es una probabilidad ni demuestra que el fragmento responda a la pregunta; el umbral necesita calibración sobre el corpus real. El proveedor se configura como describe [generation-provider.md](generation-provider.md).
 
-Una respuesta `answered` incluye `request_id`, `answer`, `claims`, `model` y, si el proveedor los informa, `usage`. Cada afirmación tiene citas con `source_id` (fragmento), `document_id`, `version_id`, número de versión, título, localizador original (página, párrafo, tabla u OCR) y cita textual. El servidor deriva esos metadatos de los fragmentos recuperados. Los marcadores `[1]`, `[2]` de `answer` remiten a las afirmaciones en orden; un cliente puede mostrar sus citas y abrir el origen.
+Una respuesta `answered` incluye `request_id`, `mode`, `answer`, `claims`, `model` y, si el proveedor los informa, `usage`. Cada afirmación tiene citas con `source_id` (fragmento), `document_id`, `version_id`, número de versión, título, localizador original (página, párrafo, tabla u OCR) y cita textual. El servidor deriva esos metadatos de los fragmentos recuperados. Los marcadores `[1]`, `[2]` de `answer` remiten a las afirmaciones en orden; un cliente puede mostrar sus citas y abrir el origen.
 
 El LLM debe devolver JSON con afirmaciones y citas. El servidor rechaza esquemas inesperados, afirmaciones sin citas, IDs fuera de los fragmentos elegidos y citas que no sean subcadenas exactas del original. Nunca publica parcialmente una salida inválida. Sin evidencia no se llama al LLM. Si el modelo se abstiene o su salida no valida, devuelve `status: "abstained"`, una frase fija y `reason: no_evidence | model_abstained | unverified_output`. Los errores del proveedor siguen siendo `503`, sin convertirlos en falta de evidencia.
 
-**Alcance de la verificación:** se comprueban existencia, autorización, versión y literalidad de las citas. Eso no prueba que una cita implique semánticamente la afirmación ni evita toda inyección de instrucciones. La fidelidad semántica y el umbral requieren la evaluación de fase 8; aún no hay un LLM real configurado/validado. Los documentos se serializan como datos no confiables en el mensaje de usuario, separados de las instrucciones del sistema. El modelo no recibe herramientas ni navegación. Las interfaces deben representar respuesta, título y citas como texto, sin ejecutar HTML ni cargar recursos embebidos de salida no confiable.
+`ANSWER_MODE=extractive` es el valor inicial: el servidor publica el fragmento completo
+citado, conservando condiciones y negaciones, y descarta la paráfrasis del LLM. La UI
+lo etiqueta «Extractos literales». El prompt usa referencias efímeras `S1`…`S8` para
+facilitar la selección; el servidor las resuelve a UUID y metadatos reales, sin aceptar
+fuentes adicionales. `ANSWER_MODE=abstractive` permite la paráfrasis anterior de forma
+explícita. Los JSON históricos sin `mode` se interpretan como abstractive.
+
+**Alcance de la verificación:** existencia, autorización, versión y literalidad.
+El modo extractivo evita añadir hechos del borrador, pero no prueba relevancia ni
+veracidad del documento y no elimina toda inyección. El modo abstractivo tampoco
+prueba que una cita implique la afirmación. [Resultados medidos](local-validation.md).
+Pregunta y documentos son datos no confiables; el modelo no tiene herramientas.
+La UI representa respuesta y fuentes como texto, sin ejecutar HTML ni recursos remotos.
 
 La recuperación y la comprobación final usan transacciones cortas separadas: no se reserva una conexión mientras responde el LLM. Antes de publicar, se vuelven a verificar credencial, pertenencia, permisos, versión activa y contenido de **todos** los fragmentos enviados. Una revocación devuelve `401`/`403`; un cambio de fuentes devuelve `409` sin respuesta ni citas. Esta comprobación refleja el estado al consultar la base de datos; no puede retirar datos que ya se enviaron al proveedor antes de una revocación posterior.
 

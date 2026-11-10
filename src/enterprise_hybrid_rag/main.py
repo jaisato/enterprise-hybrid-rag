@@ -60,6 +60,7 @@ def create_app(
         app.state.generator = llm
         app.state.llm_model = config.llm_model
         app.state.answer_min_rerank_score = config.answer_min_rerank_score
+        app.state.answer_mode = config.answer_mode
         try:
             yield
         finally:

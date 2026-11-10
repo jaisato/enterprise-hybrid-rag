@@ -1,5 +1,8 @@
 # Informe de evaluación y aceptación
 
+Este informe conserva el baseline de rc.1. La corrección posterior y sus nuevos
+resultados están en [validación local del 10 de noviembre](local-validation.md).
+
 Medición del 8 de noviembre de 2026, corpus sintético v1 original CC0. 27 documentos,
 16 consultas de desarrollo y 37 de holdout: 32 contestables en 16 temas y 5 de
 abstención/ataque. Temas separados y hashes congelados antes de medir. Hardware local

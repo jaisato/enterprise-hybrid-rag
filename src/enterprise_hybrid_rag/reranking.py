@@ -16,6 +16,7 @@ RERANK_MODEL_ID = "mmarco-minilmv2-q8-1427fd652930-v1"
 MAX_RERANK_CANDIDATES = 100
 BATCH_SIZE = 4
 MAX_SECONDS = 15.0
+MAX_PENDING = 8  # One native inference plus at most seven bounded waiters per process.
 
 
 class RerankError(Exception):
@@ -39,6 +40,7 @@ class LocalReranker:
     def __init__(self, directory: Path | None = None) -> None:
         self.directory = directory if directory is not None else model_directory()
         self._lock = threading.Lock()
+        self._capacity = threading.BoundedSemaphore(MAX_PENDING)
         self._session: ort.InferenceSession | None = None
         self._tokenizer: Tokenizer | None = None
 
@@ -70,13 +72,19 @@ class LocalReranker:
             or any(not 1 <= len(value) <= 1200 for value in passages)
         ):
             raise RerankError("Reranking input exceeds limits")
-        # Fail fast while occupied; cancelled HTTP requests cannot accumulate native jobs.
-        if not self._lock.acquire(blocking=False):
+        # Native work cannot be cancelled by cancelling asyncio.to_thread. Bound both
+        # admitted jobs and their total queue + inference lifetime instead of rejecting
+        # every overlapping request or accumulating an unbounded executor backlog.
+        if not self._capacity.acquire(blocking=False):
             raise RerankError("Reranker busy")
+        deadline = time.monotonic() + MAX_SECONDS
+        acquired = False
         try:
+            acquired = self._lock.acquire(timeout=max(0, deadline - time.monotonic()))
+            if not acquired or time.monotonic() >= deadline:
+                raise RerankError("Reranking timed out")
             self._load()
             assert self._tokenizer is not None and self._session is not None
-            deadline = time.monotonic() + MAX_SECONDS
             scores: list[float] = []
             for offset in range(0, len(passages), BATCH_SIZE):
                 remaining = deadline - time.monotonic()
@@ -113,4 +121,6 @@ class LocalReranker:
         except Exception:
             raise RerankError("Local reranking unavailable") from None
         finally:
-            self._lock.release()
+            if acquired:
+                self._lock.release()
+            self._capacity.release()

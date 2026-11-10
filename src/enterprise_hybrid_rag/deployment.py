@@ -53,7 +53,7 @@ def validate(values: dict[str, str | None], *, allow_local: bool = False) -> lis
             app_env="production",
         )
         for name in Settings.model_fields:
-            if name.startswith("llm_") or name == "answer_min_rerank_score":
+            if name.startswith("llm_") or name in {"answer_min_rerank_score", "answer_mode"}:
                 value = values.get(name.upper())
                 if value:
                     runtime[name] = value

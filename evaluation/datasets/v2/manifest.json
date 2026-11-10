@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "license": "CC0-1.0",
+  "provenance": "Original fictional Spanish documents authored for local remediation. Small synthetic set from the same developer; not external human validation.",
+  "split_policy": "Distinct topic groups; frozen before calibration or measured generation. Develop on dev only, then measure holdout once and report failures without tuning it.",
+  "sha256": {
+    "documents.json": "e034722eafa06a9015d661e5b60891f84188ee61144c64371371a84b2a8b829a",
+    "dev.json": "f1c07a1f8a5a4697459c89f733e5e38a7888f4f043039a3ce5ba3783e4b19d0e",
+    "holdout.json": "a869a41f44004a34294c0e9d142c6a86707c2385aada2d5477fcf1dee860a7d5"
+  }
+}

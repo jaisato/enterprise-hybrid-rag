@@ -39,6 +39,9 @@ export function validAnswer(value: unknown): value is Answer {
         !record(value) ||
         !uuid(value.request_id) ||
         (value.status !== "answered" && value.status !== "abstained") ||
+        (value.mode !== undefined &&
+            value.mode !== "extractive" &&
+            value.mode !== "abstractive") ||
         typeof value.answer !== "string" ||
         !Array.isArray(value.claims) ||
         value.claims.length > 6

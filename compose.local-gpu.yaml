@@ -1,0 +1,6 @@
+# Optional NVIDIA acceleration; requires NVIDIA Container Toolkit in native Docker.
+services:
+  ollama:
+    gpus: all
+    environment:
+      OLLAMA_NUM_PARALLEL: "2"

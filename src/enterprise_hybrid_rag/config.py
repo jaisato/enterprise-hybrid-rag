@@ -33,8 +33,20 @@ class LLMSettings(BaseSettings):
     llm_max_concurrency: int = Field(default=2, ge=1, le=8)
     llm_token_parameter: Literal["max_completion_tokens", "max_tokens"] = "max_completion_tokens"
     llm_json_mode: bool = True
+    llm_api_style: Literal["openai", "ollama"] = "openai"
+    llm_reasoning_effort: Literal["none", "minimal", "low", "medium", "high"] | None = None
+    llm_temperature: float | None = Field(default=None, ge=0, le=2, allow_inf_nan=False)
+    llm_seed: int | None = Field(default=None, ge=0, le=2**31 - 1)
 
-    @field_validator("llm_base_url", "llm_model", "llm_api_key", mode="before")
+    @field_validator(
+        "llm_base_url",
+        "llm_model",
+        "llm_api_key",
+        "llm_reasoning_effort",
+        "llm_temperature",
+        "llm_seed",
+        mode="before",
+    )
     @classmethod
     def empty_to_none(cls, value: object) -> object:
         return None if value == "" else value
@@ -79,6 +91,7 @@ class LLMSettings(BaseSettings):
 
 
 class Settings(LLMSettings):
+    answer_mode: Literal["extractive", "abstractive"] = "extractive"
     ui_directory: Path | None = None
 
     @field_validator("ui_directory", mode="before")

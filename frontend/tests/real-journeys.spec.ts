@@ -48,11 +48,11 @@ test("reader gets a cited answer and source context from the real API", async ({
     await page.getByLabel("Tu pregunta").fill("¿Cuántos días de vacaciones?");
     await page.getByRole("button", { name: "Consultar →" }).click();
     await expect(
-        page.getByText("El documento indica veinte días de vacaciones. [1]"),
+        page.getByText("Las vacaciones son veinte días. [1]"),
     ).toBeVisible();
     await page.getByText("Manual público", { exact: true }).click();
     await expect(
-        page.getByText("Las vacaciones son veinte días."),
+        page.getByText("Las vacaciones son veinte días.", { exact: true }),
     ).toBeVisible();
     await page
         .getByRole("button", { name: "Ver documento y contexto" })

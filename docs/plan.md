@@ -77,8 +77,19 @@ publicadas. Fase 9: [#23](https://github.com/jaisato/enterprise-hybrid-rag/pull/
 [#25](https://github.com/jaisato/enterprise-hybrid-rag/pull/25), con TLS, backup cifrado,
 restauración y rollback ensayados. La fase 10 entrega documentación/demo y preparación de la candidata `v0.1.0-rc.1`; publicación tras CI del commit exacto.
 
-Pendientes de aceptación: calidad de generación y casos adversariales, capacidad del
-reranker bajo concurrencia y nuevo holdout independiente. Pendientes operativos:
-servidor/Coolify, dominio, presupuesto, custodia externa de backups/anclajes y validación
-remota de disponibilidad/recuperación. No se ha contratado ni desplegado infraestructura
-remota. El detalle medido y sus límites están en [el informe](evaluation-report.md).
+## Corrección local posterior a rc.1
+
+- [x] Reproducir los rechazos del reranker y los límites de generación del baseline.
+- [x] Integrar Ollama en Docker con pesos verificados y plantilla explícita en CPU/GPU.
+- [x] Ejecutar el recorrido completo en WSL 3.0.3.0/WSL2, incluyendo OCR y generación real.
+- [x] Añadir cola acotada, salida extractiva, calibración de desarrollo y nuevo holdout v2.
+- [x] Reproducir y corregir la incompatibilidad introducida por langchain-community 0.4.2.
+- [x] Completar comparación HTTP: 37/37 búsquedas c=4 y 8/8 respuestas c=2, sin fuentes ajenas.
+- Revisión y CI son requisitos de integración de esta entrega; se comprobarán antes de fusionarla.
+
+Siguen pendientes la validación con corpus empresarial y carga sostenida, los errores
+de relevancia/abstención fuera del conjunto pequeño y dos avisos opcionales sin parche.
+La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
+externa de backups/anclajes. No se ha contratado ni desplegado infraestructura remota.
+[Validación y resultados actualizados](local-validation.md); el informe anterior se
+conserva como baseline histórico.

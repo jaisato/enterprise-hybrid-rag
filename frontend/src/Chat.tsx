@@ -152,6 +152,13 @@ export function Chat({ api, space }: { api: ApiClient; space: Membership }) {
                                 <div className="answer">
                                     <div className="answer-label">
                                         ✳ Archivo{" "}
+                                        {turn.answer.status === "answered" &&
+                                            turn.answer.mode ===
+                                                "extractive" && (
+                                                <span className="badge">
+                                                    Extractos literales
+                                                </span>
+                                            )}
                                         {turn.answer.status === "abstained" && (
                                             <span className="badge">
                                                 Sin evidencia suficiente

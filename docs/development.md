@@ -2,6 +2,10 @@
 
 El daemon Docker debe ejecutarse dentro de Ubuntu. Este proyecto utiliza Docker Engine y el plugin Compose; no requiere Docker Desktop.
 
+Para ejecutar todo el proyecto sin dependencias de desarrollo en el host, utiliza
+[el stack completo Docker/WSL](local-docker.md). Esta guía describe el desarrollo
+con herramientas del host y el Compose base.
+
 ## Comprobaciones previas
 
 ```bash
@@ -38,7 +42,7 @@ La API utiliza `rag_app`, el worker `rag_worker`, y las migraciones y administra
 
 Para actualizar una instalación de la fase 1, conserva el volumen y ejecuta `make bootstrap`: añade las contraseñas de roles y `MIGRATION_DATABASE_URL` que falten sin rotar las credenciales existentes. Después ejecuta `make dev` y `make smoke`. No hace falta eliminar el volumen. Si ejecutas la API en el host con `make run`, ajusta el `DATABASE_URL` heredado al usuario `rag_app` y su nueva contraseña; Compose ya utiliza esa cuenta de forma independiente.
 
-`make migrate` o `uv run --locked rag-migrate upgrade head` aplican las migraciones con `MIGRATION_DATABASE_URL`. Las credenciales con caracteres reservados deben codificarse como URL en los DSN del host; las contraseñas de los ejemplos son alfanuméricas y solo de desarrollo. Compose actual es exclusivamente de desarrollo; el despliegue de producción se implementará en la fase 9. Consulta [los permisos y comandos de administración](access-control.md).
+`make migrate` o `uv run --locked rag-migrate upgrade head` aplican las migraciones con `MIGRATION_DATABASE_URL`. Las credenciales con caracteres reservados deben codificarse como URL en los DSN del host; las contraseñas de los ejemplos son alfanuméricas y solo de desarrollo. El Compose base es de desarrollo; el overlay de producción y sus ensayos están documentados en [deploy/README.md](../deploy/README.md). Consulta [los permisos y comandos de administración](access-control.md).
 
 Para actualizar desde la fase 2, ejecuta `make bootstrap`, `make dev` y `make smoke`. Bootstrap añade `RAG_WORKER_PASSWORD` y `WORKER_DATABASE_URL` sin cambiar los valores existentes. La migración `0002_document_ingestion` conserva los documentos de metadatos previos, que tendrán `active_version=null` hasta subir su primer archivo. No elimines el volumen para actualizar. Una base sin la migración esperada produce readiness `503`.
 

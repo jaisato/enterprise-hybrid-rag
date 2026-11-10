@@ -1,6 +1,6 @@
-# Dependencias de evaluación: revisión del 8 de noviembre de 2026
+# Dependencias de evaluación: revisión del 10 de noviembre de 2026
 
-GitHub señala dos avisos abiertos sin versión corregida declarada en ese momento:
+GitHub señala dos avisos abiertos sin versión corregida declarada tras volver a consultar los avisos y versiones de PyPI el 10 de noviembre:
 
 | Paquete | Aviso | Alcance en este proyecto |
 | --- | --- | --- |

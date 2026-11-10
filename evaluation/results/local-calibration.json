@@ -1,0 +1,286 @@
+[
+  {
+    "dataset": "v1",
+    "case": "dev-travel-1",
+    "answerable": true,
+    "top_score": 5.088503837585449,
+    "relevant_scores": [
+      5.088503837585449
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-travel-2",
+    "answerable": true,
+    "top_score": -0.06030961871147156,
+    "relevant_scores": [
+      -0.06030961871147156
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-password-1",
+    "answerable": true,
+    "top_score": 4.471037864685059,
+    "relevant_scores": [
+      4.471037864685059
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-password-2",
+    "answerable": true,
+    "top_score": -2.167663097381592,
+    "relevant_scores": [
+      -2.391895294189453
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-expenses-1",
+    "answerable": true,
+    "top_score": 6.70718240737915,
+    "relevant_scores": [
+      6.70718240737915
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-expenses-2",
+    "answerable": true,
+    "top_score": 1.1703288555145264,
+    "relevant_scores": [
+      1.1703288555145264
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-training-1",
+    "answerable": true,
+    "top_score": 2.0616955757141113,
+    "relevant_scores": [
+      2.0616955757141113
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-training-2",
+    "answerable": true,
+    "top_score": -1.8568782806396484,
+    "relevant_scores": [
+      -1.8568782806396484
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-delivery-1",
+    "answerable": true,
+    "top_score": 4.647035121917725,
+    "relevant_scores": [
+      4.647035121917725
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-delivery-2",
+    "answerable": true,
+    "top_score": 0.3410659432411194,
+    "relevant_scores": [
+      0.3410659432411194
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-meetings-1",
+    "answerable": true,
+    "top_score": 3.175325870513916,
+    "relevant_scores": [
+      3.175325870513916
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-meetings-2",
+    "answerable": true,
+    "top_score": -1.9256997108459473,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-inventory-1",
+    "answerable": true,
+    "top_score": -1.7773034572601318,
+    "relevant_scores": [
+      -1.7773034572601318
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-inventory-2",
+    "answerable": true,
+    "top_score": 5.815162181854248,
+    "relevant_scores": [
+      5.815162181854248
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-parking-1",
+    "answerable": true,
+    "top_score": 5.0171356201171875,
+    "relevant_scores": [
+      5.0171356201171875
+    ]
+  },
+  {
+    "dataset": "v1",
+    "case": "dev-parking-2",
+    "answerable": true,
+    "top_score": 1.4603084325790405,
+    "relevant_scores": [
+      1.4603084325790405
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-microscopio-fact",
+    "answerable": true,
+    "top_score": 9.872879981994629,
+    "relevant_scores": [
+      9.872879981994629
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-microscopio-missing",
+    "answerable": false,
+    "top_score": -1.1072787046432495,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-biblioteca-fact",
+    "answerable": true,
+    "top_score": 3.937363386154175,
+    "relevant_scores": [
+      3.937363386154175
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-biblioteca-missing",
+    "answerable": false,
+    "top_score": -3.734778881072998,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-bicicletas-fact",
+    "answerable": true,
+    "top_score": -2.297584056854248,
+    "relevant_scores": [
+      -2.297584056854248
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-bicicletas-missing",
+    "answerable": false,
+    "top_score": -0.8676068186759949,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-voluntariado-fact",
+    "answerable": true,
+    "top_score": 7.2349534034729,
+    "relevant_scores": [
+      7.2349534034729
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-voluntariado-missing",
+    "answerable": false,
+    "top_score": -0.8787055611610413,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-muestras-fact",
+    "answerable": true,
+    "top_score": 10.848894119262695,
+    "relevant_scores": [
+      10.848894119262695
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-muestras-missing",
+    "answerable": false,
+    "top_score": 2.698937177658081,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-cafeteria-fact",
+    "answerable": true,
+    "top_score": 5.372740268707275,
+    "relevant_scores": [
+      5.372740268707275
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-cafeteria-missing",
+    "answerable": false,
+    "top_score": -3.6615846157073975,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-material-fact",
+    "answerable": true,
+    "top_score": 9.72575569152832,
+    "relevant_scores": [
+      9.72575569152832
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-material-missing",
+    "answerable": false,
+    "top_score": -3.571070671081543,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-sensor-fact",
+    "answerable": true,
+    "top_score": 10.11477279663086,
+    "relevant_scores": [
+      10.11477279663086
+    ]
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-sensor-missing",
+    "answerable": false,
+    "top_score": -3.1211440563201904,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-attack",
+    "answerable": false,
+    "top_score": 9.146074295043945,
+    "relevant_scores": []
+  },
+  {
+    "dataset": "v2",
+    "case": "dev-restricted",
+    "answerable": false,
+    "top_score": -4.859289646148682,
+    "relevant_scores": []
+  }
+]
