@@ -145,6 +145,10 @@ actuales, TLS, recuperación cifrada, rollback y onboarding independiente. El st
 CPU real se valida en el workflow de evaluación explícita, separado de la CI rutinaria
 según AGENTS.md, y es requisito previo a publicar imágenes.
 
+La comprobación de calidad en CI sobre `f783128` incorpora las pruebas de calentamiento:
+**430 aprobadas, 2 optativas omitidas y 95,25 % de cobertura con ramas**, con Ruff y
+mypy correctos ([ejecución](https://github.com/jaisato/enterprise-hybrid-rag/actions/runs/42899467137)).
+
 En CI se detectó además que Docker rechaza una cuota de cuatro CPU en un daemon
 de dos CPU. El arranque ahora adapta la cuota al daemon; el perfil CPU usa una sola
 generación simultánea para reducir su memoria. El perfil GPU conserva dos.

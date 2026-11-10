@@ -31,4 +31,3 @@ jobs:
       - name: Stop only the isolated local stack
         if: always()
         run: make local-down
-
