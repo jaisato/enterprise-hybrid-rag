@@ -143,6 +143,10 @@ cobertura con ramas; Ruff y mypy; 18 pruebas UI y tres recorridos de navegador c
 API/PostgreSQL. La PR vuelve a comprobar el commit integrado con las dependencias
 actuales, el stack CPU, TLS, recuperación cifrada, rollback y onboarding independiente.
 
+En CI se detectó además que Docker rechaza una cuota de cuatro CPU en un daemon
+de dos CPU. El arranque ahora adapta la cuota al daemon; el perfil CPU usa una sola
+generación simultánea para reducir su memoria. El perfil GPU conserva dos.
+
 ## Pendientes que conserva esta entrega
 
 - Relevancia semántica y abstenciones incorrectas fuera del corpus medido; modo

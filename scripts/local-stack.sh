@@ -11,6 +11,8 @@ unset API_PORT DATABASE_PORT OLLAMA_PORT
 compose=(docker compose --env-file .env.local -f compose.yaml -f compose.local.yaml)
 if [[ "$command_name" == up ]]; then
     docker info >/dev/null
+    available_cpus=$(docker info --format '{{.NCPU}}')
+    export LOCAL_OLLAMA_CPUS=$((available_cpus < 4 ? available_cpus : 4))
     docker run --rm -i --user "$(id -u):$(id -g)" --network none \
         -v "$PWD:/workspace" -w /workspace \
         -e LOCAL_API_PORT="${LOCAL_API_PORT:-8000}" \

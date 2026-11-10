@@ -63,7 +63,9 @@ runtime o selecciona CPU explícitamente. El arranque muestra la modalidad elegi
 `docker exec enterprise-hybrid-rag-local-ollama-1 ollama ps` permite comprobar dónde
 está ejecutándose el modelo. CPU funciona con más latencia.
 
-Ollama tiene límite de 8 GiB RAM, cuatro CPU y dos generaciones simultáneas. Deja RAM
+Ollama tiene límite de 8 GiB RAM y hasta cuatro CPU, ajustadas a las disponibles en
+el daemon (también arranca en runners de dos CPU). Ejecuta una generación en CPU
+y hasta dos en GPU; la cola es acotada. Deja RAM
 adicional para PostgreSQL, API, workers y el resto de WSL. Los rechazos por cuota o una
 cola saturada siguen siendo posibles; no es un servicio de concurrencia ilimitada.
 
