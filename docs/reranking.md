@@ -21,7 +21,14 @@ El adaptador usa [mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-enc
 
 `rag-assets` verifica/provisiona los pesos, tokenizer, configuración, ficha y licencia. Son unos 136 MB adicionales; la imagen completa incorpora unos 279 MB de artefactos de modelos. No se descargan modelos durante peticiones y la telemetría ONNX está desactivada. La validación de esta entrega se realiza en Linux x86-64/CPU.
 
-Una instancia permite una inferencia de reranking simultánea y rechaza exceso de demanda sin acumular trabajos nativos. Después de cargar el modelo, el cálculo tiene un presupuesto de 15 segundos; un temporizador solicita terminar la ejecución ONNX si se agota. Una cancelación HTTP puede dejar terminar un lote nativo ya iniciado, pero el bloqueo sigue ocupado hasta que termina o vence el presupuesto. Los fallos de modelo, timeout o saturación devuelven `503` y `Retry-After: 2`; no se sustituye silenciosamente el ranking solicitado. La carga inicial verifica archivos y crea la sesión antes de iniciar ese presupuesto.
+Una instancia ejecuta una inferencia nativa cada vez y admite hasta ocho trabajos
+(incluido el activo). Los demás esperan con un presupuesto total de 15 segundos que
+incluye cola, carga y cálculo. Se rechaza la novena petición, y una espera vencida no
+inicia inferencia. Un temporizador interrumpe ONNX al agotar el presupuesto restante.
+Cancelar HTTP puede dejar terminar un trabajo ya admitido; la capacidad sigue ocupada
+hasta terminar o vencer. Saturación, timeout y fallos devuelven `503` y `Retry-After: 2`.
+La cola evita los rechazos inmediatos anteriores con concurrencia moderada; no promete
+capacidad ilimitada. [Mediciones actualizadas](local-validation.md).
 
 ## Validación
 

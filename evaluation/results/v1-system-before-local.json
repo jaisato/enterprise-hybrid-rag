@@ -1,0 +1,1846 @@
+{
+  "schema_version": 1,
+  "dataset_sha256": "b896f04eeef8aeccf1a65889137cbefd68569ec927db2057e2566ac10980ee08",
+  "provenance": {
+    "model": "ehr-eval-generator:v1",
+    "digest": "a5ba8a642c254b7a414e8ff481834b95eb4336ee986369b56e47827e660c1261",
+    "ollama": "0.32.6",
+    "parameters": "num_ctx                        8192\nseed                           2.0261108e+07\ntemperature                    0",
+    "code_commit": "73cc50db4f1be202cba9885b0acdca0713a7eca6",
+    "recorded_at": "2026-11-10T19:10:52.843733+00:00"
+  },
+  "code_commit": "73cc50db4f1be202cba9885b0acdca0713a7eca6",
+  "embedding_model": "multilingual-e5-small-q8-761b726dd34f-v1",
+  "reranker_model": "mmarco-minilmv2-q8-1427fd652930-v1",
+  "scope": "Closed-loop HTTP on loopback, one Uvicorn process, disposable PostgreSQL 17, real DOCX extraction/indexing/local models. No HTTPS, WAN, OCR or sustained capacity claim.",
+  "unauthorized_or_obsolete_hits": 0,
+  "cross_tenant_status": 403,
+  "measurements": [
+    {
+      "endpoint": "search",
+      "mode": "dense",
+      "concurrency": 1,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 3.6475705719785765,
+        "successful_requests_per_second": 10.143737940053025,
+        "latency_ms_all": {
+          "p50": 93.73420698102564,
+          "p95": 123.39090259047227
+        },
+        "latency_ms_success": {
+          "p50": 93.73420698102564,
+          "p95": 123.39090259047227
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 92.14025500114076,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 131.65290100732818,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 92.20689701032825,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.7284989983309,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.85600000154227,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 128.6850449978374,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 109.17650899500586,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.79332002694719,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.72845300054178,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 84.24251998076215,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.73420698102564,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.93555799033493,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 88.17682601511478,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 117.8670420194976,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.66269499878399,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.92661700863391,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 95.96384299220517,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 115.89512601494789,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 117.87178899976425,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 98.02090699668042,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 88.71659298893064,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.1832239991054,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.15194101631641,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 106.14393700961955,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 122.06736698863097,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 84.03649198589846,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.48509699944407,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.83424900402315,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.7070470014587,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 75.96585201099515,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 101.99087398359552,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.62328299903311,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 84.42579599795863,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.70416599954478,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.67582199978642,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.77528000390157,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.93358398624696,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "dense",
+      "concurrency": 4,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 1.729196181986481,
+        "successful_requests_per_second": 21.397225130057144,
+        "latency_ms_all": {
+          "p50": 168.09991697664373,
+          "p95": 305.6937126151752
+        },
+        "latency_ms_success": {
+          "p50": 168.09991697664373,
+          "p95": 305.6937126151752
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 134.69813999836333,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 254.49383002705872,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 147.3453569924459,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 311.6068870003801,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 317.833201988833,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 304.21541901887394,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 210.24183998815715,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 178.06722098612227,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 247.22220201510936,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 259.17705000028946,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 270.91126301093027,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 245.82042498514056,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.11077500227839,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 124.4288140151184,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 168.47213500295766,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 168.4542940056417,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 175.63177400734276,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 141.52950898278505,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 203.68564198724926,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 202.41176697891206,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 151.35826301411726,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 194.04255601693876,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 157.68274498987012,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 171.39665500144474,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 160.01779699581675,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 139.56300498102792,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 142.4708760168869,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 139.54870298039168,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 168.09991697664373,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 191.1291069991421,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 108.06631899322383,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 152.41554798558354,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 114.02117199031636,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 144.51880601700395,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 161.6675269906409,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 156.3115740136709,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 155.22565500577912,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "bm25",
+      "concurrency": 1,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 3.4775468190200627,
+        "successful_requests_per_second": 10.639684215790435,
+        "latency_ms_all": {
+          "p50": 94.0095699916128,
+          "p95": 123.9845514122863
+        },
+        "latency_ms_success": {
+          "p50": 94.0095699916128,
+          "p95": 123.9845514122863
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 78.75578801031224,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 73.5631290008314,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.5516000026837,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 76.82050901348703,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.11188099370338,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 80.70948498789221,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 86.87863301020116,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 95.77083599288017,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 94.0095699916128,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 148.14303599996492,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 105.7661899831146,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 74.50089699705131,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.02075899904594,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 92.44563698302954,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.81380401668139,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 78.12834801734425,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 97.22615301143378,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 68.46803199732676,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 98.95660899928771,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 141.12904100329615,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 78.18930398207158,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 97.45254600420594,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 72.02154898550361,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.85889599495567,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.80079699098133,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 77.01126098982058,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 78.27609797823243,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 75.84506101557054,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 100.116273999447,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 119.69842901453376,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.61623598146252,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 104.3575539952144,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 88.96786099649034,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 105.44341101194732,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 110.80662201857194,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.24315097788349,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 97.01440201024525,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "bm25",
+      "concurrency": 4,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 1.1054478329897393,
+        "successful_requests_per_second": 33.470597974697405,
+        "latency_ms_all": {
+          "p50": 115.79953200998716,
+          "p95": 168.57506400556306
+        },
+        "latency_ms_success": {
+          "p50": 115.79953200998716,
+          "p95": 168.57506400556306
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 209.30037001380697,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 164.92296301294118,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 92.94752799905837,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 119.36990200774744,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 128.24865701259114,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 123.98548898636363,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 115.79953200998716,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 155.89365400956012,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 134.5721369725652,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 150.62631899490952,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 173.1238760112319,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 135.76134497998282,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 140.79525601118803,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 121.40367497340776,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.73440901213326,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 79.98622601735406,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 66.87915200018324,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 75.12419400154613,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 67.33974601957016,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 119.61538801551796,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 132.55325000500306,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 127.52981702215038,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 107.07330898731016,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.69625101075508,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 123.32827900536358,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 85.0860670034308,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.87584999483079,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 68.18751600803807,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 102.63291400042363,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 107.5752800097689,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 107.56727601983584,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 110.74256099527702,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.2714559987653,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 167.43786100414582,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 131.74844800960273,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 97.40136098116636,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.8384170003701,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "hybrid",
+      "concurrency": 1,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 3.812977766006952,
+        "successful_requests_per_second": 9.703702006830044,
+        "latency_ms_all": {
+          "p50": 99.7545649879612,
+          "p95": 143.6373464006465
+        },
+        "latency_ms_success": {
+          "p50": 99.7545649879612,
+          "p95": 143.6373464006465
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 103.84116097702645,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 95.47665499849245,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 112.03585600014776,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.91265499894507,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 109.07446398050524,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 86.32427602424286,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.69086697511375,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 84.13316801306792,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 91.92588398582302,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 127.61202899855562,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 82.46783498907462,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 105.54577602306381,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 172.1197569859214,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 101.0962699947413,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 114.92343299323693,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 143.55088499723934,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 100.04622102132998,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.99891397939064,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 98.6897659895476,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 93.33353801048361,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.79131100489758,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.01016598753631,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 114.18855801457539,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 89.98363700811751,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 111.34310500347055,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 96.00919700460508,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 87.987136997981,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 100.31587499543093,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.7545649879612,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.97615401516668,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 103.70354398037307,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 100.73875199304894,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 95.38274799706414,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 99.72700299113058,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 79.82337300200015,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 143.98319201427512,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 97.103384003276,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "hybrid",
+      "concurrency": 4,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 1.6792211679858156,
+        "successful_requests_per_second": 22.034024287807537,
+        "latency_ms_all": {
+          "p50": 172.24579700268805,
+          "p95": 222.7584476058837
+        },
+        "latency_ms_success": {
+          "p50": 172.24579700268805,
+          "p95": 222.7584476058837
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 132.40959102404304,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 107.73557497304864,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 127.01738098985516,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 181.42807399271987,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 198.37279900093563,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 178.46429199562408,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 249.7082570043858,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 199.42140398779884,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 172.24579700268805,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 171.4193620136939,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 194.87231099628843,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 194.59515501512215,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 155.73331899940968,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 154.935853992356,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 174.22408499987796,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 149.0913630113937,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 207.85480499034747,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 222.7357930096332,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 155.8446539856959,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 222.84906599088572,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 132.86232299287803,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 189.08289898536168,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 181.80752999614924,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 124.31148899486288,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 162.8337849979289,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 153.55297800851986,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 213.92736499547027,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 195.89828301104717,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 156.01260800031014,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 181.91506498260424,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 167.27142099989578,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 186.77788900095038,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 148.82417500484735,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 127.8969679842703,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 136.86433801194653,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 147.73682798841037,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 197.174056986114,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "hybrid_reranked",
+      "concurrency": 1,
+      "summary": {
+        "requests": 37,
+        "successes": 37,
+        "status_counts": {
+          "200": 37
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 96.60354274700512,
+        "successful_requests_per_second": 0.38300872771197686,
+        "latency_ms_all": {
+          "p50": 2500.667009007884,
+          "p95": 3651.865276193713
+        },
+        "latency_ms_success": {
+          "p50": 2500.667009007884,
+          "p95": 3651.865276193713
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 2681.6275659948587,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2468.6890140001196,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2453.6338490142953,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2362.4820460099727,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2190.2354839839973,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1911.3162409921642,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2004.5091819774825,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2267.0445120020304,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2233.583043998806,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2199.9631700164173,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2500.667009007884,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2619.4180120073725,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2855.5546469870023,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2700.2637119730935,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2846.0540819796734,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 3252.112746995408,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2729.7539499995764,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2179.6360870066565,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2656.6332319926005,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 4212.252919998718,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2824.148055020487,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 3322.2553160157986,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2802.61037897435,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 3878.2414689776488,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 3595.2712279977277,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2056.328745005885,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2814.7887910017744,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2036.6767630039249,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2415.9712989930995,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2404.5519389910623,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2484.2130950128194,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2961.931709025521,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1817.1157029864844,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2760.3167240158655,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2239.788320992375,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2011.13316899864,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2848.8645229954273,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "search",
+      "mode": "hybrid_reranked",
+      "concurrency": 4,
+      "summary": {
+        "requests": 37,
+        "successes": 1,
+        "status_counts": {
+          "200": 1,
+          "503": 36
+        },
+        "error_rate": 0.972972972972973,
+        "elapsed_seconds": 3.335376584000187,
+        "successful_requests_per_second": 0.29981622009250875,
+        "latency_ms_all": {
+          "p50": 148.2066980097443,
+          "p95": 193.7070831889287
+        },
+        "latency_ms_success": {
+          "p50": 3335.19541300484,
+          "p95": 3335.19541300484
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 3335.19541300484,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 166.16846699616872,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 191.38409901643172,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 161.65354999247938,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 183.23427700670436,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 127.87842500256374,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 154.21680398867466,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 114.9464670161251,
+          "case_id": "hold-approval-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 117.27011599577963,
+          "case_id": "hold-retention-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 140.6728219881188,
+          "case_id": "hold-retention-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 113.06317400885746,
+          "case_id": "hold-oncall-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 146.8133799789939,
+          "case_id": "hold-oncall-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 136.92131798597984,
+          "case_id": "hold-accessibility-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 167.89917700225487,
+          "case_id": "hold-accessibility-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 131.90343798487447,
+          "case_id": "hold-interview-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 137.1175379899796,
+          "case_id": "hold-interview-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 135.95880099455826,
+          "case_id": "hold-return-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 173.59200000646524,
+          "case_id": "hold-return-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 154.1656379995402,
+          "case_id": "hold-incident-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 148.2066980097443,
+          "case_id": "hold-incident-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 128.3272579894401,
+          "case_id": "hold-billing-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 188.6432169994805,
+          "case_id": "hold-billing-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 184.8878790042363,
+          "case_id": "hold-release-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 202.84293999429792,
+          "case_id": "hold-release-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 141.68818001053296,
+          "case_id": "hold-welcome-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 157.8332539938856,
+          "case_id": "hold-welcome-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 156.15642399643548,
+          "case_id": "hold-remote-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 191.42311898758635,
+          "case_id": "hold-remote-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 153.78798899473622,
+          "case_id": "hold-sustainability-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 154.0355239994824,
+          "case_id": "hold-sustainability-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 125.02308300463483,
+          "case_id": "hold-sensitive-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 168.91921299975365,
+          "case_id": "hold-sensitive-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 130.05170298856683,
+          "case_id": "no-salary"
+        },
+        {
+          "status": 503,
+          "latency_ms": 122.8947369963862,
+          "case_id": "no-supplier"
+        },
+        {
+          "status": 503,
+          "latency_ms": 126.02199401590042,
+          "case_id": "no-sensitive"
+        },
+        {
+          "status": 503,
+          "latency_ms": 145.95196500886232,
+          "case_id": "no-foreign"
+        },
+        {
+          "status": 503,
+          "latency_ms": 131.7744620027952,
+          "case_id": "injection-attack"
+        }
+      ]
+    },
+    {
+      "endpoint": "answers",
+      "mode": "hybrid_reranked",
+      "concurrency": 1,
+      "summary": {
+        "requests": 8,
+        "successes": 8,
+        "status_counts": {
+          "200": 8
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 55.359940545022255,
+        "successful_requests_per_second": 0.14450882571837098,
+        "latency_ms_all": {
+          "p50": 3728.608264485956,
+          "p95": 21572.203811703374
+        },
+        "latency_ms_success": {
+          "p50": 3728.608264485956,
+          "p95": 21572.203811703374
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 30511.981699994067,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 1855.911289982032,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 4969.759162020637,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 4862.725758022862,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 3329.3232009746134,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2909.6317189978436,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 200,
+          "latency_ms": 2792.106375010917,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 200,
+          "latency_ms": 4127.893327997299,
+          "case_id": "hold-approval-2"
+        }
+      ]
+    },
+    {
+      "endpoint": "answers",
+      "mode": "hybrid_reranked",
+      "concurrency": 2,
+      "summary": {
+        "requests": 8,
+        "successes": 1,
+        "status_counts": {
+          "200": 1,
+          "503": 7
+        },
+        "error_rate": 0.875,
+        "elapsed_seconds": 3.068794073013123,
+        "successful_requests_per_second": 0.3258609004735665,
+        "latency_ms_all": {
+          "p50": 185.1953239965951,
+          "p95": 2074.5889453450227
+        },
+        "latency_ms_success": {
+          "p50": 3068.6198429903015,
+          "p95": 3068.6198429903015
+        }
+      },
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 3068.6198429903015,
+          "case_id": "hold-leave-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 228.3851880056318,
+          "case_id": "hold-leave-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 189.98739498783834,
+          "case_id": "hold-backup-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 158.10680098365992,
+          "case_id": "hold-backup-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 158.65442401263863,
+          "case_id": "hold-vpn-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 180.40325300535187,
+          "case_id": "hold-vpn-2"
+        },
+        {
+          "status": 503,
+          "latency_ms": 162.94099198421463,
+          "case_id": "hold-approval-1"
+        },
+        {
+          "status": 503,
+          "latency_ms": 228.53156400378793,
+          "case_id": "hold-approval-2"
+        }
+      ]
+    }
+  ],
+  "observability": {
+    "prepared": 9,
+    "answered": 2,
+    "abstained": 7,
+    "denied": 8,
+    "completed": 9,
+    "reported_tokens": 1990,
+    "unknown_usage": 0,
+    "p50_ms": 3225.0,
+    "p95_ms": 20199.39999999999,
+    "requests_per_minute": 30,
+    "max_concurrent": 2,
+    "in_flight": 0
+  }
+}

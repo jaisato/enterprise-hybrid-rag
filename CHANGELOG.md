@@ -1,5 +1,19 @@
 # Changelog
 
+## Sin publicar — 2026-11-10
+
+- Stack Docker completo para WSL: UI, API, PostgreSQL, OCR, búsqueda y Ollama local,
+  con arranque CPU/GPU, modelo fijado por digest, configuración privada y demo.
+- Plantilla de generación sin razonamiento aplicada explícitamente en ambos motores
+  de Ollama; API nativa y comprobación funcional con el modelo real.
+- Respuestas extractivas con referencias resueltas por el servidor y contexto completo.
+- Cola de reranking acotada para tolerar peticiones concurrentes.
+- Dataset v2 congelado antes de calibrar y nuevas mediciones de calidad/regresión.
+- Reparación de incompatibilidad Ragas/langchain-community y comprobación real en CI.
+
+[Validación local, resultados y pendientes](docs/local-validation.md).
+Estos cambios no modifican retrospectivamente el tag ni la imagen de rc.1.
+
 ## 0.1.0-rc.1 — 2026-11-08
 
 Primera candidata del recorrido completo de diez fases. Versión Python `0.1.0rc1`,

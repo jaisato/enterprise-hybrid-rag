@@ -3,9 +3,10 @@
 Motor RAG empresarial con búsqueda híbrida, permisos por documento, OCR, respuestas
 con citas y auditoría verificable. Python/FastAPI, PostgreSQL 17/pgvector y React.
 
-**Versión candidata 0.1.0-rc.1: fases 1–10 implementadas, con evaluación y ensayos operativos.** El despliegue remoto está
-pendiente. La evaluación detectó límites de calidad y concurrencia que deben
-resolverse antes de aceptar el perfil de generación para producción.
+**Fases 1–10 implementadas.** El stack completo se ejecuta con Docker nativo en WSL,
+incluida la generación local. Los cambios de esta rama principal son posteriores a la
+candidata `v0.1.0-rc.1`: usa el build local para disponer de ellos. La calidad de las
+respuestas tiene límites medidos y no hay un despliegue remoto activo.
 
 [Demo guiada](docs/demo-walkthrough.md) · [Arquitectura](docs/architecture.md) ·
 [Decisiones](docs/decisions.md) · [Resultados medidos](docs/evaluation-report.md) ·
@@ -19,37 +20,33 @@ las mediciones de calidad usan modelos reales y se publican por separado.
 
 ## Arranque local
 
-Requisitos: Linux (validado en Ubuntu/WSL2), Docker Engine activo, plugin Docker
-Compose, GNU Make y uv. Python 3.12 se selecciona mediante `.python-version`.
-Clona este repositorio y ejecuta desde su raíz:
+Requisitos: Bash, GNU Make y Docker Engine nativo con Compose. Validado en Ubuntu
+sobre el paquete **WSL 3.0.3.0**, que sigue utilizando arquitectura **WSL2**. No requiere
+Docker Desktop ni Python, Node, uv u Ollama instalados en el host para usar la aplicación.
 
 ```bash
-make bootstrap
-make dev
-make smoke
-uv run --locked rag-admin demo --output demo.token.json
+make local-up
+make local-demo
+make local-check
 ```
 
-Abre http://localhost:8000/app/ y copia el `access_token` de una identidad del archivo
-privado `demo.token.json`. La credencial vive solo en memoria del navegador; recargar
-cierra la sesión. [Roles y administración](docs/access-control.md).
+Abre http://localhost:8000/app/ y usa una identidad de `data/local/demo.token.json`
+(archivo privado, tokens válidos una hora). Los documentos de ejemplo quedan en
+`data/local/documents/`. La credencial vive solo en memoria del navegador; recargar
+cierra la sesión. [Guía completa de Docker/WSL, CPU/GPU y puertos](docs/local-docker.md).
 
-Bootstrap crea contraseñas aleatorias en `.env` con permisos `600`, conserva los
-valores existentes e instala dependencias fijadas. Descarga unos 279 MB de modelos
-OCR/embeddings/reranking; Docker también prepara esos recursos durante la construcción.
-El servicio no descarga modelos al arrancar. Compose aplica roles y migraciones antes
-de iniciar API, worker e indexador; los puertos se publican únicamente en loopback.
+El arranque construye UI/API, levanta PostgreSQL, worker OCR, indexador, reranker y
+Ollama con un modelo local fijado por digest. Descarga modelos la primera vez y crea
+`.env.local` con contraseñas privadas. `make local-down` conserva datos y modelos.
+Los puertos se publican en loopback. `LOCAL_ACCELERATOR=cpu` fuerza CPU; `gpu` exige
+NVIDIA Container Toolkit ya configurado. No se modifica el daemon ni los drivers.
 
-`make smoke` comprueba salud, UI, permisos, DOCX, OCR, búsqueda con modelos reales y
-abstención/SSE sin proveedor. Limpia sus documentos e identidades temporales.
-`make down` conserva los datos de desarrollo. API/OpenAPI: http://localhost:8000/docs.
-Los endpoints de salud son `/health/live` y `/health/ready`.
-
-El LLM está desactivado por defecto. La demo de documentos y búsqueda no necesita
-claves; las respuestas generadas requieren un servidor y modelo explícitos. Consulta
-[configuración del proveedor](docs/generation-provider.md) y la
-[demo guiada](docs/demo-walkthrough.md). Verificar una cita literal no prueba que una
-afirmación sea correcta.
+Las respuestas muestran **extractos literales** de fuentes autorizadas y actuales.
+Esto impide publicar paráfrasis inventadas por el LLM, pero la selección de evidencia
+puede equivocarse y los documentos pueden contener errores. Consulta las citas.
+La [configuración de otros proveedores](docs/generation-provider.md) y el
+[desarrollo en el host](docs/development.md) siguen disponibles. El Compose base
+(`make bootstrap && make dev`) deja el LLM desactivado si no se configura expresamente.
 
 ## Funcionalidades
 
@@ -63,7 +60,10 @@ afirmación sea correcta.
 
 ## Evidencia y límites
 
-En 32 consultas contestables del holdout sintético, recall@5 fue 1,00 para denso y
+La [validación local actualizada](docs/local-validation.md) recoge el nuevo perfil
+Docker, CPU/GPU, regresión, conjunto reservado y concurrencia.
+
+El **baseline histórico de rc.1** obtuvo estos resultados: en 32 consultas contestables del holdout sintético, recall@5 fue 1,00 para denso y
 para híbrido con reranker, frente a 0,9062 para híbrido sin reranker. No demuestra una
 ventaja general de la búsqueda híbrida. El generador local respondió 15/32; el juez
 estimó faithfulness 0,875 en 16 respuestas emitidas y accuracy operativa 0,3594/32.
@@ -87,7 +87,8 @@ make test-recovery    # Requiere age; cifrado, manipulación, restauración y da
 bash scripts/test-release.sh /ruta/al/checkout-anterior # Ver deploy/releases.md
 ```
 
-Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación, rollback y [onboarding independiente](docs/onboarding.md).
+Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación, rollback,
+[onboarding independiente](docs/onboarding.md) y stack completo con LLM en CPU.
 Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/README.md),
 [generación](evaluation/generation.md) y [carga/coste](evaluation/system.md).
 

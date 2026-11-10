@@ -1,5 +1,31 @@
 # Calidad de generación local
 
+## Perfil Docker actual
+
+El perfil actual usa Qwen3 4B en el Ollama de Docker, API nativa, plantilla explícita
+sin razonamiento, modo extractivo y umbral -3 calibrado solo con desarrollo.
+El dataset v2 se congeló en `613a5a5` antes de calibrar; tiene temas positivos
+distintos en dev y holdout, además de controles de acceso/ataques. Sigue siendo
+sintético y del mismo autor, no una validación externa.
+
+```bash
+make local-up
+uv run --locked python -m enterprise_hybrid_rag.evaluation.generation generate --dataset evaluation/datasets/v2 --ollama-url http://127.0.0.1:11435 --model ehr-local:v1 --min-rerank-score=-3 --split dev --output /tmp/local-dev.json
+uv run --locked python -m enterprise_hybrid_rag.evaluation.generation generate --dataset evaluation/datasets/v2 --ollama-url http://127.0.0.1:11435 --model ehr-local:v1 --min-rerank-score=-3 --split holdout --output /tmp/local-holdout.json
+```
+
+No hace falta instalar el grupo opcional Ragas para generar este informe.
+`--api-style openai` permite medir otros servidores compatibles; el valor inicial
+es `ollama`. Los informes guardan modo, umbral, sampling, hash del prompt y plantilla,
+digest del modelo y commit. No se sobrescriben archivos existentes.
+[Resultados y revisión por caso](../docs/local-validation.md).
+
+## Baseline histórico de la candidata rc.1
+
+Los comandos y resultados siguientes corresponden al commit de la candidata
+`73cc50d`; para reproducir exactamente el baseline usa ese checkout. El runner actual
+cambia el transporte y los valores de generación de forma explícita.
+
 La evaluación usa el adaptador y validador de respuestas reales, con recuperación
 híbrida y reranking del dataset v1 en memoria (top 5, umbral 0). Mantiene cada caso,
 error, abstención, evidencia, cita y consumo, incluidos tokens de borradores rechazados.
