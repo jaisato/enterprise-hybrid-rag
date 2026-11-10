@@ -128,3 +128,18 @@ Elige un nombre nuevo si el destino ya existe. Copia su `access_token` en la pan
 de acceso; nunca publiques el archivo. Si personalizaste `LOCAL_PROJECT`, sustituye
 el nombre del proyecto en este comando. El token anterior caduca por sí solo;
 `rag-admin revoke --token UUID_DEL_TOKEN` permite revocarlo antes.
+
+
+## Evaluación explícita en GitHub
+
+La CI rutinaria conserva los contratos deterministas de generación. El workflow
+`Local model evaluation` ejecuta el stack CPU con el modelo real de forma manual;
+`Publish tested image` lo exige antes de publicar. Para evaluar una rama sin publicar:
+
+```bash
+gh workflow run publish-image.yml --ref NOMBRE_DE_RAMA -f evaluate_only=true
+```
+
+`evaluate_only=true` impide la publicación incluso en `main`; las ramas distintas
+de `main` tampoco pueden publicar. Los resultados semánticos son evaluaciones del
+modelo, no garantías de resultados idénticos en cualquier hardware.

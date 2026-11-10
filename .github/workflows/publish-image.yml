@@ -2,17 +2,26 @@ name: Publish tested image
 
 on:
   workflow_dispatch:
+    inputs:
+      evaluate_only:
+        description: "Run the real local model evaluation without publishing an image"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: publish-image
+  group: publish-image-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  local_model_evaluation:
+    name: Explicit local model evaluation
+    uses: ./.github/workflows/evaluate-local.yml
   publish:
-    if: github.ref == 'refs/heads/main'
+    needs: local_model_evaluation
+    if: github.ref == 'refs/heads/main' && !inputs.evaluate_only
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -31,7 +40,7 @@ jobs:
           python - <<'PY'
           import json
           checks = json.load(open('/tmp/checks.json'))['check_runs']
-          for name in ('Quality and coverage', 'Browser quality and journeys', 'Container build and smoke', 'Encrypted recovery drill', 'Release rollback drill', 'Clean-clone onboarding', 'Complete local CPU stack'):
+          for name in ('Quality and coverage', 'Browser quality and journeys', 'Container build and smoke', 'Encrypted recovery drill', 'Release rollback drill', 'Clean-clone onboarding'):
               matches = [c for c in checks if c['name'] == name and c['app']['slug'] == 'github-actions']
               assert matches and max(matches, key=lambda c: c['id'])['conclusion'] == 'success', name
           PY

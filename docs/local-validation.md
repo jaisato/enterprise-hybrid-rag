@@ -141,7 +141,9 @@ EVALUATION_MODEL=ehr-local:v1 EVALUATION_OLLAMA_URL=http://127.0.0.1:11435 \
 Validación adicional local: 427 pruebas de backend, 2 optativas omitidas y 94,25 % de
 cobertura con ramas; Ruff y mypy; 18 pruebas UI y tres recorridos de navegador contra
 API/PostgreSQL. La PR vuelve a comprobar el commit integrado con las dependencias
-actuales, el stack CPU, TLS, recuperación cifrada, rollback y onboarding independiente.
+actuales, TLS, recuperación cifrada, rollback y onboarding independiente. El stack
+CPU real se valida en el workflow de evaluación explícita, separado de la CI rutinaria
+según AGENTS.md, y es requisito previo a publicar imágenes.
 
 En CI se detectó además que Docker rechaza una cuota de cuatro CPU en un daemon
 de dos CPU. El arranque ahora adapta la cuota al daemon; el perfil CPU usa una sola

@@ -10,6 +10,7 @@
 - Cola de reranking acotada para tolerar peticiones concurrentes.
 - Dataset v2 congelado antes de calibrar y nuevas mediciones de calidad/regresión.
 - Reparación de incompatibilidad Ragas/langchain-community y comprobación real en CI.
+- Evaluación del stack CPU con LLM en workflow explícito y como requisito de publicación.
 
 [Validación local, resultados y pendientes](docs/local-validation.md).
 Estos cambios no modifican retrospectivamente el tag ni la imagen de rc.1.

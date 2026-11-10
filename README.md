@@ -88,7 +88,8 @@ bash scripts/test-release.sh /ruta/al/checkout-anterior # Ver deploy/releases.md
 ```
 
 Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación, rollback,
-[onboarding independiente](docs/onboarding.md) y stack completo con LLM en CPU.
+[onboarding independiente](docs/onboarding.md). El stack completo con LLM en CPU
+se evalúa explícitamente y antes de publicar una imagen.
 Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/README.md),
 [generación](evaluation/generation.md) y [carga/coste](evaluation/system.md).
 

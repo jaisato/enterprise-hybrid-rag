@@ -13,30 +13,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  local:
-    name: Complete local CPU stack
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      LOCAL_PROJECT: ehr-local-ci
-      LOCAL_ACCELERATOR: cpu
-      LOCAL_API_PORT: "18080"
-      LOCAL_DATABASE_PORT: "15432"
-      LOCAL_OLLAMA_PORT: "11435"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - run: make local-up
-      - run: make local-check
-      - run: make local-demo
-      - name: Local stack logs on failure
-        if: failure()
-        run: docker compose --env-file .env.local -p ehr-local-ci -f compose.yaml -f compose.local.yaml logs --tail 80
-      - name: Stop only the isolated local stack
-        if: always()
-        run: make local-down
-
   onboarding:
     name: Clean-clone onboarding
     runs-on: ubuntu-latest
