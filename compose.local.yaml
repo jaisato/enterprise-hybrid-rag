@@ -22,6 +22,8 @@ services:
     environment:
       OLLAMA_HOST: 0.0.0.0:11434
       OLLAMA_NO_CLOUD: "1"
+      # 0.32.6 CPU uses GGUF/Jinja by default and otherwise ignores our TEMPLATE.
+      OLLAMA_GO_TEMPLATE: "1"
       OLLAMA_NUM_PARALLEL: "2"
       OLLAMA_MAX_LOADED_MODELS: "1"
       OLLAMA_MAX_QUEUE: "8"
