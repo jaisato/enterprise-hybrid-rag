@@ -8,6 +8,18 @@ permissions:
   contents: read
 
 jobs:
+  production:
+    name: Complete production CPU stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.11.16"
+      - run: SMOKE_LOCAL_MODEL=1 make smoke-production
   local:
     name: Complete local CPU stack
     runs-on: ubuntu-latest

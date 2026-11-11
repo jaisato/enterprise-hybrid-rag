@@ -5,6 +5,11 @@
 - Protocolo congelado con documentos corporativos públicos, OCR controlado y carga
   abierta sostenida; informes de calidad, integridad, recursos y rechazo bajo carga.
   La medición identifica límites pendientes; no declara aceptación empresarial.
+- Perfil opcional de producción con Ollama CPU/GPU interno, pesos verificados y
+  arranque condicionado al calentamiento; operaciones con selector de perfil y
+  ensayo explícito de la topología completa antes de publicar una imagen.
+- Primera reclamación de ingesta independiente de retrocesos del reloj e
+  invalidación atómica de leases agotados; reintentos conservan su calendario.
 
 - Retirada de Ragas y DiskCache para resolver los avisos opcionales de evaluación;
   juez textual local con métricas propias, salida validada y consumo/errores registrados.

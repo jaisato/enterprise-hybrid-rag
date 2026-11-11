@@ -79,6 +79,8 @@ restauración y rollback ensayados. La fase 10 entrega documentación/demo y pre
 
 ## Corrección local posterior a rc.1
 
+- [x] Reproducir tareas inicialmente futuras por retroceso horario y endurecer
+  reclamación/agotamiento de leases; [diagnóstico y alcance](clock-ingestion.md).
 - [x] Reproducir los rechazos del reranker y los límites de generación del baseline.
 - [x] Integrar Ollama en Docker con pesos verificados y plantilla explícita en CPU/GPU.
 - [x] Ejecutar el recorrido completo en WSL 3.0.3.0/WSL2, incluyendo OCR y generación real.
@@ -95,5 +97,7 @@ Los dos avisos opcionales están corregidos en GitHub tras retirar Ragas/DiskCac
 usar un juez textual local (PR #35, 11 de noviembre).
 La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
 externa de backups/anclajes. No se ha contratado ni desplegado infraestructura remota.
+El [perfil de producción con modelo interno](../deploy/internal-model.md) prepara
+el stack completo CPU/GPU y su ensayo explícito, separado de la puesta en servicio.
 [Validación y resultados actualizados](local-validation.md); el informe anterior se
 conserva como baseline histórico.

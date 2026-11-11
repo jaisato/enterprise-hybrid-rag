@@ -3,8 +3,9 @@
 Estado: infraestructura preparándose y ensayándose localmente. **No hay instancia,
 dominio ni presupuesto de producción confirmados.** El perfil local actual y sus
 límites están medidos en [validación local](../docs/local-validation.md); el baseline
-de fase 8 se conserva como historial. La generación remota requiere configurar y
-validar el proveedor en la máquina de destino; sigue desactivada sin esa configuración.
+de fase 8 se conserva como historial. La generación requiere configurar y validar un
+proveedor externo o activar el [modelo interno CPU/GPU](internal-model.md). El perfil
+base sigue sin generación cuando no se configura ninguna de estas opciones.
 
 ## Imagen probada e inmutable
 

@@ -72,17 +72,23 @@ async def claim(engine: AsyncEngine) -> Job | None:
             WHERE v.status='processing' AND v.attempts >= 3
                 AND j.lease_expires_at <= clock_timestamp()
             FOR UPDATE OF j, v SKIP LOCKED
-        ) UPDATE rag.document_versions SET status='failed', error_code='lease_expired',
-            completed_at=clock_timestamp() WHERE id IN (SELECT version_id FROM exhausted)""")
+        ), terminated AS (
+            UPDATE rag.document_versions SET status='failed', error_code='lease_expired',
+                completed_at=clock_timestamp() WHERE id IN (SELECT version_id FROM exhausted)
+            RETURNING id
+        ) UPDATE rag.ingestion_jobs SET lease_token=NULL, lease_expires_at=NULL
+            WHERE version_id IN (SELECT id FROM terminated)""")
         )
         row = (
             (
                 await connection.execute(
+                    # New uploads are immediately eligible, even if wall time moved back
+                    # after insertion. Only retries have a deliberate availability delay.
                     text("""SELECT v.id, v.document_id, v.version,
             v.media_type, v.source, v.attempts FROM rag.ingestion_jobs AS j
             JOIN rag.document_versions AS v ON v.id=j.version_id
             WHERE v.status IN ('pending', 'processing') AND v.attempts < 3
-                AND j.available_at <= clock_timestamp()
+                AND (v.attempts=0 OR j.available_at <= clock_timestamp())
                 AND (j.lease_expires_at IS NULL OR j.lease_expires_at <= clock_timestamp())
             ORDER BY j.available_at, j.version_id LIMIT 1 FOR UPDATE OF j, v SKIP LOCKED
         """)
