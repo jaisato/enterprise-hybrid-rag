@@ -14,11 +14,51 @@ uv run --locked python -m enterprise_hybrid_rag.evaluation.generation generate -
 uv run --locked python -m enterprise_hybrid_rag.evaluation.generation generate --dataset evaluation/datasets/v2 --ollama-url http://127.0.0.1:11435 --model ehr-local:v1 --min-rerank-score=-3 --split holdout --output /tmp/local-holdout.json
 ```
 
-No hace falta instalar el grupo opcional Ragas para generar este informe.
+No hace falta instalar dependencias opcionales para generar ni juzgar este informe.
 `--api-style openai` permite medir otros servidores compatibles; el valor inicial
 es `ollama`. Los informes guardan modo, umbral, sampling, hash del prompt y plantilla,
 digest del modelo y commit. No se sobrescriben archivos existentes.
 [Resultados y revisión por caso](../docs/local-validation.md).
+
+## Juez textual actual, sin dependencias opcionales
+
+```bash
+uv run --locked python -m enterprise_hybrid_rag.evaluation.generation judge --dataset evaluation/datasets/v2 --ollama-url http://127.0.0.1:11435 --model ehr-local:v1 --input /tmp/local-holdout.json --output /tmp/local-judge.json
+```
+
+Ragas y DiskCache se retiraron el 11 de noviembre de 2026 para eliminar sus dos
+[avisos sin parche](../deploy/dependency-review.md). `--group evaluation` sigue siendo
+válido como grupo vacío. El juez `local-text-rubric-v1` devuelve informes con schema 2:
+
+- `context_support`: estimación del apoyo de las afirmaciones en la evidencia;
+  solo se juzgan respuestas emitidas, sin premiar abstenciones con apoyo perfecto.
+- `reference_agreement`: estimación de corrección y cobertura respecto a la referencia;
+  abstenciones o errores ante una pregunta contestable cuentan como cero.
+
+Estas métricas **no son Ragas ni son directamente comparables** con sus puntuaciones
+históricas. La rúbrica y su SHA-256 quedan registrados; se conservan denominadores,
+errores, tokens conocidos/desconocidos y latencia por llamada. Un error del juez no se
+convierte en cero ni desaparece del informe. El transporte solo acepta el origen local
+seleccionado, no sigue redirecciones ni usa proxies del entorno, limita tamaño y tiempo
+a 60 s, con temperatura 0, semilla 20261111 y 128 tokens de salida. Solo acepta JSON
+con un score numérico finito entre 0 y 1; el proveedor recibe también ese JSON Schema.
+No abre imágenes, URLs o cachés del corpus.
+
+La primera ejecución real con JSON genérico añadió campos no permitidos; se conserva
+como fallo de contrato. El esquema se aplica en el transporte siguiendo la
+[documentación de Ollama](https://docs.ollama.com/capabilities/structured-outputs),
+sin relajar la validación de respuestas ni los límites existentes.
+
+El modelo sigue siendo falible, especialmente si juez y generador comparten pesos.
+Esto no sustituye la revisión humana ni acredita calidad empresarial por sí solo.
+
+Comprobación real del reemplazo, 11 de noviembre, código `1dbc872`: sobre las 18 filas
+del informe v2 ya conocido (ocho respuestas), el juez produjo las 16 valoraciones
+esperadas sin errores ni consumo desconocido. Apoyo medio 1,000 sobre ocho respuestas;
+acuerdo con referencia 0,875 sobre ocho. Se consumieron 5506 tokens de entrada y 162
+de salida. No es una nueva medición ciega ni un resultado Ragas.
+[Informe completo](results/v2-local-text-judge.json) y
+[fallo inicial del contrato](results/v2-local-text-judge-initial.json), con sus commits.
 
 ## Baseline histórico de la candidata rc.1
 
@@ -45,7 +85,7 @@ uv run --locked --group evaluation python -m enterprise_hybrid_rag.evaluation.ge
 uv run --locked --group evaluation python -m enterprise_hybrid_rag.evaluation.generation judge --model qwen3:8b --input /tmp/generation-holdout.json --output /tmp/judge-holdout.json
 ```
 
-Ragas 0.4.3 se instala solo mediante el grupo `evaluation`; no entra en la imagen de
+En ese checkout histórico, Ragas 0.4.3 se instala mediante `evaluation`; no entra en la imagen de
 servicio. El lock fija OpenAI 2.x y langchain-community 0.4.1, compatibles con esa versión.
 La telemetría Ragas se desactiva antes de importarlo. El juez utiliza temperatura 0,
 2048 tokens, sin pensamiento, sin reintentos de transporte, y registra errores sin

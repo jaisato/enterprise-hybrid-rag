@@ -65,9 +65,16 @@ class _OllamaResponse(BaseModel):
 
 class ChatGenerator:
     def __init__(
-        self, config: LLMSettings, *, transport: httpx.AsyncBaseTransport | None = None
+        self,
+        config: LLMSettings,
+        *,
+        transport: httpx.AsyncBaseTransport | None = None,
+        response_schema: dict[str, object] | None = None,
     ) -> None:
+        if response_schema is not None and not config.llm_json_mode:
+            raise ValueError("A response schema requires JSON mode")
         self._config = config
+        self._response_schema = response_schema
         self._slots = asyncio.Semaphore(config.llm_max_concurrency)
         self._client = httpx.AsyncClient(
             timeout=config.llm_timeout_seconds,
@@ -105,6 +112,15 @@ class ChatGenerator:
         }
         if config.llm_json_mode:
             payload["response_format"] = {"type": "json_object"}
+            if self._response_schema is not None:
+                payload["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "response",
+                        "strict": True,
+                        "schema": self._response_schema,
+                    },
+                }
         for name, value in (
             ("reasoning_effort", config.llm_reasoning_effort),
             ("temperature", config.llm_temperature),
@@ -130,7 +146,7 @@ class ChatGenerator:
                     False if config.llm_reasoning_effort == "none" else config.llm_reasoning_effort
                 )
             if config.llm_json_mode:
-                payload["format"] = "json"
+                payload["format"] = self._response_schema if self._response_schema else "json"
         try:
             async with self._slots, asyncio.timeout(config.llm_timeout_seconds):
                 async with self._client.stream(

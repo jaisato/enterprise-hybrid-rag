@@ -1,14 +1,15 @@
 # Despliegue reproducible
 
 Estado: infraestructura preparándose y ensayándose localmente. **No hay instancia,
-dominio ni presupuesto de producción confirmados.** La baseline de generación de
-[fase 8](../evaluation/generation.md) no supera aceptación; generación queda desactivada
-por defecto. La búsqueda con reranking tampoco admite alta concurrencia en un proceso.
+dominio ni presupuesto de producción confirmados.** El perfil local actual y sus
+límites están medidos en [validación local](../docs/local-validation.md); el baseline
+de fase 8 se conserva como historial. La generación remota requiere configurar y
+validar el proveedor en la máquina de destino; sigue desactivada sin esa configuración.
 
 ## Imagen probada e inmutable
 
-El workflow manual **Publish tested image** solo permite `main` y comprueba que los tres
-trabajos CI del mismo commit terminaron correctamente. Publica en GHCR
+El workflow manual **Publish tested image** solo publica desde `main`, exige evaluación
+explícita con el modelo real y los seis trabajos CI del mismo commit. Publica en GHCR
 `ghcr.io/jaisato/enterprise-hybrid-rag:sha-<commit>` y guarda `image-release.txt` con el
 digest y commit. El despliegue usa el digest, nunca `latest` ni la etiqueta mutable.
 El paquete mantiene la visibilidad configurada en GitHub; no se convierte en público.
@@ -83,8 +84,8 @@ redirección, UI, permisos por rol/tenant, OCR DOCX, indexación y SSE de absten
 suite completa pasó 397 tests y dos opt-in omitidos (94,32 % cobertura); se ampliaron
 además las pruebas de configuración privada a 10 casos antes de la revisión de PR.
 
-[Revisión de dependencias opcionales](dependency-review.md): dos avisos sin parche
-publicado declarados por GitHub; los componentes afectados no forman parte del runtime.
+[Revisión de dependencias](dependency-review.md): Ragas y DiskCache retirados de todos
+los grupos; el juez textual local utiliza el transporte del servicio.
 
 Primera imagen publicada y verificada en GHCR mediante [Actions 42431832285](https://github.com/jaisato/enterprise-hybrid-rag/actions/runs/42431832285):
 `ghcr.io/jaisato/enterprise-hybrid-rag@sha256:1794e04321f4ff2fe3bf1e9b68e0d415d0a779c6fb959c9533074bea426fe407`,

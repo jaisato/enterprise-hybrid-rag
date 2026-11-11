@@ -97,9 +97,10 @@ Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/
 
 [Despliegue Compose/Coolify](deploy/README.md), [copias y recuperación](deploy/recovery.md),
 [actualización y rollback](deploy/releases.md), [revisión de dependencias](deploy/dependency-review.md).
-La publicación GHCR exige CI correcta para el commit exacto. Los dos avisos sin parche
-del grupo opcional de evaluación están documentados; esas dependencias no están en la
-imagen del servicio.
+La publicación GHCR exige CI correcta para el commit exacto y evaluación explícita.
+Ragas y DiskCache se han retirado de todos los grupos para resolver los dos avisos de
+evaluación. El juez textual local no necesita dependencias opcionales; las métricas
+históricas Ragas se conservan con su procedencia.
 
 No hay instancia remota contratada o desplegada, dominio ni custodia externa de copias
 configurados. Los ensayos locales no acreditan disponibilidad, RPO/RTO o coste de un VPS.

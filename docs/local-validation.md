@@ -165,7 +165,8 @@ recorrido SSE con fuente OCR en 23,0 s, además de permisos, versiones y abstenc
 - Relevancia semántica y abstenciones incorrectas fuera del corpus medido; modo
   abstractivo exige evaluación propia. Los documentos autorizados también pueden errar.
 - Pruebas con documentos empresariales representativos y carga sostenida del destino.
-- Dos avisos sin parche del grupo opcional de evaluación, revisados el 10 de noviembre;
-  [no están en la imagen runtime](../deploy/dependency-review.md).
+- Los dos avisos opcionales pendientes el 10 de noviembre se corrigen el día 11
+  [retirando Ragas y DiskCache](../deploy/dependency-review.md); los resultados anteriores
+  conservan sus dependencias y métricas históricas.
 - Despliegue remoto, dominio, presupuesto y custodia externa de copias si se decide
   publicar el servicio. No son necesarios para utilizarlo localmente.

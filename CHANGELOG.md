@@ -1,6 +1,9 @@
 # Changelog
 
-## Sin publicar — 2026-11-10
+## Sin publicar — 2026-11-11
+
+- Retirada de Ragas y DiskCache para resolver los avisos opcionales de evaluación;
+  juez textual local con métricas propias, salida validada y consumo/errores registrados.
 
 - Stack Docker completo para WSL: UI, API, PostgreSQL, OCR, búsqueda y Ollama local,
   con arranque CPU/GPU, modelo fijado por digest, configuración privada y demo.
@@ -9,7 +12,7 @@
 - Respuestas extractivas con referencias resueltas por el servidor y contexto completo.
 - Cola de reranking acotada para tolerar peticiones concurrentes.
 - Dataset v2 congelado antes de calibrar y nuevas mediciones de calidad/regresión.
-- Reparación de incompatibilidad Ragas/langchain-community y comprobación real en CI.
+- Comprobación en CI de ausencia de Ragas/DiskCache en todos los grupos del lock.
 - Evaluación del stack CPU con LLM en workflow explícito y como requisito de publicación.
 
 [Validación local, resultados y pendientes](docs/local-validation.md).

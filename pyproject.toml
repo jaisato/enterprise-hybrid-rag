@@ -34,12 +34,9 @@ dev = [
     "reportlab>=4.4,<6",
     "ruff>=0.9,<1",
 ]
-evaluation = [
-    # Ragas 0.4.3 imports chat_models.vertexai, removed in langchain-community 0.4.2.
-    "langchain-community==0.4.1",
-    "openai>=2,<3",
-    "ragas==0.4.3",
-]
+# Kept for compatibility with documented evaluation commands; the local judge uses
+# the same bounded HTTP transport as generation and needs no optional dependencies.
+evaluation = []
 
 [project.scripts]
 rag-audit = "enterprise_hybrid_rag.audit:main"
