@@ -98,6 +98,15 @@ La ejecución completa termina con `quality=false`, `sustained_load=false`,
 1 por incumplir objetivos y Make lo refleja como fallo; se conservaron las mediciones
 y se eliminaron solamente la base/servicios temporales de evaluación.
 
+La suite de código posterior reprodujo una tarea recién creada 5,61 segundos por
+delante del reloj de PostgreSQL. El [diagnóstico de ingesta](clock-ingestion.md)
+describe la corrección separada de reclamación/leases y sus regresiones. El conjunto
+de cambios pasa 450 pruebas y 95,85 % de cobertura con ramas sobre `0b35393`.
+Los fallos previos se conservaron; no se añadió un reintento global a los tests.
+La medición de carga usa reloj monotónico para llegadas/latencias, pero los estados
+temporales de base usan hora de pared. No se ha acreditado estabilidad horaria del
+host durante toda la carga. Repetir en un destino estable antes de extrapolar.
+
 ## Límites y siguiente trabajo
 
 La máquina de medición es WSL 3.0.3.0/WSL2, 47 GiB de RAM, 12 CPU lógicas y GPU
