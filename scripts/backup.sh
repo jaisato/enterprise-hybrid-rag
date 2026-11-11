@@ -13,6 +13,7 @@ project=$2
 bundle=$3
 recipient=$4
 compose=(docker compose --env-file "$env_file" --project-name "$project" -f "${DEPLOY_COMPOSE_FILE:-compose.production.yaml}")
+source scripts/deploy-compose.sh
 # mkdir is exclusive: cleanup can only remove the directory created by this invocation.
 mkdir -- "$bundle"
 complete=false

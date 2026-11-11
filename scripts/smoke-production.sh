@@ -5,10 +5,22 @@ cd "$(dirname "$0")/.."
 smoke_dir=$(mktemp -d)
 smoke_project="ehr-production-smoke-$$"
 smoke_image="enterprise-hybrid-rag:production-smoke"
-compose=(docker compose --project-name "$smoke_project" --env-file "$smoke_dir/env" -f compose.production.yaml -f compose.edge.yaml -f "$smoke_dir/override.yaml")
+compose=(docker compose --project-name "$smoke_project" --env-file "$smoke_dir/env" -f compose.production.yaml -f compose.edge.yaml)
+wait_seconds=180
+if [[ "${SMOKE_LOCAL_MODEL:-0}" == 1 ]]; then
+    compose+=(-f compose.model.yaml)
+    wait_seconds=1800
+fi
+compose+=(-f "$smoke_dir/override.yaml")
 cleanup() {
+    code=$?
+    trap - EXIT
+    if [[ "$code" != 0 ]]; then
+        "${compose[@]}" logs --no-color --tail 60 || true
+    fi
     "${compose[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true
     rm -rf "$smoke_dir"
+    exit "$code"
 }
 trap cleanup EXIT
 uv run --locked python -m enterprise_hybrid_rag.deployment init --env-file "$smoke_dir/env" \
@@ -26,8 +38,13 @@ services:
       - "127.0.0.1::443"
       - "127.0.0.1::80"
 YAML
+if [[ "${SMOKE_LOCAL_MODEL:-0}" == 1 ]]; then
+    cat >> "$smoke_dir/override.yaml" <<YAML
+  model-init: {image: "$smoke_image", pull_policy: never}
+YAML
+fi
 docker build --tag "$smoke_image" .
-"${compose[@]}" up --wait --wait-timeout 180
+"${compose[@]}" up --wait --wait-timeout "$wait_seconds"
 "${compose[@]}" run --rm --no-deps -T api python -c 'import importlib.util; assert all(importlib.util.find_spec(name) is None for name in ("ragas", "diskcache", "pytest"))'
 "${compose[@]}" cp gateway:/data/caddy/pki/authorities/local/root.crt "$smoke_dir/root.crt"
 https_port=$("${compose[@]}" port gateway 443 | sed 's/.*://')
@@ -58,3 +75,6 @@ else:
 print('Production topology: verified TLS, HTTP redirect, UI, readiness and hidden development docs passed.')
 PY
 "${compose[@]}" run --rm --no-deps -T migrate python - < scripts/smoke-access.py
+if [[ "${SMOKE_LOCAL_MODEL:-0}" == 1 ]]; then
+    "${compose[@]}" run --rm --no-deps -T migrate python - < scripts/smoke-local.py
+fi

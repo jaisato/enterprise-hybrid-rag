@@ -14,6 +14,7 @@ bundle=$(realpath -- "$3")
 identity=$(realpath -- "$4")
 checkpoint=$(realpath -- "$5")
 compose=(docker compose --env-file "$env_file" --project-name "$project" -f "${DEPLOY_COMPOSE_FILE:-compose.production.yaml}")
+source scripts/deploy-compose.sh
 python3 scripts/verify_backup.py "$bundle" "$checkpoint"
 python3 - "$identity" <<'PYCODE'
 import pathlib, sys
