@@ -92,6 +92,8 @@ Cada PR ejecuta CI de backend, navegador, contenedores/TLS, recuperación, rollb
 se evalúa explícitamente y antes de publicar una imagen.
 Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/README.md),
 [generación](evaluation/generation.md) y [carga/coste](evaluation/system.md).
+La [validación con documentos empresariales públicos](docs/enterprise-validation.md)
+conserva el protocolo previo, los fallos de calidad y las mediciones de carga sostenida.
 
 ## Operación
 

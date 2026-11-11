@@ -1,5 +1,7 @@
 # Documentos corporativos públicos y carga sostenida
 
+[Resultados y límites de la medición](../docs/enterprise-validation.md).
+
 El protocolo `enterprise-public-v1` se congeló en `5a64c10` antes de ejecutar inferencia.
 Incluye cuatro PDF oficiales de Telefónica/Repsol (73 páginas) y una rasterización
 controlada de una portada (una página) para probar OCR. Las fuentes, tamaños y SHA-256

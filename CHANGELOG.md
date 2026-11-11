@@ -2,6 +2,10 @@
 
 ## Sin publicar — 2026-11-11
 
+- Protocolo congelado con documentos corporativos públicos, OCR controlado y carga
+  abierta sostenida; informes de calidad, integridad, recursos y rechazo bajo carga.
+  La medición identifica límites pendientes; no declara aceptación empresarial.
+
 - Retirada de Ragas y DiskCache para resolver los avisos opcionales de evaluación;
   juez textual local con métricas propias, salida validada y consumo/errores registrados.
 
