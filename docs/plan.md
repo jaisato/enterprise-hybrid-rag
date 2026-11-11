@@ -91,9 +91,12 @@ restauración y rollback ensayados. La fase 10 entrega documentación/demo y pre
 - [x] Completar comparación HTTP: 37/37 búsquedas c=4 y 8/8 respuestas c=2, sin fuentes ajenas.
 - Revisión y CI son requisitos de integración de esta entrega; se comprobarán antes de fusionarla.
 
-Siguen pendientes la validación con corpus empresarial y carga sostenida, los errores
-de relevancia/abstención fuera del conjunto pequeño. Los dos avisos opcionales se
-resuelven retirando Ragas/DiskCache y usando un juez textual local (11 de noviembre).
+La validación con corpus empresarial público y carga sostenida está ejecutada:
+[informe y límites](enterprise-validation.md). El perfil no supera los objetivos
+previos de calidad y capacidad; corregir recuperación, salidas rechazadas y
+saturación sigue pendiente, con un nuevo conjunto independiente para aceptar mejoras.
+Los dos avisos opcionales están corregidos en GitHub tras retirar Ragas/DiskCache y
+usar un juez textual local (PR #35, 11 de noviembre).
 La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
 externa de backups/anclajes. No se ha contratado ni desplegado infraestructura remota.
 El [perfil de producción con modelo interno](../deploy/internal-model.md) prepara

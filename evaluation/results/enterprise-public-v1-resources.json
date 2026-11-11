@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "run_code_commit": "20658596624147cceab82c8d179f8ecab30c73de",
+  "raw_resource_sha256": "3ebe0feea1bbdec75bc2c0dfbf2d5e47049acbc115753e62e6c5527a1fc953e6",
+  "scope": "Minute samples of evaluation services, excluding shared Ollama; maxima are sampled, not continuous peaks. Values rounded by Docker stats.",
+  "summary": {
+    "indexer": {
+      "samples": 18,
+      "peak_sampled_cpu_percent": 100.5,
+      "peak_sampled_memory_bytes": 860251750
+    },
+    "api": {
+      "samples": 18,
+      "peak_sampled_cpu_percent": 132.5,
+      "peak_sampled_memory_bytes": 1120986464
+    },
+    "db": {
+      "samples": 18,
+      "peak_sampled_cpu_percent": 51.23,
+      "peak_sampled_memory_bytes": 160851558
+    },
+    "worker": {
+      "samples": 18,
+      "peak_sampled_cpu_percent": 35.05,
+      "peak_sampled_memory_bytes": 74543268
+    }
+  },
+  "samples": [
+    {
+      "at": "2026-11-11T20:29:23Z",
+      "service": "api",
+      "cpu_percent": 4.48,
+      "memory_bytes": 81715528
+    },
+    {
+      "at": "2026-11-11T20:29:23Z",
+      "service": "db",
+      "cpu_percent": 10.49,
+      "memory_bytes": 88290099
+    },
+    {
+      "at": "2026-11-11T20:29:23Z",
+      "service": "indexer",
+      "cpu_percent": 0.21,
+      "memory_bytes": 509607936
+    },
+    {
+      "at": "2026-11-11T20:29:23Z",
+      "service": "worker",
+      "cpu_percent": 0.21,
+      "memory_bytes": 62809702
+    },
+    {
+      "at": "2026-11-11T20:30:31Z",
+      "service": "api",
+      "cpu_percent": 107.7,
+      "memory_bytes": 1078036791
+    },
+    {
+      "at": "2026-11-11T20:30:31Z",
+      "service": "db",
+      "cpu_percent": 5.84,
+      "memory_bytes": 100170465
+    },
+    {
+      "at": "2026-11-11T20:30:31Z",
+      "service": "indexer",
+      "cpu_percent": 0.0,
+      "memory_bytes": 724356301
+    },
+    {
+      "at": "2026-11-11T20:30:31Z",
+      "service": "worker",
+      "cpu_percent": 0.29,
+      "memory_bytes": 68472013
+    },
+    {
+      "at": "2026-11-11T20:31:38Z",
+      "service": "api",
+      "cpu_percent": 105.92,
+      "memory_bytes": 1080184275
+    },
+    {
+      "at": "2026-11-11T20:31:38Z",
+      "service": "db",
+      "cpu_percent": 0.13,
+      "memory_bytes": 103609795
+    },
+    {
+      "at": "2026-11-11T20:31:38Z",
+      "service": "indexer",
+      "cpu_percent": 0.25,
+      "memory_bytes": 724356301
+    },
+    {
+      "at": "2026-11-11T20:31:38Z",
+      "service": "worker",
+      "cpu_percent": 0.28,
+      "memory_bytes": 68472013
+    },
+    {
+      "at": "2026-11-11T20:32:46Z",
+      "service": "api",
+      "cpu_percent": 108.21,
+      "memory_bytes": 1080184275
+    },
+    {
+      "at": "2026-11-11T20:32:46Z",
+      "service": "db",
+      "cpu_percent": 0.16,
+      "memory_bytes": 103284736
+    },
+    {
+      "at": "2026-11-11T20:32:46Z",
+      "service": "indexer",
+      "cpu_percent": 0.0,
+      "memory_bytes": 724356301
+    },
+    {
+      "at": "2026-11-11T20:32:46Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 68492984
+    },
+    {
+      "at": "2026-11-11T20:33:54Z",
+      "service": "api",
+      "cpu_percent": 103.3,
+      "memory_bytes": 1081258017
+    },
+    {
+      "at": "2026-11-11T20:33:54Z",
+      "service": "db",
+      "cpu_percent": 8.43,
+      "memory_bytes": 103116964
+    },
+    {
+      "at": "2026-11-11T20:33:54Z",
+      "service": "indexer",
+      "cpu_percent": 0.19,
+      "memory_bytes": 746481254
+    },
+    {
+      "at": "2026-11-11T20:33:54Z",
+      "service": "worker",
+      "cpu_percent": 0.21,
+      "memory_bytes": 69740790
+    },
+    {
+      "at": "2026-11-11T20:35:03Z",
+      "service": "api",
+      "cpu_percent": 108.53,
+      "memory_bytes": 1103806595
+    },
+    {
+      "at": "2026-11-11T20:35:03Z",
+      "service": "db",
+      "cpu_percent": 10.33,
+      "memory_bytes": 159068979
+    },
+    {
+      "at": "2026-11-11T20:35:03Z",
+      "service": "indexer",
+      "cpu_percent": 0.0,
+      "memory_bytes": 789997158
+    },
+    {
+      "at": "2026-11-11T20:35:03Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 73096233
+    },
+    {
+      "at": "2026-11-11T20:36:12Z",
+      "service": "api",
+      "cpu_percent": 114.27,
+      "memory_bytes": 1104880337
+    },
+    {
+      "at": "2026-11-11T20:36:12Z",
+      "service": "db",
+      "cpu_percent": 7.18,
+      "memory_bytes": 160851558
+    },
+    {
+      "at": "2026-11-11T20:36:12Z",
+      "service": "indexer",
+      "cpu_percent": 0.2,
+      "memory_bytes": 789892301
+    },
+    {
+      "at": "2026-11-11T20:36:12Z",
+      "service": "worker",
+      "cpu_percent": 27.26,
+      "memory_bytes": 73096233
+    },
+    {
+      "at": "2026-11-11T20:37:21Z",
+      "service": "api",
+      "cpu_percent": 106.37,
+      "memory_bytes": 1104880337
+    },
+    {
+      "at": "2026-11-11T20:37:21Z",
+      "service": "db",
+      "cpu_percent": 4.42,
+      "memory_bytes": 160327270
+    },
+    {
+      "at": "2026-11-11T20:37:21Z",
+      "service": "indexer",
+      "cpu_percent": 0.32,
+      "memory_bytes": 789787443
+    },
+    {
+      "at": "2026-11-11T20:37:21Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 73096233
+    },
+    {
+      "at": "2026-11-11T20:38:33Z",
+      "service": "api",
+      "cpu_percent": 104.57,
+      "memory_bytes": 1105954079
+    },
+    {
+      "at": "2026-11-11T20:38:33Z",
+      "service": "db",
+      "cpu_percent": 14.76,
+      "memory_bytes": 160222413
+    },
+    {
+      "at": "2026-11-11T20:38:33Z",
+      "service": "indexer",
+      "cpu_percent": 0.23,
+      "memory_bytes": 787900006
+    },
+    {
+      "at": "2026-11-11T20:38:33Z",
+      "service": "worker",
+      "cpu_percent": 0.27,
+      "memory_bytes": 74207724
+    },
+    {
+      "at": "2026-11-11T20:39:42Z",
+      "service": "api",
+      "cpu_percent": 109.69,
+      "memory_bytes": 1107027821
+    },
+    {
+      "at": "2026-11-11T20:39:42Z",
+      "service": "db",
+      "cpu_percent": 3.98,
+      "memory_bytes": 159593267
+    },
+    {
+      "at": "2026-11-11T20:39:42Z",
+      "service": "indexer",
+      "cpu_percent": 0.0,
+      "memory_bytes": 787061146
+    },
+    {
+      "at": "2026-11-11T20:39:42Z",
+      "service": "worker",
+      "cpu_percent": 35.05,
+      "memory_bytes": 74207724
+    },
+    {
+      "at": "2026-11-11T20:40:51Z",
+      "service": "api",
+      "cpu_percent": 108.89,
+      "memory_bytes": 1107027821
+    },
+    {
+      "at": "2026-11-11T20:40:51Z",
+      "service": "db",
+      "cpu_percent": 1.65,
+      "memory_bytes": 159173837
+    },
+    {
+      "at": "2026-11-11T20:40:51Z",
+      "service": "indexer",
+      "cpu_percent": 0.21,
+      "memory_bytes": 787061146
+    },
+    {
+      "at": "2026-11-11T20:40:51Z",
+      "service": "worker",
+      "cpu_percent": 0.23,
+      "memory_bytes": 74260152
+    },
+    {
+      "at": "2026-11-11T20:42:00Z",
+      "service": "api",
+      "cpu_percent": 113.47,
+      "memory_bytes": 1108101562
+    },
+    {
+      "at": "2026-11-11T20:42:00Z",
+      "service": "db",
+      "cpu_percent": 6.01,
+      "memory_bytes": 159383552
+    },
+    {
+      "at": "2026-11-11T20:42:00Z",
+      "service": "indexer",
+      "cpu_percent": 100.5,
+      "memory_bytes": 860251750
+    },
+    {
+      "at": "2026-11-11T20:42:00Z",
+      "service": "worker",
+      "cpu_percent": 0.25,
+      "memory_bytes": 74249667
+    },
+    {
+      "at": "2026-11-11T20:43:09Z",
+      "service": "api",
+      "cpu_percent": 109.37,
+      "memory_bytes": 1113470271
+    },
+    {
+      "at": "2026-11-11T20:43:09Z",
+      "service": "db",
+      "cpu_percent": 5.1,
+      "memory_bytes": 158964122
+    },
+    {
+      "at": "2026-11-11T20:43:09Z",
+      "service": "indexer",
+      "cpu_percent": 0.21,
+      "memory_bytes": 786956288
+    },
+    {
+      "at": "2026-11-11T20:43:09Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 74260152
+    },
+    {
+      "at": "2026-11-11T20:44:18Z",
+      "service": "api",
+      "cpu_percent": 125.04,
+      "memory_bytes": 1108101562
+    },
+    {
+      "at": "2026-11-11T20:44:18Z",
+      "service": "db",
+      "cpu_percent": 0.27,
+      "memory_bytes": 159068979
+    },
+    {
+      "at": "2026-11-11T20:44:18Z",
+      "service": "indexer",
+      "cpu_percent": 92.08,
+      "memory_bytes": 842111386
+    },
+    {
+      "at": "2026-11-11T20:44:18Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 74260152
+    },
+    {
+      "at": "2026-11-11T20:45:27Z",
+      "service": "api",
+      "cpu_percent": 122.0,
+      "memory_bytes": 1113470271
+    },
+    {
+      "at": "2026-11-11T20:45:27Z",
+      "service": "db",
+      "cpu_percent": 51.23,
+      "memory_bytes": 158230118
+    },
+    {
+      "at": "2026-11-11T20:45:27Z",
+      "service": "indexer",
+      "cpu_percent": 0.26,
+      "memory_bytes": 786956288
+    },
+    {
+      "at": "2026-11-11T20:45:27Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 74490839
+    },
+    {
+      "at": "2026-11-11T20:46:35Z",
+      "service": "api",
+      "cpu_percent": 132.5,
+      "memory_bytes": 1109175304
+    },
+    {
+      "at": "2026-11-11T20:46:35Z",
+      "service": "db",
+      "cpu_percent": 4.28,
+      "memory_bytes": 130967142
+    },
+    {
+      "at": "2026-11-11T20:46:35Z",
+      "service": "indexer",
+      "cpu_percent": 0.22,
+      "memory_bytes": 786956288
+    },
+    {
+      "at": "2026-11-11T20:46:35Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 74260152
+    },
+    {
+      "at": "2026-11-11T20:47:44Z",
+      "service": "api",
+      "cpu_percent": 118.75,
+      "memory_bytes": 1120986464
+    },
+    {
+      "at": "2026-11-11T20:47:44Z",
+      "service": "db",
+      "cpu_percent": 7.09,
+      "memory_bytes": 150051226
+    },
+    {
+      "at": "2026-11-11T20:47:44Z",
+      "service": "indexer",
+      "cpu_percent": 0.23,
+      "memory_bytes": 786956288
+    },
+    {
+      "at": "2026-11-11T20:47:44Z",
+      "service": "worker",
+      "cpu_percent": 0.21,
+      "memory_bytes": 74543268
+    },
+    {
+      "at": "2026-11-11T20:48:53Z",
+      "service": "api",
+      "cpu_percent": 112.67,
+      "memory_bytes": 1110249046
+    },
+    {
+      "at": "2026-11-11T20:48:53Z",
+      "service": "db",
+      "cpu_percent": 0.17,
+      "memory_bytes": 150785229
+    },
+    {
+      "at": "2026-11-11T20:48:53Z",
+      "service": "indexer",
+      "cpu_percent": 4.49,
+      "memory_bytes": 796812902
+    },
+    {
+      "at": "2026-11-11T20:48:53Z",
+      "service": "worker",
+      "cpu_percent": 0.0,
+      "memory_bytes": 74260152
+    }
+  ]
+}

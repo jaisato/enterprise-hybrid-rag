@@ -2,6 +2,9 @@
 
 ## Sin publicar — 2026-11-11
 
+- Protocolo congelado con documentos corporativos públicos, OCR controlado y carga
+  abierta sostenida; informes de calidad, integridad, recursos y rechazo bajo carga.
+  La medición identifica límites pendientes; no declara aceptación empresarial.
 - Perfil opcional de producción con Ollama CPU/GPU interno, pesos verificados y
   arranque condicionado al calentamiento; operaciones con selector de perfil y
   ensayo explícito de la topología completa antes de publicar una imagen.
