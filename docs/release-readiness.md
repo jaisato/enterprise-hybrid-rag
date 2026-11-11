@@ -35,4 +35,5 @@ una mejora independiente.
 [Operación](../deploy/README.md): elegir servidor/Coolify, dominio, presupuesto y
 custodio externo; configurar almacenamiento, claves y retención; ensayar recuperación
 remota y definir RPO/RTO/servicio a partir de mediciones. Conservar la referencia a
-[avisos de evaluación](../deploy/dependency-review.md) hasta disponer de una corrección.
+[corrección de los avisos de evaluación](../deploy/dependency-review.md) y comprobar
+que el lock y los entornos siguen libres de los paquetes retirados.

@@ -88,7 +88,8 @@ restauración y rollback ensayados. La fase 10 entrega documentación/demo y pre
 - Revisión y CI son requisitos de integración de esta entrega; se comprobarán antes de fusionarla.
 
 Siguen pendientes la validación con corpus empresarial y carga sostenida, los errores
-de relevancia/abstención fuera del conjunto pequeño y dos avisos opcionales sin parche.
+de relevancia/abstención fuera del conjunto pequeño. Los dos avisos opcionales se
+resuelven retirando Ragas/DiskCache y usando un juez textual local (11 de noviembre).
 La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
 externa de backups/anclajes. No se ha contratado ni desplegado infraestructura remota.
 [Validación y resultados actualizados](local-validation.md); el informe anterior se
