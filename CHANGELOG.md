@@ -7,6 +7,8 @@
   ensayo explícito de la topología completa antes de publicar una imagen.
 - Primera reclamación de ingesta independiente de retrocesos del reloj e
   invalidación atómica de leases agotados; reintentos conservan su calendario.
+- Readiness PostgreSQL por TCP para no adelantar servicios durante la inicialización;
+  regresión con inicialización retardada en CI.
 
 - Retirada de Ragas y DiskCache para resolver los avisos opcionales de evaluación;
   juez textual local con métricas propias, salida validada y consumo/errores registrados.
