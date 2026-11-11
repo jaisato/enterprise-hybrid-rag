@@ -60,7 +60,8 @@ async def test_callback_failures_do_not_expose_details() -> None:
     rows = await run_paced(
         request, seconds=1, rate=1, max_in_flight=1, clock=lambda: clock.now, sleep=clock.sleep
     )
-    assert rows[0].status == 0 and rows[0].outcome == "transport_error"
+    assert rows[0].status == 0 and rows[0].outcome == "callback_error"
+    assert rows[0].error_type == "RuntimeError"
     assert "private" not in rows[0].model_dump_json()
 
 

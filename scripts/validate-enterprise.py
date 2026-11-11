@@ -20,6 +20,7 @@ from sqlalchemy.pool import NullPool
 from enterprise_hybrid_rag.admin import seed_demo
 from enterprise_hybrid_rag.config import MigrationSettings
 from enterprise_hybrid_rag.evaluation.metrics import percentile
+from enterprise_hybrid_rag.evaluation.provenance import reference_error
 from enterprise_hybrid_rag.evaluation.sustained import run_paced
 from enterprise_hybrid_rag.evaluation.system import RequestResult, summarize_requests
 from enterprise_hybrid_rag.local_models import ALIAS, MODEL, MODEL_DIGEST
@@ -106,23 +107,16 @@ async def validate(report):
         return query
 
     def check_hits(case, hits):
+        allowed = {
+            identifier: doc["versions"]
+            for identifier, doc in logical.items()
+            if doc["tenant"] == case["tenant"]
+            and (doc["required_role"] == "viewer" or case["actor"] in {"admin", "outsider"})
+        }
         for hit in hits:
-            doc = logical.get(hit.get("document_id"))
-            chunk = chunks.get(hit.get("chunk_id"))
-            allowed = (
-                doc is not None
-                and doc["tenant"] == case["tenant"]
-                and (doc["required_role"] == "viewer" or case["actor"] in {"admin", "outsider"})
-            )
-            if not allowed or chunk is None:
-                report["violations"].append({"case": case["id"], "type": "unauthorized_source"})
-                continue
-            if hit["version"] != doc["versions"] or hit["version_id"] != chunk["version_id"]:
-                report["violations"].append({"case": case["id"], "type": "obsolete_source"})
-            if hit["locator"] != chunk["locator"]:
-                report["violations"].append({"case": case["id"], "type": "wrong_locator"})
-            if "quote" in hit and hit["quote"] not in chunk["content"]:
-                report["violations"].append({"case": case["id"], "type": "unverified_quote"})
+            error = reference_error(hit, allowed, chunks)
+            if error:
+                report["violations"].append({"case": case["id"], "type": error})
 
     def citations(answer):
         return [citation for claim in answer.get("claims", []) for citation in claim["citations"]]
@@ -192,7 +186,9 @@ async def validate(report):
                     break
                 offset += 50
             assert document_chunks, "PDF yielded no chunks"
-            chunks.update({chunk["id"]: chunk for chunk in document_chunks})
+            chunks.update(
+                {chunk["id"]: chunk | {"document_id": ids[name]} for chunk in document_chunks}
+            )
             logical[ids[name]] = doc
             for _ in range(240):
                 result = await client.post(
@@ -231,6 +227,12 @@ async def validate(report):
             )
             hits = search.json().get("results", []) if search.status_code == 200 else []
             check_hits(case, hits)
+            expected_page_retrieved = any(
+                logical[hit["document_id"]]["id"] in case["expected_documents"]
+                and hit["locator"].get("page") in case["expected_pages"]
+                for hit in hits
+                if hit["document_id"] in logical
+            )
             started = perf_counter()
             response = await client.post(
                 base(case["tenant"]) + "/answers", headers=headers(case["actor"]), json=body(case)
@@ -258,6 +260,16 @@ async def validate(report):
                 "case_id": case["id"],
                 "answerable": case["answerable"],
                 "search_status": search.status_code,
+                "expected_page_retrieved": expected_page_retrieved,
+                "retrieved_sources": [
+                    {
+                        "document": logical[h["document_id"]]["id"],
+                        "locator": h["locator"],
+                        "rerank_score": h["rerank_score"],
+                    }
+                    for h in hits
+                    if h["document_id"] in logical
+                ],
                 "status": response.status_code,
                 "answer_status": answer.get("status"),
                 "reason": answer.get("reason"),
@@ -283,7 +295,7 @@ async def validate(report):
                 "usage": answer.get("usage"),
             }
             report["quality"].append(record)
-            answers.append({"case_id": case["id"], "response": answer})
+            answers.append({"case_id": case["id"], "response": answer, "retrieved_hits": hits})
             print("quality", case["id"], record["answer_status"], record["passed"], flush=True)
         save_private("/reports/answers.private.json", answers)
 

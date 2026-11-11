@@ -6,6 +6,7 @@ from collections.abc import Awaitable, Callable
 from time import perf_counter
 from typing import Literal
 
+import httpx2
 from pydantic import Field
 
 from enterprise_hybrid_rag.evaluation.system import RequestResult
@@ -15,7 +16,10 @@ class LoadSample(RequestResult):
     sequence: int
     scheduled_ms: float
     schedule_delay_ms: float = Field(ge=0)
-    outcome: Literal["http", "transport_error", "client_capacity", "scheduler_late"]
+    outcome: Literal[
+        "http", "transport_error", "client_capacity", "scheduler_late", "callback_error"
+    ]
+    error_type: str | None = None
 
 
 async def run_paced(
@@ -38,17 +42,23 @@ async def run_paced(
 
     async def invoke(index: int, scheduled: float, delay: float) -> None:
         began = clock()
-        outcome: Literal["http", "transport_error"]
+        outcome: Literal["http", "transport_error", "callback_error"]
+        error_type = None
         try:
             async with asyncio.timeout(request_deadline_seconds):
                 result = await request(index)
             outcome = "http" if result.status else "transport_error"
-        except Exception:
+        except Exception as error:
             # The caller owns any sanitized diagnostics; never persist exception text.
             result = RequestResult(
                 status=0, latency_ms=(clock() - began) * 1000, case_id=f"request-{index}"
             )
-            outcome = "transport_error"
+            outcome = (
+                "transport_error"
+                if isinstance(error, (httpx2.HTTPError, TimeoutError))
+                else "callback_error"
+            )
+            error_type = type(error).__name__
         samples.append(
             LoadSample(
                 **result.model_dump(),
@@ -56,6 +66,7 @@ async def run_paced(
                 scheduled_ms=scheduled,
                 schedule_delay_ms=delay,
                 outcome=outcome,
+                error_type=error_type,
             )
         )
 
