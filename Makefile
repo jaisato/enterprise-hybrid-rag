@@ -103,3 +103,7 @@ local-status:
 	bash scripts/local-stack.sh status
 local-logs:
 	bash scripts/local-stack.sh logs
+
+.PHONY: eval-enterprise
+eval-enterprise:
+	bash scripts/validate-enterprise.sh

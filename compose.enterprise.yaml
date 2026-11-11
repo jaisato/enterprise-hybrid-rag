@@ -1,0 +1,121 @@
+# Disposable evaluation services. Only inference is shared with the local Ollama.
+x-app: &app
+  image: ${VALIDATION_IMAGE:?}
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "2"}
+
+services:
+  benchmark-api:
+    <<: *app
+    mem_limit: 1536m
+    cpus: 2.0
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+asyncpg://rag_app:${RAG_APP_PASSWORD:?}@benchmark-db:5432/rag_validation
+      LLM_BASE_URL: http://ollama:11434/api
+      LLM_API_STYLE: ollama
+      LLM_MODEL: ehr-local:v1
+      LLM_TIMEOUT_SECONDS: "60"
+      LLM_MAX_OUTPUT_TOKENS: "1024"
+      LLM_MAX_CONCURRENCY: "2"
+      LLM_REASONING_EFFORT: none
+      LLM_TEMPERATURE: "0.7"
+      LLM_SEED: "20261110"
+      ANSWER_MODE: extractive
+      ANSWER_MIN_RERANK_SCORE: "-3"
+    networks: [default, model]
+    depends_on:
+      benchmark-migrate: {condition: service_completed_successfully}
+
+  benchmark-worker:
+    <<: *app
+    command: [rag-worker]
+    mem_limit: 768m
+    cpus: 1.0
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?}@benchmark-db:5432/rag_validation
+    healthcheck:
+      test: [CMD, rag-worker, --healthcheck]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    depends_on:
+      benchmark-migrate: {condition: service_completed_successfully}
+
+  benchmark-indexer:
+    <<: *app
+    command: [rag-index]
+    mem_limit: 1g
+    cpus: 1.0
+    environment:
+      WORKER_DATABASE_URL: postgresql+asyncpg://rag_worker:${RAG_WORKER_PASSWORD:?}@benchmark-db:5432/rag_validation
+    healthcheck:
+      test: [CMD, rag-index, --healthcheck]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    depends_on:
+      benchmark-migrate: {condition: service_completed_successfully}
+
+  benchmark-migrate:
+    <<: *app
+    command: [rag-migrate, upgrade, head]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://rag_migrator:${RAG_MIGRATOR_PASSWORD:?}@benchmark-db:5432/rag_validation
+    healthcheck: {disable: true}
+    depends_on:
+      benchmark-db: {condition: service_healthy}
+
+  benchmark-db:
+    image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    mem_limit: 1536m
+    cpus: 2.0
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag_validation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      RAG_APP_PASSWORD: ${RAG_APP_PASSWORD:?}
+      RAG_MIGRATOR_PASSWORD: ${RAG_MIGRATOR_PASSWORD:?}
+      RAG_WORKER_PASSWORD: ${RAG_WORKER_PASSWORD:?}
+    volumes:
+      - validation-postgres:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+      - ./docker/postgres/roles.sh:/docker-entrypoint-initdb.d/010-roles.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U rag -d rag_validation']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  benchmark-runner:
+    <<: *app
+    profiles: [tools]
+    user: ${VALIDATION_UID:?}:${VALIDATION_GID:?}
+    command: [python, /validate.py]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://rag_migrator:${RAG_MIGRATOR_PASSWORD:?}@benchmark-db:5432/rag_validation
+      VALIDATION_CODE_COMMIT: ${VALIDATION_CODE_COMMIT:?}
+      VALIDATION_IMAGE_ID: ${VALIDATION_IMAGE_ID:?}
+      VALIDATION_PROFILE: ${VALIDATION_PROFILE:-full}
+    volumes:
+      - ./scripts/validate-enterprise.py:/validate.py:ro
+      - ./evaluation/datasets/enterprise-public-v1/manifest.json:/manifest.json:ro
+      - ./data/enterprise-public/documents:/corpus:ro
+      - ${VALIDATION_OUTPUT_DIRECTORY:?}:/reports
+    healthcheck: {disable: true}
+    networks: [default, model]
+
+networks:
+  default: {internal: true}
+  model:
+    external: true
+    name: ${VALIDATION_MODEL_NETWORK:-enterprise-hybrid-rag-local_default}
+volumes:
+  validation-postgres: {}
