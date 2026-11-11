@@ -79,6 +79,8 @@ restauración y rollback ensayados. La fase 10 entrega documentación/demo y pre
 
 ## Corrección local posterior a rc.1
 
+- [x] Reproducir tareas inicialmente futuras por retroceso horario y endurecer
+  reclamación/agotamiento de leases; [diagnóstico y alcance](clock-ingestion.md).
 - [x] Reproducir los rechazos del reranker y los límites de generación del baseline.
 - [x] Integrar Ollama en Docker con pesos verificados y plantilla explícita en CPU/GPU.
 - [x] Ejecutar el recorrido completo en WSL 3.0.3.0/WSL2, incluyendo OCR y generación real.
