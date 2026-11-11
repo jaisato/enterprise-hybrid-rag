@@ -41,7 +41,13 @@ errores, tokens conocidos/desconocidos y latencia por llamada. Un error del juez
 convierte en cero ni desaparece del informe. El transporte solo acepta el origen local
 seleccionado, no sigue redirecciones ni usa proxies del entorno, limita tamaño y tiempo
 a 60 s, con temperatura 0, semilla 20261111 y 128 tokens de salida. Solo acepta JSON
-con un score numérico finito entre 0 y 1; no abre imágenes, URLs o cachés del corpus.
+con un score numérico finito entre 0 y 1; el proveedor recibe también ese JSON Schema.
+No abre imágenes, URLs o cachés del corpus.
+
+La primera ejecución real con JSON genérico añadió campos no permitidos; se conserva
+como fallo de contrato. El esquema se aplica en el transporte siguiendo la
+[documentación de Ollama](https://docs.ollama.com/capabilities/structured-outputs),
+sin relajar la validación de respuestas ni los límites existentes.
 
 El modelo sigue siendo falible, especialmente si juez y generador comparten pesos.
 Esto no sustituye la revisión humana ni acredita calidad empresarial por sí solo.

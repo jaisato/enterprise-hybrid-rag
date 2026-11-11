@@ -34,6 +34,47 @@ def response(**message: Any) -> dict[str, Any]:
     }
 
 
+@pytest.mark.parametrize("api_style", ["ollama", "openai"])
+async def test_explicit_schema_preserves_bounded_transport(api_style: str) -> None:
+    schema = {
+        "type": "object",
+        "properties": {"score": {"type": "number"}},
+        "required": ["score"],
+        "additionalProperties": False,
+    }
+    seen = []
+
+    def handle(request):
+        seen.append(json.loads(request.content))
+        body = (
+            response(content='{"score":1}')
+            if api_style == "openai"
+            else {
+                "message": {"role": "assistant", "content": '{"score":1}'},
+                "done": True,
+                "done_reason": "stop",
+            }
+        )
+        return httpx.Response(200, json=body)
+
+    model = ChatGenerator(
+        config(llm_api_style=api_style),
+        response_schema=schema,
+        transport=httpx.MockTransport(handle),
+    )
+    try:
+        assert (await model.complete("Score", "evidence")).text == '{"score":1}'
+    finally:
+        await model.close()
+    if api_style == "ollama":
+        assert seen[0]["format"] == schema
+    else:
+        assert seen[0]["response_format"]["json_schema"]["schema"] == schema
+        assert seen[0]["response_format"]["json_schema"]["strict"] is True
+    with pytest.raises(ValueError, match="JSON mode"):
+        ChatGenerator(config(llm_json_mode=False), response_schema=schema)
+
+
 @pytest.mark.parametrize("legacy", [True, False])
 async def test_request_contract_and_lifecycle(legacy: bool) -> None:
     seen = []
