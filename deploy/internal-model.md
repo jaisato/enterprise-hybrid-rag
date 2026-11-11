@@ -87,3 +87,9 @@ los recursos de este ensayo.
 El workflow manual `Local model evaluation` ejecuta este ensayo junto al stack
 local CPU. `Publish tested image` exige ambos y la CI del commit exacto. Las PR
 ordinarias mantienen su smoke determinista sin descargar un LLM.
+
+Ensayo local del 11 de noviembre de 2026 sobre `9942c8b`: correcto con CPU y volumen
+de pesos nuevo, incluyendo TLS verificado, OCR, publicación de versiones, cuatro
+búsquedas concurrentes, generación real, cita vigente, SSE con fuente OCR y permisos.
+Se eliminaron sus recursos aislados al terminar. Esto no acredita un despliegue
+remoto; la calidad y capacidad empresarial deben evaluarse por separado.
