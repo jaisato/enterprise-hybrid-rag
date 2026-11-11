@@ -1,0 +1,68 @@
+# Optional complete production stack with an internal pinned CPU model.
+# Use with compose.production.yaml and (for a standalone VPS) compose.edge.yaml.
+services:
+  api:
+    environment:
+      LLM_BASE_URL: http://ollama:11434/api
+      LLM_API_STYLE: ollama
+      LLM_MODEL: ehr-local:v1
+      LLM_API_KEY: ""
+      LLM_TIMEOUT_SECONDS: "60"
+      LLM_TOKEN_PARAMETER: max_tokens
+      LLM_REASONING_EFFORT: none
+      LLM_TEMPERATURE: "0.7"
+      LLM_SEED: "20261110"
+      ANSWER_MODE: extractive
+      ANSWER_MIN_RERANK_SCORE: "-3"
+    depends_on:
+      model-init: {condition: service_completed_successfully}
+
+  ollama:
+    image: ollama/ollama:0.32.6@sha256:b88c73ace3e115f8ec53dc8761ae1c0aabfa675406e3681786b98757ce050f42
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    mem_limit: 8g
+    cpus: ${OLLAMA_CPUS:-2}
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_GO_TEMPLATE: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_MAX_QUEUE: "8"
+      OLLAMA_KEEP_ALIVE: "-1"
+    volumes: [production-models:/root/.ollama]
+    networks: [backend, model-download]
+    healthcheck:
+      test: [CMD, ollama, list]
+      interval: 5s
+      timeout: 5s
+      start_period: 10s
+      retries: 24
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+  model-init:
+    image: ${APP_IMAGE:?Set an immutable GHCR image digest}
+    entrypoint: [python, -m, enterprise_hybrid_rag.local_models]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    networks: [backend]
+    healthcheck: {disable: true}
+    depends_on:
+      ollama: {condition: service_healthy}
+
+networks:
+  model-download: {}
+volumes:
+  production-models: {}

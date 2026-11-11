@@ -2,6 +2,10 @@
 
 ## Sin publicar — 2026-11-11
 
+- Perfil opcional de producción con Ollama CPU/GPU interno, pesos verificados y
+  arranque condicionado al calentamiento; operaciones con selector de perfil y
+  ensayo explícito de la topología completa antes de publicar una imagen.
+
 - Retirada de Ragas y DiskCache para resolver los avisos opcionales de evaluación;
   juez textual local con métricas propias, salida validada y consumo/errores registrados.
 

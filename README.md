@@ -97,6 +97,8 @@ Las evaluaciones con modelos reales son explícitas: [recuperación](evaluation/
 
 [Despliegue Compose/Coolify](deploy/README.md), [copias y recuperación](deploy/recovery.md),
 [actualización y rollback](deploy/releases.md), [revisión de dependencias](deploy/dependency-review.md).
+El [perfil con modelo interno](deploy/internal-model.md) incluye Ollama CPU/GPU sin
+publicar su puerto y permite ejecutar el stack completo también con la topología de producción.
 La publicación GHCR exige CI correcta para el commit exacto y evaluación explícita.
 Ragas y DiskCache se han retirado de todos los grupos para resolver los dos avisos de
 evaluación. El juez textual local no necesita dependencias opcionales; las métricas

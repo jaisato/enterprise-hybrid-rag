@@ -13,6 +13,7 @@ candidate=$3
 bundle=$(realpath -- "$4")
 checkpoint=$(realpath -- "$5")
 compose=(docker compose --env-file "$env_file" --project-name "$project" -f "${DEPLOY_COMPOSE_FILE:-compose.production.yaml}")
+source scripts/deploy-compose.sh
 exec 9> "$env_file.release.lock"
 flock -n 9 || { echo 'Another release holds this environment lock.' >&2; exit 1; }
 if [[ "${EHR_RELEASE_DRILL:-0}" == 1 ]]; then

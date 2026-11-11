@@ -92,5 +92,7 @@ de relevancia/abstención fuera del conjunto pequeño. Los dos avisos opcionales
 resuelven retirando Ragas/DiskCache y usando un juez textual local (11 de noviembre).
 La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
 externa de backups/anclajes. No se ha contratado ni desplegado infraestructura remota.
+El [perfil de producción con modelo interno](../deploy/internal-model.md) prepara
+el stack completo CPU/GPU y su ensayo explícito, separado de la puesta en servicio.
 [Validación y resultados actualizados](local-validation.md); el informe anterior se
 conserva como baseline histórico.

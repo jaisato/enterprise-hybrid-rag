@@ -189,7 +189,7 @@ async def exercise() -> None:
             assert status == expected
             if status == 200:
                 assert isinstance(answer, dict) and answer["reason"] == "no_evidence"
-        print("answers: permission-scoped abstention without a configured LLM passed")
+        print("answers: permission-scoped abstention passed")
         stream = urllib.request.Request(
             base + "/answers/stream",
             data=json.dumps(
