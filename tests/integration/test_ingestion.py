@@ -263,12 +263,20 @@ async def test_crash_recovery_fences_old_workers_and_bounds_attempts(
         async with worker_engine.begin() as connection:
             await connection.execute(
                 text(
-                    "UPDATE rag.ingestion_jobs SET lease_expires_at=now()-interval '1 second' "
+                    "UPDATE rag.ingestion_jobs SET lease_expires_at='-infinity' "
                     "WHERE version_id=:id"
                 ),
                 {"id": job.version_id},
             )
     assert await worker.claim(worker_engine) is None
+    async with worker_engine.connect() as connection:
+        assert await connection.scalar(
+            text(
+                "SELECT lease_token IS NULL AND lease_expires_at IS NULL "
+                "FROM rag.ingestion_jobs WHERE version_id=:id"
+            ),
+            {"id": jobs[-1].version_id},
+        )
     for job in jobs:
         assert not await worker.publish(worker_engine, job, extract(job.source, job.media_type))
         assert not await worker.fail(worker_engine, job, "parser_failed")
@@ -292,7 +300,7 @@ async def test_transient_retry_backoff_and_final_failure(
         assert await worker.claim(worker_engine) is None
         async with worker_engine.begin() as connection:
             await connection.execute(
-                text("UPDATE rag.ingestion_jobs SET available_at=now() WHERE version_id=:id"),
+                text("UPDATE rag.ingestion_jobs SET available_at='-infinity' WHERE version_id=:id"),
                 {"id": job.version_id},
             )
     assert await worker.claim(worker_engine) is None
@@ -301,6 +309,35 @@ async def test_transient_retry_backoff_and_final_failure(
         headers=authorization(auth_data, "editor"),
     ).json()
     assert result["status"] == "failed" and result["attempts"] == 3
+
+
+async def test_clock_rewind_does_not_delay_first_attempt_or_bypass_retry_schedule(
+    client: TestClient,
+    auth_data: dict[str, Any],
+    worker_engine: AsyncEngine,
+) -> None:
+    info = upload(client, auth_data).json()
+    async with worker_engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE rag.ingestion_jobs SET available_at='infinity' WHERE version_id=:id"),
+            {"id": info["id"]},
+        )
+    first = await worker.claim(worker_engine)
+    assert first is not None and str(first.version_id) == info["id"] and first.attempts == 1
+    assert await worker.fail(worker_engine, first, "parser_timeout")
+    async with worker_engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE rag.ingestion_jobs SET available_at='infinity' WHERE version_id=:id"),
+            {"id": first.version_id},
+        )
+    assert await worker.claim(worker_engine) is None
+    async with worker_engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE rag.ingestion_jobs SET available_at='-infinity' WHERE version_id=:id"),
+            {"id": first.version_id},
+        )
+    retry = await worker.claim(worker_engine)
+    assert retry is not None and retry.version_id == first.version_id and retry.attempts == 2
 
 
 async def test_concurrent_workers_never_claim_the_same_lease(
