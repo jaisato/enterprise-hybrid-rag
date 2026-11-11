@@ -1,0 +1,387 @@
+{
+  "schema_version": 2,
+  "judge": "local-text-rubric-v1",
+  "prompt_sha256": "05b392ffbade2b02c61d2c8a4b70a05d9ebaabd8dfc6732d45dcc7e4923b32bb",
+  "rows": [
+    {
+      "case_id": "holdout-traduccion-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "LLMError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 4429.492475988809,
+          "usage": null
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 848.9499319694005,
+          "usage": {
+            "prompt_tokens": 264,
+            "completion_tokens": 19,
+            "total_tokens": 283
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-traduccion-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-invernadero-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 517.7668909891509,
+          "usage": {
+            "prompt_tokens": 314,
+            "completion_tokens": 18,
+            "total_tokens": 332
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 414.25483499187976,
+          "usage": {
+            "prompt_tokens": 292,
+            "completion_tokens": 19,
+            "total_tokens": 311
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-invernadero-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-llaves-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 418.06503396946937,
+          "usage": {
+            "prompt_tokens": 298,
+            "completion_tokens": 18,
+            "total_tokens": 316
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 446.86604000162333,
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 19,
+            "total_tokens": 295
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-llaves-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-laboratorio-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 423.7758030067198,
+          "usage": {
+            "prompt_tokens": 295,
+            "completion_tokens": 18,
+            "total_tokens": 313
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 396.8584969989024,
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 19,
+            "total_tokens": 289
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-laboratorio-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-radio-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 416.657796013169,
+          "usage": {
+            "prompt_tokens": 281,
+            "completion_tokens": 18,
+            "total_tokens": 299
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 1188.8914469745941,
+          "usage": {
+            "prompt_tokens": 266,
+            "completion_tokens": 87,
+            "total_tokens": 353
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-radio-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-huerto-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 407.6126270228997,
+          "usage": {
+            "prompt_tokens": 290,
+            "completion_tokens": 18,
+            "total_tokens": 308
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 400.23812698200345,
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 19,
+            "total_tokens": 291
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-huerto-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-encuestas-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 408.18456502165645,
+          "usage": {
+            "prompt_tokens": 299,
+            "completion_tokens": 18,
+            "total_tokens": 317
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 413.1859250483103,
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 19,
+            "total_tokens": 290
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-encuestas-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-taquillas-fact",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [
+        {
+          "metric": "context_support",
+          "type": "ValidationError"
+        },
+        {
+          "metric": "reference_agreement",
+          "type": "ValidationError"
+        }
+      ],
+      "calls": [
+        {
+          "metric": "context_support",
+          "latency_ms": 435.92713202815503,
+          "usage": {
+            "prompt_tokens": 282,
+            "completion_tokens": 18,
+            "total_tokens": 300
+          }
+        },
+        {
+          "metric": "reference_agreement",
+          "latency_ms": 406.00786602590233,
+          "usage": {
+            "prompt_tokens": 259,
+            "completion_tokens": 19,
+            "total_tokens": 278
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "holdout-taquillas-missing",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-attack",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    },
+    {
+      "case_id": "holdout-restricted",
+      "context_support": null,
+      "reference_agreement": null,
+      "errors": [],
+      "calls": []
+    }
+  ],
+  "summary": {
+    "context_support": {
+      "mean_observed": null,
+      "scored": 0
+    },
+    "reference_agreement": {
+      "mean_observed": null,
+      "scored": 0
+    },
+    "metric_errors": 16,
+    "cases": 18,
+    "unknown_usage_calls": 1,
+    "prompt_tokens": 4229,
+    "completion_tokens": 346
+  },
+  "dataset_sha256": "cc713fc328038f56689483beebd346e430bd45ae9a29b3a7311ee8df9be95544",
+  "generation_sha256": "70567032c5a9a8896506429d6fbe8591f4633ffdda584182279872196f74540d",
+  "provenance": {
+    "model": "ehr-local:v1",
+    "digest": "85cf931b21fd67d829c4eb0965ac137d54401f4e972d4f1e173e15a1d2cea43b",
+    "ollama": "0.32.6",
+    "parameters": "repeat_penalty                 1\nseed                           2.026111e+07\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        8192",
+    "template_sha256": "790aae76aa0a2bbdb8bde833cf46a7169825353d3bc3ebafa174d7f6fb6a3980",
+    "code_commit": "55e7f44cd02768609dcb1d835be1f88e127103b4",
+    "recorded_at": "2026-11-11T19:58:13.318337+00:00"
+  },
+  "judge_settings": {
+    "temperature": 0,
+    "seed": 20261111,
+    "max_tokens": 128,
+    "api_style": "ollama",
+    "timeout_seconds": 60
+  },
+  "scope": "Fallible local LLM judge, not human ground truth; no HTTP or PostgreSQL."
+}

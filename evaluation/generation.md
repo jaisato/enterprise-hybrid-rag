@@ -52,6 +52,14 @@ sin relajar la validación de respuestas ni los límites existentes.
 El modelo sigue siendo falible, especialmente si juez y generador comparten pesos.
 Esto no sustituye la revisión humana ni acredita calidad empresarial por sí solo.
 
+Comprobación real del reemplazo, 11 de noviembre, código `1dbc872`: sobre las 18 filas
+del informe v2 ya conocido (ocho respuestas), el juez produjo las 16 valoraciones
+esperadas sin errores ni consumo desconocido. Apoyo medio 1,000 sobre ocho respuestas;
+acuerdo con referencia 0,875 sobre ocho. Se consumieron 5506 tokens de entrada y 162
+de salida. No es una nueva medición ciega ni un resultado Ragas.
+[Informe completo](results/v2-local-text-judge.json) y
+[fallo inicial del contrato](results/v2-local-text-judge-initial.json), con sus commits.
+
 ## Baseline histórico de la candidata rc.1
 
 Los comandos y resultados siguientes corresponden al commit de la candidata
