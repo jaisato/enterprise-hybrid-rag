@@ -47,14 +47,7 @@ class BrowserGenerator:
             text=json.dumps(
                 {
                     "abstain": False,
-                    "claims": [
-                        {
-                            "text": "El documento indica veinte días de vacaciones.",
-                            "citations": [
-                                {"source_id": source["source_id"], "quote": source["text"]}
-                            ],
-                        }
-                    ],
+                    "sources": [source["source_id"]],
                 }
             ),
         )

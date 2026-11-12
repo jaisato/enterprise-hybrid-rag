@@ -14,6 +14,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from enterprise_hybrid_rag.access import router as access_router
 from enterprise_hybrid_rag.answer_streaming import router as streaming_router
+from enterprise_hybrid_rag.answers import answer_schema
 from enterprise_hybrid_rag.answers_api import router as answers_router
 from enterprise_hybrid_rag.config import Settings
 from enterprise_hybrid_rag.database import Database, DatabaseProbe
@@ -56,7 +57,14 @@ def create_app(
         app.state.database = pool
         app.state.embedder = embedder if embedder is not None else LocalEmbedder()
         app.state.reranker = reranker if reranker is not None else LocalReranker()
-        llm = generator if generator is not None else ChatGenerator(config)
+        llm = (
+            generator
+            if generator is not None
+            else ChatGenerator(
+                config,
+                response_schema=answer_schema(config.answer_mode) if config.llm_json_mode else None,
+            )
+        )
         app.state.generator = llm
         app.state.llm_model = config.llm_model
         app.state.answer_min_rerank_score = config.answer_min_rerank_score

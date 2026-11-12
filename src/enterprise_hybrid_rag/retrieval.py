@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 
 from enterprise_hybrid_rag.embeddings import Embedder, vector_literal
 from enterprise_hybrid_rag.ingestion_models import Locator
-from enterprise_hybrid_rag.ranking import bm25, ranked, rrf
+from enterprise_hybrid_rag.ranking import bm25, focused_query, lexical_anchor, ranked, rrf
 from enterprise_hybrid_rag.reranking import (
     MAX_RERANK_CANDIDATES,
     Reranker,
@@ -125,7 +125,9 @@ async def search(
     if any(row["term_counts"] is None for row in rows):
         raise IndexNotReady
     ids = [str(row["chunk_id"]) for row in rows]
-    lexical = bm25(request.query, [row["term_counts"] for row in rows])
+    corpus_terms = [row["term_counts"] for row in rows]
+    ranking_query = focused_query(request.query, corpus_terms) if request.rerank else request.query
+    lexical = bm25(ranking_query, corpus_terms)
     dense = [float(row["dense_score"]) for row in rows] if vector else []
     lexical_order = (
         ranked(lexical, ids, positive=True)[: request.candidate_limit]
@@ -149,12 +151,16 @@ async def search(
             raise RerankError("Reranker unavailable")
         selected = selected[: request.rerank_candidates]
         values = await asyncio.to_thread(
-            reranker.score, request.query, [rows[index]["content"] for index in selected]
+            reranker.score, ranking_query, [rows[index]["content"] for index in selected]
         )
         validate_scores(values, len(selected))
         rerank_scores = dict(zip(selected, values, strict=True))
         selected.sort(key=lambda index: (-rerank_scores[index], ids[index]))
-    selected = selected[: request.top_k]
+    selected = (
+        lexical_anchor(selected, lexical_order, request.top_k)
+        if request.rerank and request.mode == "hybrid"
+        else selected[: request.top_k]
+    )
     return SearchResponse(
         mode=request.mode,
         model_id=embedder.model_id,

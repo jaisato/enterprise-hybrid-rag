@@ -78,6 +78,17 @@ class ChunkBuilder:
             if len(self.chunks) >= MAX_CHUNKS:
                 raise ExtractionError("document_limit")
             end = min(start + CHUNK_SIZE, len(content))
+            if end < len(content):
+                # Prefer complete sentences near the size limit; never truncate a
+                # word merely because a fixed character window ended there.
+                window = content[start + CHUNK_SIZE // 2 : end]
+                boundaries = list(re.finditer(r"[.!?](?:\s+|$)", window))
+                if boundaries:
+                    end = start + CHUNK_SIZE // 2 + boundaries[-1].end()
+                else:
+                    spaces = list(re.finditer(r"\s+", window))
+                    if spaces:
+                        end = start + CHUNK_SIZE // 2 + spaces[-1].end()
             self.chunks.append(
                 ExtractedChunk(
                     ordinal=len(self.chunks),
@@ -89,6 +100,10 @@ class ChunkBuilder:
             if end == len(content):
                 break
             start = end - CHUNK_OVERLAP
+            # Align the overlapping start without expanding the supported chunk size.
+            boundary = re.search(r"\s+", content[start : min(start + 50, end)])
+            if boundary:
+                start += boundary.end()
 
     def table(self, rows: list[list[str]], locator: Locator) -> None:
         if not rows:
@@ -190,7 +205,9 @@ def extract_pdf(data: bytes, builder: ChunkBuilder) -> None:
         for page_number, page in enumerate(document.pages, 1):
             # Retain native text when present. Image pages with only a tiny text header use OCR
             # once for the whole page, avoiding duplicate native/OCR content.
-            native = page.extract_text() or ""
+            # Preserve PDF content-stream reading order. Sorting every glyph by its
+            # page coordinates interleaves independent columns in corporate reports.
+            native = page.extract_text(use_text_flow=True) or ""
             if page.images and len(normalize(native)) < 40:
                 builder.reserve_ocr()
                 with pdfium.PdfDocument(data) as rendered:
@@ -214,7 +231,16 @@ def extract_pdf(data: bytes, builder: ChunkBuilder) -> None:
                 )
                 page.close()
                 continue
-            tables = page.find_tables()
+            # A bordered paragraph is often detected as a one-column table with
+            # one row per wrapped line. Keep it as prose so conditions and their
+            # subjects are not split into unrelated JSON cells.
+            tables = [
+                table
+                for table in page.find_tables()
+                if any(
+                    sum(bool(cell and cell.strip()) for cell in row) >= 2 for row in table.extract()
+                )
+            ]
             boxes = [table.bbox for table in tables]
 
             def outside_tables(
@@ -227,7 +253,10 @@ def extract_pdf(data: bytes, builder: ChunkBuilder) -> None:
                 )
 
             body = page.filter(outside_tables) if boxes else page
-            builder.add(body.extract_text() or "", Locator(format="pdf", page=page_number))
+            builder.add(
+                body.extract_text(use_text_flow=True) or "",
+                Locator(format="pdf", page=page_number),
+            )
             for number, table in enumerate(tables, 1):
                 rows = [[cell or "" for cell in row] for row in table.extract()]
                 builder.table(

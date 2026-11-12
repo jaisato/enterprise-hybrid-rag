@@ -109,7 +109,7 @@ async def test_generation_retains_failures_and_private_usage() -> None:
     generator.complete.side_effect = [
         LLMError("provider error"),
         Completion(text="broken output", model="local", usage=usage),
-        *[Completion(text='{"abstain":true,"claims":[]}', model="local", usage=usage)] * 14,
+        *[Completion(text='{"abstain":true,"sources":[]}', model="local", usage=usage)] * 14,
     ]
     report = await evaluation.generate(bench, "dev", generator, {"model": "test"})
     assert len(report.rows) == 16 and report.summary["errors"] == 1
@@ -134,17 +134,7 @@ async def test_judge_counts_abstentions_and_records_nan_and_errors() -> None:
         text=json.dumps(
             {
                 "abstain": False,
-                "claims": [
-                    {
-                        "text": hit.content,
-                        "citations": [
-                            {
-                                "source_id": "S1",
-                                "quote": hit.content,
-                            }
-                        ],
-                    }
-                ],
+                "sources": ["S1"],
             }
         ),
     )

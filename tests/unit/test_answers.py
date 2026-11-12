@@ -45,7 +45,9 @@ def draft(evidence: list[SearchHit]) -> dict[str, Any]:
 
 async def test_sources_and_quotes_are_server_resolved(evidence: list[SearchHit]) -> None:
     model = AsyncMock()
-    model.complete.return_value = Completion(text=json.dumps(draft(evidence)), model="fake")
+    model.complete.return_value = Completion(
+        text=json.dumps({"abstain": False, "sources": ["S1"]}), model="fake"
+    )
     answer = await generate_answer("¿Cuántos días?", evidence, model, uuid4())
     assert answer.status == "answered" and answer.answer.endswith("[1]")
     citation = answer.claims[0].citations[0]
@@ -66,9 +68,7 @@ async def test_extractive_output_preserves_negation_and_discards_unsupported_cla
     evidence,
 ) -> None:
     evidence[0].content = "No se permite aprobar un pago sin autorización previa."
-    output = draft(evidence)
-    output["claims"][0]["text"] = "Puedes aprobar pagos sin autorización y hasta 900 euros."
-    output["claims"][0]["citations"][0]["quote"] = "aprobar un pago"
+    output = {"abstain": False, "sources": ["S1"]}
     model = AsyncMock()
     model.complete.return_value = Completion(text=json.dumps(output), model="fake")
     response = await generate_answer("¿Puedo aprobar un pago?", evidence, model, uuid4())
@@ -85,8 +85,7 @@ async def test_abstractive_paraphrasing_requires_explicit_mode(evidence) -> None
 
 
 async def test_request_local_labels_cannot_reference_an_unsupplied_source(evidence) -> None:
-    output = draft(evidence)
-    output["claims"][0]["citations"][0]["source_id"] = "S2"
+    output = {"abstain": False, "sources": ["S2"]}
     model = AsyncMock()
     model.complete.return_value = Completion(text=json.dumps(output), model="fake")
     response = await generate_answer("q", evidence, model, uuid4())
@@ -146,7 +145,7 @@ async def test_fail_closed_output_validation(evidence: list[SearchHit], variant:
     model.complete.return_value = Completion(
         text="{invalid" if variant == "invalid_json" else json.dumps(output), model="fake"
     )
-    result = await generate_answer("q", evidence, model, uuid4())
+    result = await generate_answer("q", evidence, model, uuid4(), mode="abstractive")
     assert result.status == "abstained" and not result.claims and result.model is None
     assert "private" not in result.answer and "invented" not in result.answer
 
@@ -164,3 +163,89 @@ async def test_fail_closed_output_validation(evidence: list[SearchHit], variant:
 def test_answer_request_bounds(body: dict[str, Any]) -> None:
     with pytest.raises(ValidationError):
         AnswerRequest.model_validate(body)
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"abstain": False, "sources": []},
+        {"abstain": True, "sources": ["S1"]},
+        {"abstain": False, "sources": ["S1", "S1"]},
+        {"abstain": False, "sources": ["S9"]},
+        {"abstain": False, "sources": ["S2"]},
+        {"abstain": False, "sources": ["S1"], "text": "invented"},
+        {"abstain": False, "sources": ["S1"], "quote": "invented"},
+        {"abstain": False, "sources": ["S1", "S2", "S3", "S4", "S5"]},
+        {"abstain": "false", "sources": ["S1"]},
+        {"abstain": False, "claims": []},
+    ],
+)
+async def test_extractive_selection_rejects_inconsistent_or_invented_content(evidence, payload):
+    model = AsyncMock()
+    model.complete.return_value = Completion(text=json.dumps(payload), model="fake")
+    result = await generate_answer("q", evidence, model, uuid4())
+    assert result.reason == "unverified_output" and not result.claims
+
+
+async def test_selection_preserves_whitespace_conditions_and_multiple_sources(evidence):
+    evidence[0].content = "No se permite el acceso\n sin autorización previa."
+    second = evidence[0].model_copy(
+        update={"chunk_id": uuid4(), "content": "La autorización caduca."}
+    )
+    evidence.append(second)
+    model = AsyncMock()
+    model.complete.return_value = Completion(
+        text='{"abstain":false,"sources":["S2","S1"]}', model="fake"
+    )
+    result = await generate_answer("q", evidence, model, uuid4())
+    assert [c.text for c in result.claims] == [second.content, evidence[0].content]
+    assert [c.citations[0].source_id for c in result.claims] == [
+        second.chunk_id,
+        evidence[0].chunk_id,
+    ]
+    model.complete.return_value = Completion(text='{"abstain":true,"sources":[]}', model="fake")
+    assert (await generate_answer("q", evidence, model, uuid4())).reason == "model_abstained"
+
+
+async def test_extractive_answer_retains_overlapping_list_continuation(evidence):
+    source = evidence[0]
+    text = "The required principles are communication, abstention and independence. " * 9
+    source.content = text[:200]
+    source.locator.start, source.locator.end = 0, 200
+    continuation = source.model_copy(deep=True)
+    continuation.chunk_id = uuid4()
+    continuation.content = text[150:350]
+    continuation.locator.start, continuation.locator.end = 150, 350
+    different_page = continuation.model_copy(deep=True)
+    different_page.locator.page = 4
+    different_version = continuation.model_copy(deep=True)
+    different_version.version_id = uuid4()
+    corrupted = continuation.model_copy(deep=True)
+    corrupted.content = "x" * 200
+    model = AsyncMock()
+    model.complete.return_value = Completion(
+        text='{"abstain":false,"sources":["S1"]}', model="fake"
+    )
+    answer = await generate_answer(
+        "Which principles?",
+        [source, different_page, different_version, corrupted, continuation],
+        model,
+        uuid4(),
+    )
+    assert [c.text for c in answer.claims] == [source.content, continuation.content]
+    assert answer.claims[1].citations[0].source_id == continuation.chunk_id
+
+
+def test_continuation_expansion_is_bounded_and_requires_matching_offsets(evidence):
+    from enterprise_hybrid_rag.answers import with_continuations
+
+    sources = {}
+    text = "meaningful shared context and conditions " * 40
+    for index in range(7):
+        hit = evidence[0].model_copy(deep=True)
+        hit.locator.start, hit.locator.end = 100 * index, 100 * index + 150
+        hit.content = text[hit.locator.start : hit.locator.end]
+        sources[f"S{index + 1}"] = hit
+    assert with_continuations(["S1"], sources) == ["S1", "S2", "S3", "S4"]
+    sources["S2"].locator.end += 1
+    assert with_continuations(["S1"], sources) == ["S1"]

@@ -140,3 +140,53 @@ def test_indexer_heartbeat_and_cli_errors(
     assert "secret" not in capsys.readouterr().err
     monkeypatch.setattr(indexer, "WorkerSettings", MagicMock(side_effect=KeyboardInterrupt))
     indexer.main()
+
+
+def test_bm25_matches_spanish_inflections_without_changing_stored_counts():
+    original = [{"no": 1, "conservara": 1, "datos": 1}, {"politica": 3, "datos": 1}]
+    assert (
+        bm25("¿Qué límite para conservar datos?", original)[0]
+        > bm25("conservar datos", original)[1]
+    )
+    assert original == [{"no": 1, "conservara": 1, "datos": 1}, {"politica": 3, "datos": 1}]
+    assert bm25("el que de", original) == [0, 0]
+
+
+def test_lexical_anchor_preserves_best_semantic_results_and_stays_in_candidate_scope():
+    from enterprise_hybrid_rag.ranking import lexical_anchor
+
+    assert lexical_anchor([1, 2, 3, 4, 5], [5, 9], 3) == [1, 2, 5]
+    assert lexical_anchor([1, 2, 3], [9], 3) == [1, 2, 3]
+    assert lexical_anchor([1, 2, 3], [3], 1) == [1]
+    assert lexical_anchor([1, 2, 3], [1], 3) == [1, 2, 3]
+    assert lexical_anchor([], [1], 3) == []
+
+
+def test_query_focus_uses_only_authorized_term_statistics_and_retains_negation():
+    from enterprise_hybrid_rag.ranking import focused_query
+
+    query = "¿Qué dice el manual corporativo sobre no compartir contraseñas?"
+    common = [term_counts("manual corporativo reglas generales") for _ in range(80)]
+    corpus = common + [term_counts("no compartir contraseñas externas")]
+    assert focused_query(query, corpus) == "no compartir contraseñas"
+    assert focused_query(query, common) == query
+    assert focused_query("holiday allowance", corpus) == "holiday allowance"
+    assert (
+        focused_query("What is the annual vacation allowance?", corpus)
+        == "What is the annual vacation allowance?"
+    )
+
+
+def test_stemming_cannot_erase_exact_lexical_distinctions():
+    corpus = [term_counts("partidos políticos donaciones"), term_counts("política de privacidad")]
+    assert bm25("políticos", corpus)[0] > bm25("políticos", corpus)[1]
+
+
+def test_focused_query_ignores_unicode_letters_that_normalize_to_no_tokens():
+    from enterprise_hybrid_rag.ranking import focused_query, term_counts
+
+    corpus = [term_counts("retention payment policy")]
+    assert (
+        focused_query("what is the retention payment policy ͺ", corpus)
+        == "retention payment policy"
+    )
