@@ -17,6 +17,7 @@ import httpx2
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
+import enterprise_hybrid_rag
 from enterprise_hybrid_rag.admin import seed_demo
 from enterprise_hybrid_rag.config import MigrationSettings
 from enterprise_hybrid_rag.evaluation.metrics import percentile
@@ -44,6 +45,16 @@ def save_private(path, value):
         output.write("\n")
 
 
+def application_source_sha256():
+    directory = Path(enterprise_hybrid_rag.__file__).parent
+    digest = hashlib.sha256()
+    for path in sorted(directory.rglob("*.py")):
+        digest.update(path.relative_to(directory).as_posix().encode())
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 async def validate(report):
     raw = await asyncio.to_thread(Path("/manifest.json").read_bytes)
     manifest = json.loads(raw)
@@ -63,6 +74,7 @@ async def validate(report):
         assert set(case.get("document_filter", [])) <= documents.keys()
     report.update(
         schema_version=2,
+        application_source_sha256=await asyncio.to_thread(application_source_sha256),
         rerank_candidates=DEFAULT_RERANK_CANDIDATES,
         reranker_model=RERANK_MODEL_ID,
         rerank_cache_entries=int(os.environ.get("RERANK_CACHE_ENTRIES", "2048")),
