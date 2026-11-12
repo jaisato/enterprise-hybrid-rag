@@ -190,3 +190,42 @@ def test_focused_query_ignores_unicode_letters_that_normalize_to_no_tokens():
         focused_query("what is the retention payment policy ͺ", corpus)
         == "retention payment policy"
     )
+
+
+@pytest.mark.parametrize(
+    "query,expected",
+    [
+        (
+            "¿Quién autoriza las conexiones según el manual de redes?",
+            "¿Quién autoriza las conexiones?",
+        ),
+        (
+            "¿Qué norma sustenta el sistema ZXQ mencionado en Guía 2024?",
+            "¿Qué norma sustenta el sistema ZXQ?",
+        ),
+        (
+            "Which standard governs network access according to the annual report?",
+            "Which standard governs network access?",
+        ),
+    ],
+)
+def test_focused_query_preserves_question_before_short_source_attribution(query, expected):
+    from enterprise_hybrid_rag.ranking import focused_query
+
+    assert focused_query(query, []) == expected
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Según el manual, ¿quién autoriza las conexiones?",
+        "¿Quién autoriza las conexiones según una norma no verificada?",
+        "¿Quién autoriza las conexiones según el manual? ¿Quién las revisa?",
+        "¿Quién autoriza las conexiones según un texto que añade muchas condiciones distintas "
+        "y pregunta además por otros requisitos concretos?",
+    ],
+)
+def test_focused_query_does_not_cut_leading_negated_or_compound_attributions(query):
+    from enterprise_hybrid_rag.ranking import focused_query
+
+    assert focused_query(query, []) == query
