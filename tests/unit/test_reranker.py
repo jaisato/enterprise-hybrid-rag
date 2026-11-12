@@ -35,9 +35,11 @@ def test_pair_scoring_preserves_logits_and_bounds_batches(
 ) -> None:
     model, tokenizer, session = fake_model(monkeypatch, tmp_path)
     assert model.score("query", []) == []
-    assert model.score("pregunta", ["pasaje"] * 5) == [-2.0] * 5
-    assert tokenizer.encode_batch.call_args_list[0].args[0] == [("pregunta", "pasaje")] * 4
-    assert tokenizer.encode_batch.call_args_list[1].args[0] == [("pregunta", "pasaje")]
+    passages = [f"pasaje {index}" for index in range(5)]
+    assert model.score("pregunta", passages) == [-2.0] * 5
+    assert tokenizer.encode_batch.call_count == 5
+    assert tokenizer.encode_batch.call_args_list[0].args[0] == [("pregunta", "pasaje 0")]
+    assert tokenizer.encode_batch.call_args_list[1].args[0] == [("pregunta", "pasaje 1")]
     assert model.score("next", ["text"]) == [-2.0]
     tokenizer.enable_truncation.assert_called_once_with(max_length=512, strategy="longest_first")
     assert session.run.call_args.args[0] == ["logits"]
@@ -74,6 +76,41 @@ def test_overlapping_queries_wait_with_serial_native_inference(monkeypatch, tmp_
         results = list(pool.map(lambda _: model.score("query", ["passage"]), range(4)))
     assert results == [[1.0]] * 4
     assert maximum == 1
+    assert session.run.call_count == 1
+
+
+def test_cached_scores_follow_content_and_query_without_caching_results(monkeypatch, tmp_path):
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    session.run.side_effect = [[np.array([[value]])] for value in (1.0, 2.0, 3.0, 4.0)]
+    assert model.score("q", ["a", "b", "a"]) == [1.0, 2.0, 1.0]
+    assert model.score("q", ["b", "a"]) == [2.0, 1.0]
+    with model._lock:
+        assert model.score("q", ["a"]) == [1.0]
+    assert model.score("q", ["changed"]) == [3.0]
+    assert model.score("another query", ["a"]) == [4.0]
+    assert session.run.call_count == 4
+    assert all(isinstance(part, bytes) and len(part) == 32 for key in model._cache for part in key)
+
+
+def test_cache_expires_evicts_and_does_not_publish_failed_native_work(monkeypatch, tmp_path):
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    monkeypatch.setattr(reranking, "CACHE_SIZE", 2)
+    assert model.score("q", ["a", "b"]) == [-2.0, -2.0]
+    assert model.score("q", ["a"]) == [-2.0]  # a is most recently used
+    model.score("q", ["c"])
+    assert len(model._cache) == 2
+    model.score("q", ["b"])
+    assert session.run.call_count == 4
+    for key, (score, _) in model._cache.items():
+        model._cache[key] = (score, -1)
+    model.score("q", ["b"])
+    assert session.run.call_count == 5
+    session.run.side_effect = [[np.array([[1.0]])], [np.array([[float("nan")]])]]
+    with pytest.raises(RerankError):
+        model.score("q", ["d", "e"])
+    assert len(model._cache) == 2
+    session.run.side_effect = [[np.array([[9.0]])], [np.array([[8.0]])]]
+    assert model.score("q", ["d", "e"]) == [9.0, 8.0]
 
 
 def test_queue_deadline_does_not_start_native_work_and_releases_admission(

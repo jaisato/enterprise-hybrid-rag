@@ -1,14 +1,17 @@
 from typing import Any
 from unittest.mock import MagicMock
+from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from enterprise_hybrid_rag import indexer
 from enterprise_hybrid_rag.reranking import RerankError
 from tests.integration.test_retrieval import publish, query
 from tests.search_factory import FakeEmbedder
+from tests.unit.test_reranker import fake_model
 
 pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("worker_engine")]
 
@@ -66,3 +69,36 @@ async def test_rerank_failures_do_not_silently_return_original_order(
     assert query(client, auth_data, rerank=True).status_code == 503
     client.app.state.reranker = None
     assert query(client, auth_data, rerank=True).status_code == 503
+
+
+async def test_score_cache_cannot_reuse_revoked_or_obsolete_sources(
+    client, auth_data, worker_engine: AsyncEngine, owner: AsyncConnection, monkeypatch, tmp_path
+) -> None:
+    embedder = FakeEmbedder()
+    client.app.state.embedder = embedder
+    reranker, _, native = fake_model(monkeypatch, tmp_path)
+    client.app.state.reranker = reranker
+    first = await publish(client, auth_data, worker_engine, "vacaciones vigentes")
+    await indexer.run_once(worker_engine, embedder)
+    assert query(client, auth_data, rerank=True).status_code == 200
+    assert query(client, auth_data, rerank=True).status_code == 200
+    assert native.run.call_count == 1
+    # Equal bytes can reuse computation, but citations must identify the new version.
+    await publish(
+        client, auth_data, worker_engine, "vacaciones vigentes", document=first["document_id"]
+    )
+    await indexer.run_once(worker_engine, embedder)
+    hits = query(client, auth_data, rerank=True).json()["results"]
+    assert len(hits) == 1 and hits[0]["version"] == 2
+    assert native.run.call_count == 1
+    await publish(client, auth_data, worker_engine, "vacaciones restringidas", role="admin")
+    await indexer.run_once(worker_engine, embedder)
+    assert len(query(client, auth_data, "admin", rerank=True).json()["results"]) == 2
+    assert len(query(client, auth_data, rerank=True).json()["results"]) == 1
+    await owner.execute(
+        text("DELETE FROM private.memberships WHERE user_id=:user"),
+        {"user": UUID(auth_data["accounts"]["viewer"]["user_id"])},
+    )
+    await owner.commit()
+    assert query(client, auth_data, rerank=True).status_code == 403
+    assert query(client, auth_data, "outsider", rerank=True).status_code == 403
