@@ -20,7 +20,7 @@ from enterprise_hybrid_rag.evaluation.dataset import (
     load_dataset,
 )
 from enterprise_hybrid_rag.evaluation.metrics import percentile, retrieval_metrics, summarize
-from enterprise_hybrid_rag.ranking import bm25, ranked, rrf, term_counts
+from enterprise_hybrid_rag.ranking import bm25, lexical_anchor, ranked, rrf, term_counts
 from enterprise_hybrid_rag.reranking import DEFAULT_RERANK_CANDIDATES, LocalReranker, Reranker
 
 Mode = Literal["dense", "bm25", "hybrid", "hybrid_reranked"]
@@ -60,6 +60,7 @@ class Benchmark:
                 )
             )
             order.sort(key=lambda i: (-scores[i], ids[i]))
+            order = lexical_anchor(order, lexical_order, k)
         return [(docs[i], float(scores[i])) for i in order[:k]]
 
 
