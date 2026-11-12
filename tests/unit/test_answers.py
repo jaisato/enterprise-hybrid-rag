@@ -205,3 +205,47 @@ async def test_selection_preserves_whitespace_conditions_and_multiple_sources(ev
     ]
     model.complete.return_value = Completion(text='{"abstain":true,"sources":[]}', model="fake")
     assert (await generate_answer("q", evidence, model, uuid4())).reason == "model_abstained"
+
+
+async def test_extractive_answer_retains_overlapping_list_continuation(evidence):
+    source = evidence[0]
+    text = "The required principles are communication, abstention and independence. " * 9
+    source.content = text[:200]
+    source.locator.start, source.locator.end = 0, 200
+    continuation = source.model_copy(deep=True)
+    continuation.chunk_id = uuid4()
+    continuation.content = text[150:350]
+    continuation.locator.start, continuation.locator.end = 150, 350
+    different_page = continuation.model_copy(deep=True)
+    different_page.locator.page = 4
+    different_version = continuation.model_copy(deep=True)
+    different_version.version_id = uuid4()
+    corrupted = continuation.model_copy(deep=True)
+    corrupted.content = "x" * 200
+    model = AsyncMock()
+    model.complete.return_value = Completion(
+        text='{"abstain":false,"sources":["S1"]}', model="fake"
+    )
+    answer = await generate_answer(
+        "Which principles?",
+        [source, different_page, different_version, corrupted, continuation],
+        model,
+        uuid4(),
+    )
+    assert [c.text for c in answer.claims] == [source.content, continuation.content]
+    assert answer.claims[1].citations[0].source_id == continuation.chunk_id
+
+
+def test_continuation_expansion_is_bounded_and_requires_matching_offsets(evidence):
+    from enterprise_hybrid_rag.answers import with_continuations
+
+    sources = {}
+    text = "meaningful shared context and conditions " * 40
+    for index in range(7):
+        hit = evidence[0].model_copy(deep=True)
+        hit.locator.start, hit.locator.end = 100 * index, 100 * index + 150
+        hit.content = text[hit.locator.start : hit.locator.end]
+        sources[f"S{index + 1}"] = hit
+    assert with_continuations(["S1"], sources) == ["S1", "S2", "S3", "S4"]
+    sources["S2"].locator.end += 1
+    assert with_continuations(["S1"], sources) == ["S1"]
