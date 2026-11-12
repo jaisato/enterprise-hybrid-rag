@@ -1,7 +1,10 @@
-# Validación empresarial y carga — 11 de noviembre de 2026
+# Baseline empresarial y carga — 11 de noviembre de 2026
+
+Estado posterior: [correcciones y aceptación del 12 de noviembre](enterprise-corrections.md).
+Este documento conserva el resultado histórico anterior.
 
 La medición con documentos empresariales públicos **no acepta todavía la calidad
-del perfil actual**: 4/13 respuestas contestables cumplen hecho y página de cita
+del perfil medido entonces**: 4/13 respuestas contestables cumplen hecho y página de cita
 (30,77 %, frente al objetivo previo del 80 %). Los cinco controles negativos se
 abstienen. Es una evaluación del perfil, no un fallo de ejecución de la batería.
 
@@ -119,3 +122,34 @@ Antes de aceptar uso empresarial, corregir recuperación/extracción y las salid
 rechazadas usando un conjunto de desarrollo, congelar un corpus independiente y
 repetir calidad y capacidad en el servidor definitivo. Estas medidas no acreditan
 TLS/WAN, disponibilidad prolongada, RPO/RTO ni capacidad de una máquina remota.
+
+
+## Correction acceptance protocol (frozen before execution)
+
+`VALIDATION_PROFILE=full make eval-enterprise` retains the original 13-minute
+arrival schedule, thresholds and admission/usage limits. Quality cases warm its
+representative query pool; this is explicitly a repeated-query load result.
+`VALIDATION_PROFILE=cold make eval-enterprise` disables score caching and applies
+`evaluation/protocols/cold-capacity-v1.json`: five minutes at 0.8 searches and 0.2
+answers per second, 16 in flight per endpoint, no retries, at most 1% errors, p95 search 10 s and
+answers 30 s. Native model inference executes on every request. These finite
+workloads do not establish a universal SLA.
+
+`VALIDATION_DATASET=enterprise-independent-v1 VALIDATION_PROFILE=quality make eval-enterprise`
+uses a separately frozen 20-page 2017 corporate report with eight positive and
+five negative cases. Questions and expected pages were committed before inference.
+It is a document-level holdout from the same organization, not an independent
+organization or private enterprise acceptance. Public-v1 is now a development
+regression corpus; preserve intermediate failed runs. The original question,
+permission, version, citation and quality checks remain active in every profile.
+Reports record the code/image/manifest/protocol hashes, reranker identifier,
+candidate count and cache capacity, including failed requests.
+
+
+The first reserved report (`enterprise-independent-v1`) scored 5/8 positives and
+5/5 negatives on its first run. Once used to debug source-attribution ranking, it
+became a regression set. Its failure is retained and must not be replaced by a
+later passing result. A fresh `enterprise-supplier-v1` freezes a bilingual 33-page
+supplier manual, eight positive and five negative cases, before application
+inference. It is a new document, still from an organization already represented.
+Select it with `VALIDATION_DATASET=enterprise-supplier-v1 VALIDATION_PROFILE=quality`.

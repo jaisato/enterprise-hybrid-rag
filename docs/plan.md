@@ -91,10 +91,9 @@ restauración y rollback ensayados. La fase 10 entrega documentación/demo y pre
 - [x] Completar comparación HTTP: 37/37 búsquedas c=4 y 8/8 respuestas c=2, sin fuentes ajenas.
 - Revisión y CI son requisitos de integración de esta entrega; se comprobarán antes de fusionarla.
 
-La validación con corpus empresarial público y carga sostenida está ejecutada:
-[informe y límites](enterprise-validation.md). El perfil no supera los objetivos
-previos de calidad y capacidad; corregir recuperación, salidas rechazadas y
-saturación sigue pendiente, con un nuevo conjunto independiente para aceptar mejoras.
+La [validación corregida](enterprise-corrections.md) supera los objetivos locales
+fijados: regresiones públicas, nuevo manual de proveedores y cargas con/sin caché.
+El [baseline fallido](enterprise-validation.md) y los intentos intermedios se conservan.
 Los dos avisos opcionales están corregidos en GitHub tras retirar Ragas/DiskCache y
 usar un juez textual local (PR #35, 11 de noviembre).
 La puesta en servicio remota requiere servidor/Coolify, dominio, presupuesto y custodia
@@ -110,6 +109,7 @@ conserva como baseline histórico.
   inferencia por pares estable respecto al orden/padding de candidatos.
 - [x] Corregir el contrato extractivo con selección de fuentes y JSON Schema;
   conservar orden del flujo PDF y cortar fragmentos por frases/palabras.
-  Pendiente acreditar la mejora de recuperación/calidad con ejecución real.
-- [ ] Congelar documentos/preguntas independientes y repetir aceptación y carga.
-- [ ] Revisar/fusionar las correcciones y publicar la imagen comprobada.
+  Mejora acreditada con regresiones y documento nuevo, conservando los fallos previos.
+- [x] Congelar documentos/preguntas independientes y repetir aceptación y carga.
+- Integración: correcciones funcionales revisadas y fusionadas; informes y protocolos
+  en PR #43. La publicación exige CI del commit exacto y evaluación CPU real.

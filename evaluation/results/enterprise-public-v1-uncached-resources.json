@@ -1,0 +1,334 @@
+{
+  "scope": "Minute samples, not continuous peaks; excludes shared Ollama and other host processes.",
+  "records": [
+    {
+      "sampled_at": "2026-11-12T17:43:59Z"
+    },
+    {
+      "BlockIO": "401kB / 0B",
+      "CPUPerc": "3.70%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "5.39%",
+      "MemUsage": "82.75MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "2.19MB / 2.2MB",
+      "PIDs": "15"
+    },
+    {
+      "BlockIO": "11.2MB / 54.9MB",
+      "CPUPerc": "3.67%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "3.31%",
+      "MemUsage": "50.83MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "81.5kB / 40.1kB",
+      "PIDs": "9"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.30%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "47.72%",
+      "MemUsage": "488.6MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "6.52kB / 6.91kB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "7.80%",
+      "MemUsage": "59.91MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "7.12kB / 7.93kB",
+      "PIDs": "2"
+    },
+    {
+      "sampled_at": "2026-11-12T17:45:05Z"
+    },
+    {
+      "BlockIO": "451kB / 0B",
+      "CPUPerc": "36.84%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "61.59%",
+      "MemUsage": "946.1MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "11.7MB / 5.64MB",
+      "PIDs": "16"
+    },
+    {
+      "BlockIO": "11.4MB / 85.7MB",
+      "CPUPerc": "4.72%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.17%",
+      "MemUsage": "79.45MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "8.08MB / 12MB",
+      "PIDs": "10"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "67.07%",
+      "MemUsage": "686.8MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "298kB / 2.63MB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "16.4kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "8.43%",
+      "MemUsage": "64.73MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.43MB / 344kB",
+      "PIDs": "2"
+    },
+    {
+      "sampled_at": "2026-11-12T17:46:10Z"
+    },
+    {
+      "BlockIO": "451kB / 0B",
+      "CPUPerc": "192.58%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "62.06%",
+      "MemUsage": "953.2MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "24.8MB / 7.07MB",
+      "PIDs": "21"
+    },
+    {
+      "BlockIO": "11.4MB / 87.8MB",
+      "CPUPerc": "1.80%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.74%",
+      "MemUsage": "88.15MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "9.02MB / 25MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "67.07%",
+      "MemUsage": "686.8MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "317kB / 2.65MB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "16.4kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "8.43%",
+      "MemUsage": "64.73MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.45MB / 372kB",
+      "PIDs": "2"
+    },
+    {
+      "sampled_at": "2026-11-12T17:47:16Z"
+    },
+    {
+      "BlockIO": "451kB / 0B",
+      "CPUPerc": "3.10%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "62.05%",
+      "MemUsage": "953.1MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "37.3MB / 8.41MB",
+      "PIDs": "17"
+    },
+    {
+      "BlockIO": "11.4MB / 89.1MB",
+      "CPUPerc": "3.80%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.75%",
+      "MemUsage": "88.39MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "9.87MB / 37.6MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "24.33%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "67.08%",
+      "MemUsage": "686.9MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "336kB / 2.68MB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "20.5kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "8.43%",
+      "MemUsage": "64.74MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.47MB / 401kB",
+      "PIDs": "2"
+    },
+    {
+      "sampled_at": "2026-11-12T17:48:22Z"
+    },
+    {
+      "BlockIO": "455kB / 0B",
+      "CPUPerc": "111.56%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "62.11%",
+      "MemUsage": "953.9MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "50.5MB / 9.76MB",
+      "PIDs": "21"
+    },
+    {
+      "BlockIO": "11.4MB / 90.3MB",
+      "CPUPerc": "5.81%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.80%",
+      "MemUsage": "89.05MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "10.7MB / 50.3MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "0B / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "67.08%",
+      "MemUsage": "686.9MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "355kB / 2.7MB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "20.5kB / 0B",
+      "CPUPerc": "0.18%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "8.43%",
+      "MemUsage": "64.74MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.49MB / 430kB",
+      "PIDs": "2"
+    },
+    {
+      "sampled_at": "2026-11-12T17:49:30Z"
+    },
+    {
+      "BlockIO": "471kB / 0B",
+      "CPUPerc": "177.05%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "62.17%",
+      "MemUsage": "954.9MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "63.2MB / 11.1MB",
+      "PIDs": "21"
+    },
+    {
+      "BlockIO": "11.4MB / 93.3MB",
+      "CPUPerc": "2.40%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.80%",
+      "MemUsage": "89.07MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "11.6MB / 63.5MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "4.1kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "67.08%",
+      "MemUsage": "686.9MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "374kB / 2.73MB",
+      "PIDs": "14"
+    },
+    {
+      "BlockIO": "20.5kB / 0B",
+      "CPUPerc": "52.79%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "13.88%",
+      "MemUsage": "106.6MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.51MB / 457kB",
+      "PIDs": "3"
+    },
+    {
+      "sampled_at": "2026-11-12T17:50:38Z"
+    },
+    {
+      "BlockIO": "471kB / 0B",
+      "CPUPerc": "153.78%",
+      "Container": "7a475d814fdd8093c491bb7f6dcf5387617f97f9280284dc604a372aaa66975a",
+      "ID": "7a475d814fdd",
+      "MemPerc": "62.07%",
+      "MemUsage": "953.4MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-api-1",
+      "NetIO": "75.4MB / 12.4MB",
+      "PIDs": "17"
+    },
+    {
+      "BlockIO": "11.4MB / 99.8MB",
+      "CPUPerc": "4.69%",
+      "Container": "b27a037459aa1a7b12c215072e1b9b565653ef5bab636c2ea92f3a7bc390c380",
+      "ID": "b27a037459aa",
+      "MemPerc": "5.78%",
+      "MemUsage": "88.78MiB / 1.5GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-db-1",
+      "NetIO": "12.4MB / 75.7MB",
+      "PIDs": "11"
+    },
+    {
+      "BlockIO": "4.1kB / 0B",
+      "CPUPerc": "38.74%",
+      "Container": "afe3a911abfc3c5eb1fd5dec4bc904f1477c1db285b1563fcfe452d51917799f",
+      "ID": "afe3a911abfc",
+      "MemPerc": "69.61%",
+      "MemUsage": "712.8MiB / 1GiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-indexer-1",
+      "NetIO": "393kB / 2.76MB",
+      "PIDs": "15"
+    },
+    {
+      "BlockIO": "20.5kB / 0B",
+      "CPUPerc": "0.00%",
+      "Container": "8e7a96a740130536f3ab2b2953b75c89481ba7c8e537d5a92ae6017629c31dcf",
+      "ID": "8e7a96a74013",
+      "MemPerc": "8.43%",
+      "MemUsage": "64.74MiB / 768MiB",
+      "Name": "ehr-validation-1794505386-3519865-benchmark-worker-1",
+      "NetIO": "4.54MB / 486kB",
+      "PIDs": "2"
+    }
+  ]
+}
