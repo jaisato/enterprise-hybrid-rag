@@ -8,7 +8,7 @@ La búsqueda admite `rerank: true` para ordenar de nuevo los candidatos mediante
   "mode": "hybrid",
   "candidate_limit": 100,
   "rerank": true,
-  "rerank_candidates": 50,
+  "rerank_candidates": 20,
   "top_k": 10
 }
 ```
@@ -29,7 +29,8 @@ proceden de la consulta SQL actual. Fallos y puntuaciones no finitas no se almac
 Peticiones idénticas concurrentes comparten el cálculo tras una segunda consulta a la
 caché dentro del bloqueo; las ya resueltas no esperan detrás de una inferencia distinta.
 
-Una instancia ejecuta una inferencia nativa cada vez y admite hasta ocho trabajos
+Una instancia calcula un trabajo cada vez, con hasta dos pares nativos concurrentes
+y un hilo ONNX por par, y admite hasta ocho trabajos
 (incluido el activo). Los demás esperan con un presupuesto total de 15 segundos que
 incluye cola, carga y cálculo. Se rechaza la novena petición, y una espera vencida no
 inicia inferencia. Un temporizador interrumpe ONNX al agotar el presupuesto restante.
@@ -62,3 +63,17 @@ la selección de evidencias; se conservará el resultado anterior.
 `make check`: 453 pruebas correctas, dos opt-in omitidas y cobertura superior al 95 %.
 Las regresiones cubren expiración, LRU, orden, contenido cambiado, errores, concurrencia,
 revocación, aislamiento y citas de una versión nueva con el mismo contenido.
+
+El valor inicial de `rerank_candidates` pasa de 50 a 20; el límite configurable
+explícito de búsqueda sigue siendo 100. La búsqueda densa/BM25 mantiene 100 candidatos
+por modalidad. El evaluador y la API usan la misma ventana inicial. La reducción se
+aceptará solo si conserva los objetivos de calidad del corpus de desarrollo; no se
+cambian preguntas, referencias, umbrales de evidencia, cuotas ni plazos.
+
+La ejecución de dos pares independientes usa una única sesión ONNX conforme a su
+[contrato oficial de concurrencia](https://onnxruntime.ai/docs/reference/high-level-design.html).
+La tokenización permanece secuencial. El pool se cierra y espera todas las tareas
+antes de liberar admisión, incluso si una falla; cada ejecución nativa conserva su
+temporizador y el mismo presupuesto total de 15 segundos. Los logits no cambian por
+el paralelismo porque no hay padding entre pares. Se mide separadamente una carga
+con consultas nuevas para no atribuir a la caché capacidad de inferencia en frío.
