@@ -83,3 +83,7 @@ that require native inference on every request. The default remains 2048 entries
 configuration is bounded at 8192. This does not change authorization, quotas,
 queue admission or the inference deadline. Do not describe a repeated-query
 measurement with the default cache as uncached throughput.
+
+When `rerank_candidates` is omitted, the default grows to `top_k` for requests
+above 20 results and is capped by `candidate_limit`. Explicit candidate counts
+retain strict validation. Existing requests for up to 50 results remain supported.
