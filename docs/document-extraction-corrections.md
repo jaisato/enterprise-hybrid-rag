@@ -80,3 +80,8 @@ Se aclara al selector que debe reconocer expresiones equivalentes y obligaciones
 explícitas, conservando la prohibición de inferir datos ausentes. Esta calibración
 usa exclusivamente el caso de desarrollo; el documento adicional permanece sin
 inferir hasta terminarla. No se altera la validación literal de fuentes/citas.
+
+La primera aclaración genérica mantuvo 7/8 en desarrollo y se conserva como intento
+intermedio. Un ejemplo genérico de responsabilidad explícita, sin nombres, datos ni
+identificadores del corpus, corrige el diagnóstico; se repiten todos los casos antes
+de aceptar el cambio. Las abstenciones y la evidencia literal siguen siendo obligatorias.
