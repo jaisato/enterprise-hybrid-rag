@@ -15,6 +15,7 @@ validation_dataset="${VALIDATION_DATASET:-enterprise-public-v1}"
 case "$validation_dataset" in
     enterprise-public-v1) export VALIDATION_CORPUS_DIRECTORY="$PWD/data/enterprise-public/documents" ;;
     enterprise-independent-v1) export VALIDATION_CORPUS_DIRECTORY="$PWD/data/enterprise-independent/documents" ;;
+    enterprise-supplier-v1) export VALIDATION_CORPUS_DIRECTORY="$PWD/data/enterprise-supplier/documents" ;;
     *) echo 'Unsupported validation dataset; review and freeze it first.' >&2; exit 2 ;;
 esac
 export VALIDATION_MANIFEST="$PWD/evaluation/datasets/$validation_dataset/manifest.json"

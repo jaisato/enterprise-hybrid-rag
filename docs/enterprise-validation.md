@@ -141,3 +141,12 @@ regression corpus; preserve intermediate failed runs. The original question,
 permission, version, citation and quality checks remain active in every profile.
 Reports record the code/image/manifest/protocol hashes, reranker identifier,
 candidate count and cache capacity, including failed requests.
+
+
+The first reserved report (`enterprise-independent-v1`) scored 5/8 positives and
+5/5 negatives on its first run. Once used to debug source-attribution ranking, it
+became a regression set. Its failure is retained and must not be replaced by a
+later passing result. A fresh `enterprise-supplier-v1` freezes a bilingual 33-page
+supplier manual, eight positive and five negative cases, before application
+inference. It is a new document, still from an organization already represented.
+Select it with `VALIDATION_DATASET=enterprise-supplier-v1 VALIDATION_PROFILE=quality`.
