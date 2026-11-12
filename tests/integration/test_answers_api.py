@@ -36,14 +36,7 @@ def completion(system: str, user: str) -> Completion:
         text=json.dumps(
             {
                 "abstain": False,
-                "claims": [
-                    {
-                        "text": "Hay veinte días de vacaciones.",
-                        "citations": [
-                            {"source_id": sources[0]["source_id"], "quote": sources[0]["text"]}
-                        ],
-                    }
-                ],
+                "sources": [sources[0]["source_id"]],
             }
         ),
     )

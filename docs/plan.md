@@ -108,6 +108,8 @@ conserva como baseline histórico.
 
 - [x] Medir el coste nativo y evitar cálculo repetido con caché acotada de puntuaciones;
   inferencia por pares estable respecto al orden/padding de candidatos.
-- [ ] Corregir selección de evidencias y recuperación usando el corpus ya observado.
+- [x] Corregir el contrato extractivo con selección de fuentes y JSON Schema;
+  conservar orden del flujo PDF y cortar fragmentos por frases/palabras.
+  Pendiente acreditar la mejora de recuperación/calidad con ejecución real.
 - [ ] Congelar documentos/preguntas independientes y repetir aceptación y carga.
 - [ ] Revisar/fusionar las correcciones y publicar la imagen comprobada.

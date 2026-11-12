@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from enterprise_hybrid_rag.answers import (
     AnswerMode,
     AnswerResponse,
+    answer_schema,
     generate_answer,
 )
 from enterprise_hybrid_rag.config import LLMSettings
@@ -349,7 +350,8 @@ async def run_cli(args: argparse.Namespace) -> None:
                 llm_reasoning_effort="none",
                 llm_temperature=0.7,
                 llm_seed=20261110,
-            )
+            ),
+            response_schema=answer_schema(args.answer_mode),
         )
         try:
             report = await generate(

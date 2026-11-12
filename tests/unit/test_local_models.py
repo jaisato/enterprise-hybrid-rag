@@ -3,6 +3,7 @@ import json
 import httpx2
 import pytest
 
+from enterprise_hybrid_rag.answers import answer_schema
 from enterprise_hybrid_rag.local_models import (
     ALIAS,
     MODEL,
@@ -37,14 +38,14 @@ async def test_provision_verifies_base_and_preloads_alias_without_redundant_down
         if request.url.path in {"/api/generate", "/api/chat"}:
             assert data["keep_alive"] == -1
         if request.url.path == "/api/chat":
-            assert data["think"] is False and data["format"] == "json"
+            assert data["think"] is False and data["format"] == answer_schema("extractive")
             assert "Topic overlap" in data["messages"][0]["content"]
             return httpx2.Response(
                 200,
                 json={
                     "done": True,
                     "done_reason": "stop",
-                    "message": {"content": '{"abstain":true,"claims":[]}'},
+                    "message": {"content": '{"abstain":true,"sources":[]}'},
                 },
             )
         return httpx2.Response(200, json={"status": "success"})

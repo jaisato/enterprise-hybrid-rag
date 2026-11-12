@@ -7,6 +7,7 @@ import sys
 
 import httpx2
 
+from enterprise_hybrid_rag.answers import answer_schema
 from enterprise_hybrid_rag.prompts import EXTRACTIVE_PROMPT
 
 MODEL = "qwen3:4b"
@@ -88,7 +89,7 @@ async def provision(url: str, transport: httpx2.AsyncBaseTransport | None = None
                 ],
                 "stream": False,
                 "think": False,
-                "format": "json",
+                "format": answer_schema("extractive"),
                 "options": {"num_predict": 128},
                 "keep_alive": -1,
             },
@@ -99,7 +100,7 @@ async def provision(url: str, transport: httpx2.AsyncBaseTransport | None = None
         if (
             warmup.get("done") is not True
             or warmup.get("done_reason") != "stop"
-            or json.loads(warmup["message"]["content"]) != {"abstain": True, "claims": []}
+            or json.loads(warmup["message"]["content"]) != {"abstain": True, "sources": []}
         ):
             raise ModelSetupError("Local model warmup failed; refusing startup")
         print(f"Verified {MODEL}@sha256:{MODEL_DIGEST}; {ALIAS} is ready.", flush=True)

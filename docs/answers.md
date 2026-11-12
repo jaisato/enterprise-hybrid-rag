@@ -10,14 +10,25 @@
 
 Una respuesta `answered` incluye `request_id`, `mode`, `answer`, `claims`, `model` y, si el proveedor los informa, `usage`. Cada afirmación tiene citas con `source_id` (fragmento), `document_id`, `version_id`, número de versión, título, localizador original (página, párrafo, tabla u OCR) y cita textual. El servidor deriva esos metadatos de los fragmentos recuperados. Los marcadores `[1]`, `[2]` de `answer` remiten a las afirmaciones en orden; un cliente puede mostrar sus citas y abrir el origen.
 
-El LLM debe devolver JSON con afirmaciones y citas. El servidor rechaza esquemas inesperados, afirmaciones sin citas, IDs fuera de los fragmentos elegidos y citas que no sean subcadenas exactas del original. Nunca publica parcialmente una salida inválida. Sin evidencia no se llama al LLM. Si el modelo se abstiene o su salida no valida, devuelve `status: "abstained"`, una frase fija y `reason: no_evidence | model_abstained | unverified_output`. Los errores del proveedor siguen siendo `503`, sin convertirlos en falta de evidencia.
+En el modo inicial `ANSWER_MODE=extractive`, el LLM devuelve solamente
+`{"abstain": false, "sources": ["S1"]}`: selecciona hasta cuatro etiquetas distintas
+entre `S1`…`S8`, locales a esa petición. El transporte envía el JSON Schema y el
+servidor vuelve a validar estructura, tipos, cardinalidad y pertenencia. Rechaza
+etiquetas inexistentes, repetidas, texto añadido y combinaciones contradictorias.
+La abstención exige `{"abstain": true, "sources": []}`. El servidor construye cada
+afirmación y cita con el fragmento original completo, sin pedir al modelo que lo
+copie, y resuelve UUID, versión y localizador desde las fuentes autorizadas.
+La respuesta HTTP/SSE y la etiqueta «Extractos literales» no cambian.
 
-`ANSWER_MODE=extractive` es el valor inicial: el servidor publica el fragmento completo
-citado, conservando condiciones y negaciones, y descarta la paráfrasis del LLM. La UI
-lo etiqueta «Extractos literales». El prompt usa referencias efímeras `S1`…`S8` para
-facilitar la selección; el servidor las resuelve a UUID y metadatos reales, sin aceptar
-fuentes adicionales. `ANSWER_MODE=abstractive` permite la paráfrasis anterior de forma
-explícita. Los JSON históricos sin `mode` se interpretan como abstractive.
+`ANSWER_MODE=abstractive` mantiene explícitamente el contrato de afirmaciones y citas
+textuales. Rechaza IDs ajenos y citas que no sean subcadenas exactas. Los JSON históricos
+sin `mode` se interpretan como abstractive. Proveedores con JSON desactivado reciben
+el mismo prompt; la validación del servidor sigue siendo obligatoria.
+
+Sin evidencia no se llama al LLM. Si el modelo se abstiene o su salida no valida,
+devuelve `status: "abstained"`, una frase fija y
+`reason: no_evidence | model_abstained | unverified_output`. Los errores del proveedor
+siguen siendo `503`, sin convertirlos en falta de evidencia.
 
 **Alcance de la verificación:** existencia, autorización, versión y literalidad.
 El modo extractivo evita añadir hechos del borrador, pero no prueba relevancia ni

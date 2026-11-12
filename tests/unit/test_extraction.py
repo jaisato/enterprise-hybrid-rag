@@ -178,3 +178,35 @@ async def test_cancelled_parser_is_reaped() -> None:
     task.cancel()
     with pytest.raises(asyncio.CancelledError):
         await task
+
+
+def test_native_pdf_column_reading_order_does_not_interleave_policies():
+    from reportlab.pdfgen import canvas
+
+    output = BytesIO()
+    pdf = canvas.Canvas(output)
+    for x, lines in (
+        (40, ["Expenses require approval.", "Keep original receipts."]),
+        (320, ["Donations are prohibited.", "No political exceptions apply."]),
+    ):
+        for index, line in enumerate(lines):
+            pdf.drawString(x, 740 - index * 20, line)
+    pdf.save()
+    body = "\n".join(c.content for c in extract(output.getvalue(), PDF).chunks)
+    assert body.index("Keep original") < body.index("Donations are")
+    assert "Donations are prohibited.\nNo political exceptions apply." in body
+
+
+def test_sentence_chunks_preserve_exact_offsets_and_word_boundaries():
+    content = ("A request needs written authorization before payment. " * 40).strip()
+    builder = ChunkBuilder()
+    builder.add(content, Locator(format="docx", paragraph=1))
+    assert len(builder.chunks) > 1
+    covered = set()
+    for c in builder.chunks:
+        assert c.content == content[c.locator.start : c.locator.end]
+        assert len(c.content) <= 1200
+        assert c.content.rstrip().endswith(".")
+        assert c.locator.start == 0 or content[c.locator.start - 1].isspace()
+        covered.update(range(c.locator.start, c.locator.end))
+    assert covered == set(range(len(content)))

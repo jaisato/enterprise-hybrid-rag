@@ -14,6 +14,7 @@ from enterprise_hybrid_rag.retrieval import SearchHit, SearchRequest
 
 ABSTENTION = "No hay evidencia suficiente en los documentos disponibles para responder."
 AnswerMode = Literal["extractive", "abstractive"]
+SourceLabel = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"]
 
 
 class AnswerRequest(BaseModel):
@@ -44,6 +45,16 @@ class _Draft(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     abstain: bool
     claims: list[_Claim] = Field(max_length=6)
+
+
+class _Selection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    abstain: bool
+    sources: list[SourceLabel] = Field(max_length=4)
+
+
+def answer_schema(mode: AnswerMode) -> dict[str, object]:
+    return (_Selection if mode == "extractive" else _Draft).model_json_schema()
 
 
 class Citation(BaseModel):
@@ -111,6 +122,8 @@ async def generate_answer(
     )
     if on_completion is not None:
         on_completion(completion)
+    if mode == "extractive":
+        return selected_answer(completion, sources, request_id)
     try:
         draft = _Draft.model_validate_json(completion.text)
     except ValidationError:
@@ -136,17 +149,11 @@ async def generate_answer(
                     version=source.version,
                     title=source.title,
                     locator=source.locator,
-                    # Preserve the entire authorized chunk in extractive mode: a
-                    # selected substring could otherwise omit a negation/condition.
-                    quote=source.content if mode == "extractive" else quote.quote,
+                    quote=quote.quote,
                 )
             )
-        # Literal citation validation alone cannot prove an LLM's paraphrase. In the
-        # safe default mode, render only checked source text, never the draft claim.
-        rendered = (
-            "\n".join(c.quote for c in citations) if mode == "extractive" else claim.text.strip()
-        )
-        claims.append(AnswerClaim(text=rendered, citations=citations))
+        # This explicit abstractive mode validates citations, not entailment of prose.
+        claims.append(AnswerClaim(text=claim.text.strip(), citations=citations))
     return AnswerResponse(
         request_id=request_id,
         status="answered",
@@ -155,4 +162,45 @@ async def generate_answer(
         model=completion.model,
         usage=completion.usage,
         mode=mode,
+    )
+
+
+def selected_answer(
+    completion: Completion, sources: dict[str, SearchHit], request_id: UUID
+) -> AnswerResponse:
+    """Resolve selection labels only; provider prose is never part of an extractive answer."""
+    try:
+        selection = _Selection.model_validate_json(completion.text)
+    except ValidationError:
+        return abstain(request_id, "unverified_output")
+    if (
+        len(set(selection.sources)) != len(selection.sources)
+        or any(label not in sources for label in selection.sources)
+        or (selection.abstain and selection.sources)
+        or (not selection.abstain and not selection.sources)
+    ):
+        return abstain(request_id, "unverified_output")
+    if selection.abstain:
+        return abstain(request_id, "model_abstained")
+    claims = []
+    for label in selection.sources:
+        source = sources[label]
+        citation = Citation(
+            source_id=source.chunk_id,
+            document_id=source.document_id,
+            version_id=source.version_id,
+            version=source.version,
+            title=source.title,
+            locator=source.locator,
+            quote=source.content,
+        )
+        claims.append(AnswerClaim(text=source.content, citations=[citation]))
+    return AnswerResponse(
+        request_id=request_id,
+        status="answered",
+        claims=claims,
+        answer="\n".join(f"{claim.text} [{index}]" for index, claim in enumerate(claims, 1)),
+        model=completion.model,
+        usage=completion.usage,
+        mode="extractive",
     )
