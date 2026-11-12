@@ -12,7 +12,8 @@
       "pages": 33,
       "tenant": "primary",
       "required_role": "viewer",
-      "versions": 2
+      "versions": 2,
+      "title": "Manual del proveedor de Repsol Materials — revisión 6 (10/02/2025)"
     },
     {
       "id": "restricted-supplier-manual",
@@ -23,7 +24,8 @@
       "pages": 33,
       "tenant": "primary",
       "required_role": "admin",
-      "versions": 1
+      "versions": 1,
+      "title": "Manual del proveedor de Repsol Materials — revisión 6 (10/02/2025)"
     }
   ],
   "cases": [
