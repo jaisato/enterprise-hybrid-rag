@@ -12,6 +12,7 @@ from enterprise_hybrid_rag.embeddings import Embedder, vector_literal
 from enterprise_hybrid_rag.ingestion_models import Locator
 from enterprise_hybrid_rag.ranking import bm25, focused_query, lexical_anchor, ranked, rrf
 from enterprise_hybrid_rag.reranking import (
+    DEFAULT_RERANK_CANDIDATES,
     MAX_RERANK_CANDIDATES,
     Reranker,
     RerankError,
@@ -29,7 +30,9 @@ class SearchRequest(BaseModel):
     candidate_limit: int = Field(default=100, ge=1, le=200)
     document_ids: list[UUID] | None = Field(default=None, min_length=1, max_length=100)
     rerank: bool = False
-    rerank_candidates: int = Field(default=50, ge=1, le=MAX_RERANK_CANDIDATES)
+    rerank_candidates: int = Field(
+        default=DEFAULT_RERANK_CANDIDATES, ge=1, le=MAX_RERANK_CANDIDATES
+    )
 
     @field_validator("query")
     @classmethod
@@ -42,6 +45,10 @@ class SearchRequest(BaseModel):
     def enough_candidates(self) -> "SearchRequest":
         if self.candidate_limit < self.top_k:
             raise ValueError("candidate_limit must be at least top_k")
+        if self.rerank and "rerank_candidates" not in self.model_fields_set:
+            self.rerank_candidates = min(
+                self.candidate_limit, max(DEFAULT_RERANK_CANDIDATES, self.top_k)
+            )
         if self.rerank and not self.top_k <= self.rerank_candidates <= self.candidate_limit:
             raise ValueError("rerank_candidates must be between top_k and candidate_limit")
         return self

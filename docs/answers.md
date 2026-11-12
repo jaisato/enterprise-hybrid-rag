@@ -6,7 +6,7 @@
 {"query": "¿Cuántos días de vacaciones corresponden?", "top_k": 5}
 ```
 
-`document_ids` permite restringir documentos. `query` admite 1–1000 caracteres; `top_k`, 1–8. La API aplica recuperación híbrida y reranking local obligatorios sobre hasta 50 candidatos. Solo envía al LLM los fragmentos autorizados de las versiones activas cuya puntuación de reranking alcanza `ANSWER_MIN_RERANK_SCORE` (0 por defecto). Este logit no es una probabilidad ni demuestra que el fragmento responda a la pregunta; el umbral necesita calibración sobre el corpus real. El proveedor se configura como describe [generation-provider.md](generation-provider.md).
+`document_ids` permite restringir documentos. `query` admite 1–1000 caracteres; `top_k`, 1–8. La API aplica recuperación híbrida y reranking local obligatorios sobre hasta 20 candidatos. Solo envía al LLM los fragmentos autorizados de las versiones activas cuya puntuación de reranking alcanza `ANSWER_MIN_RERANK_SCORE` (0 por defecto). Este logit no es una probabilidad ni demuestra que el fragmento responda a la pregunta; el umbral necesita calibración sobre el corpus real. El proveedor se configura como describe [generation-provider.md](generation-provider.md).
 
 Una respuesta `answered` incluye `request_id`, `mode`, `answer`, `claims`, `model` y, si el proveedor los informa, `usage`. Cada afirmación tiene citas con `source_id` (fragmento), `document_id`, `version_id`, número de versión, título, localizador original (página, párrafo, tabla u OCR) y cita textual. El servidor deriva esos metadatos de los fragmentos recuperados. Los marcadores `[1]`, `[2]` de `answer` remiten a las afirmaciones en orden; un cliente puede mostrar sus citas y abrir el origen.
 

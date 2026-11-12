@@ -45,3 +45,9 @@ def test_rejects_unbounded_timeouts(timeout: float) -> None:
 def test_rejects_unknown_environment() -> None:
     with pytest.raises(ValidationError):
         Settings(_env_file=None, database_url=VALID_URL, app_env="prodution")
+
+
+@pytest.mark.parametrize("entries", [-1, 8193])
+def test_rejects_invalid_rerank_cache_capacity(entries):
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, database_url=VALID_URL, rerank_cache_entries=entries)

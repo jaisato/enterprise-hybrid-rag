@@ -28,7 +28,7 @@ from enterprise_hybrid_rag.ranking import (
     rrf,
     term_counts,
 )
-from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
+from enterprise_hybrid_rag.reranking import DEFAULT_RERANK_CANDIDATES, LocalReranker, Reranker
 
 Mode = Literal["dense", "bm25", "hybrid", "hybrid_reranked"]
 MODES: tuple[Mode, ...] = ("dense", "bm25", "hybrid", "hybrid_reranked")
@@ -60,7 +60,7 @@ class Benchmark:
             scores = rrf([dense_order, lexical_order])
         order = sorted(scores, key=lambda i: (-scores[i], ids[i]))
         if mode == "hybrid_reranked":
-            order = order[:50]
+            order = order[:DEFAULT_RERANK_CANDIDATES]
             scores = dict(
                 zip(
                     order,
@@ -128,7 +128,12 @@ def run(benchmark: Benchmark, split: Literal["dev", "holdout"]) -> dict[str, obj
             "Excludes HTTP, PostgreSQL and authorization latency; "
             "permission filtering is an evaluation simulation."
         ),
-        "parameters": {"top_k": 5, "candidate_limit": 100, "rerank_candidates": 50, "rrf_k": 60},
+        "parameters": {
+            "top_k": 5,
+            "candidate_limit": 100,
+            "rerank_candidates": DEFAULT_RERANK_CANDIDATES,
+            "rrf_k": 60,
+        },
         "summary": summaries,
         "rows": rows,
     }
