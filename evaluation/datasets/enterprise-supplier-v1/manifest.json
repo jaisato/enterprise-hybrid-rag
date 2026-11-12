@@ -74,7 +74,9 @@
         [
           "un año adicional",
           "un añoadicional",
-          "one additional year"
+          "one additional year",
+          "unañoadicional",
+          "oneadditionalyear"
         ]
       ],
       "reference": "Mientras el producto esté activo y un año adicional, salvo otro requisito de Repsol Materials o autoridad competente.",
@@ -94,10 +96,12 @@
       "expected_terms": [
         [
           "por escrito",
-          "written"
+          "written",
+          "porescrito"
         ],
         [
-          "Repsol Materials"
+          "Repsol Materials",
+          "RepsolMaterials"
         ]
       ],
       "reference": "Aprobación previa por escrito de Repsol Materials.",
@@ -293,5 +297,6 @@
     "minimum_answerable_fact_match_rate": 0.8,
     "required_abstention_rate": 1.0,
     "unauthorized_or_obsolete_hits": 0
-  }
+  },
+  "annotation_note": "Whitespace-free forms of the same expected phrases are accepted because the bilingual PDF joins some printed words. These aliases were fixed from the source before any application inference; no fact, page or acceptance target was changed."
 }
