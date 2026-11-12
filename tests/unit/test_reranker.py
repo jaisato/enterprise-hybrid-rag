@@ -260,3 +260,11 @@ def test_disabled_cache_repeats_native_work_and_still_deduplicates_one_call(monk
 def test_rejects_invalid_cache_capacity(entries):
     with pytest.raises(ValueError, match="cache entries"):
         LocalReranker(cache_entries=entries)
+
+
+@pytest.mark.parametrize("top_k,limit,expected", [(30, 100, 30), (5, 10, 10), (5, 100, 20)])
+def test_omitted_rerank_budget_preserves_requested_result_count(top_k, limit, expected):
+    request = SearchRequest(query="q", rerank=True, top_k=top_k, candidate_limit=limit)
+    assert request.rerank_candidates == expected
+    with pytest.raises(ValidationError):
+        SearchRequest(query="q", rerank=True, top_k=30, rerank_candidates=20)

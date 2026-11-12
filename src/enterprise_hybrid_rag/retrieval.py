@@ -45,6 +45,10 @@ class SearchRequest(BaseModel):
     def enough_candidates(self) -> "SearchRequest":
         if self.candidate_limit < self.top_k:
             raise ValueError("candidate_limit must be at least top_k")
+        if self.rerank and "rerank_candidates" not in self.model_fields_set:
+            self.rerank_candidates = min(
+                self.candidate_limit, max(DEFAULT_RERANK_CANDIDATES, self.top_k)
+            )
         if self.rerank and not self.top_k <= self.rerank_candidates <= self.candidate_limit:
             raise ValueError("rerank_candidates must be between top_k and candidate_limit")
         return self
