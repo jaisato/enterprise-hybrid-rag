@@ -98,3 +98,11 @@ pregunta antes de atribuciones finales breves como «según», «mencionado en»
 y preguntas compuestas. La pregunta original se conserva en embedding y generación.
 El diagnóstico sitúa ahora los tres fragmentos correctos en primer lugar, sin bajar
 el umbral, aumentar candidatos ni añadir una segunda inferencia por fragmento.
+
+
+La primera regla de atribución recuperó 8/8 positivos en el informe de 2017, pero
+redujo el corpus original a 12/13: al quitar una referencia no fechada a una política
+se perdía contexto necesario para interpretar «consentimiento». Se conserva ese
+intento fallido. La normalización queda restringida a referencias finales con un
+año explícito; las referencias no fechadas mantienen el tratamiento anterior.
+No se añaden nombres de empresas, documentos o preguntas concretas a la regla.

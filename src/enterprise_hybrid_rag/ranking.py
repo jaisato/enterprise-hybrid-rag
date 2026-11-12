@@ -68,11 +68,13 @@ def focused_query(query: str, corpus: Sequence[dict[str, int]]) -> str:
         if (
             len(terms(prefix)) >= 4
             and 1 <= len(suffix_terms) <= 12
+            and any(re.fullmatch(r"(?:19|20)\d{2}", word) for word in suffix_terms)
             and not set(suffix_terms) & {"no", "not", "sin", "without"}
             and "?" not in suffix.rstrip(" ?.!")
             and "¿" not in suffix
         ):
-            # Preserve the predicate and question grammar, including unmatched
+            # Only dated references: undated policy context can be essential
+            # to interpreting a term in its domain. Preserve the question, including unmatched
             # synonyms/acronyms. The embedding and generator still see the original
             # question, including its document/date attribution.
             return prefix + ("?" if query.rstrip().endswith("?") else "")
