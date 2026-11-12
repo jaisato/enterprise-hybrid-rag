@@ -80,7 +80,7 @@ PDF/DOCX malformados pueden superar la validación superficial de subida y queda
 
 ## OCR local
 
-El parser `pdfplumber-docx-ocr-v2` usa PDFium para rasterizar hasta 200 DPI y Tesseract mediante `tesserocr`, con `tessdata_fast` 4.1.0 en `spa+eng`. Los modelos y su licencia se descargan explícitamente con `rag-assets` durante bootstrap/build y se verifican por SHA-256. `RAG_MODEL_DIR` permite elegir su directorio; no hay descargas ni envío de documentos durante la extracción. Las wheels bloqueadas incluyen la biblioteca nativa, por lo que no se necesita instalar Tesseract globalmente con sudo.
+El parser actual `pdfplumber-docx-ocr-v3` usa PDFium para rasterizar hasta 200 DPI y Tesseract mediante `tesserocr`, con `tessdata_fast` 4.1.0 en `spa+eng`. Los modelos y su licencia se descargan explícitamente con `rag-assets` durante bootstrap/build y se verifican por SHA-256. `RAG_MODEL_DIR` permite elegir su directorio; no hay descargas ni envío de documentos durante la extracción. Las wheels bloqueadas incluyen la biblioteca nativa, por lo que no se necesita instalar Tesseract globalmente con sudo.
 
 Se admiten hasta 20 páginas/imágenes OCR por documento y 12 millones de píxeles por imagen, además del límite total de tiempo, CPU, memoria y caracteres del parser. Si faltan modelos, el trabajo falla con un código sanitizado. El locator incluye `method=ocr`, confianza media de Tesseract, página o párrafo/imagen y coordenadas de página PDF. Los locators previos siguen siendo válidos como `method=native`.
 

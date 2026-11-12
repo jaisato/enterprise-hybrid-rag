@@ -183,7 +183,7 @@ def selected_answer(
     if selection.abstain:
         return abstain(request_id, "model_abstained")
     claims = []
-    for label in selection.sources:
+    for label in with_continuations(selection.sources, sources):
         source = sources[label]
         citation = Citation(
             source_id=source.chunk_id,
@@ -204,3 +204,30 @@ def selected_answer(
         usage=completion.usage,
         mode="extractive",
     )
+
+
+def with_continuations(labels: list[SourceLabel], sources: dict[str, SearchHit]) -> list[str]:
+    """Retain overlapping context from the same authorized source block, at most four chunks."""
+    selected: list[str] = list(labels)
+    for label in selected:
+        source = sources[label]
+        for candidate, other in sources.items():
+            if len(selected) >= 4:
+                return selected
+            if candidate in selected or source.version_id != other.version_id:
+                continue
+            a, b = source.locator, other.locator
+            if a.model_dump(exclude={"start", "end"}) != b.model_dump(exclude={"start", "end"}):
+                continue
+            begin, end = max(a.start, b.start), min(a.end, b.end)
+            # Offsets alone cannot establish continuity. Require a substantial exact
+            # overlap in the original source text, including whitespace/negations.
+            if (
+                end - begin >= 32
+                and a.end - a.start == len(source.content)
+                and b.end - b.start == len(other.content)
+                and source.content[begin - a.start : end - a.start]
+                == other.content[begin - b.start : end - b.start]
+            ):
+                selected.append(candidate)
+    return selected

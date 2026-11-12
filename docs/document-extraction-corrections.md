@@ -53,3 +53,20 @@ Si no hay coincidencia suficiente, se conserva la consulta original, también pa
 búsquedas semánticas entre idiomas. El embedding y la pregunta enviada al generador
 siempre conservan la pregunta original. No contiene términos ni reglas por empresa.
 La mezcla exacta evita que la raíz de «política» sustituya a la coincidencia «político».
+
+
+La tercera repetición con 50 candidatos (`efb6a73`) pasó 12/13 positivos y 5/5
+negativos. El caso restante seleccionaba el inicio de una lista y omitía su
+continuación, aunque ambos fragmentos estaban recuperados. Una primera ejecución
+con 20 candidatos reprodujo 12/13; se interrumpió expresamente su carga y se conserva
+como diagnóstico incompleto, sin resultado de capacidad.
+
+La respuesta extractiva incorpora ahora continuaciones ya recuperadas y autorizadas
+cuando comparten versión, localizador de bloque y al menos 32 caracteres de
+solapamiento literal verificado por offsets. Se mantienen como máximo cuatro
+fragmentos, conservando primero las selecciones del modelo. No busca vecinos nuevos,
+no cruza páginas/bloques/versiones ni amplía una abstención. Puede añadir contexto
+circundante; no garantiza exhaustividad de listas que no quepan en la evidencia.
+La revisión también asigna `pdfplumber-docx-ocr-v3` a las nuevas extracciones para
+identificar el cambio de lectura y fragmentación; los registros históricos siguen
+con su identificador original.
