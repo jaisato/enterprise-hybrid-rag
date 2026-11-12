@@ -103,3 +103,11 @@ El [perfil de producción con modelo interno](../deploy/internal-model.md) prepa
 el stack completo CPU/GPU y su ensayo explícito, separado de la puesta en servicio.
 [Validación y resultados actualizados](local-validation.md); el informe anterior se
 conserva como baseline histórico.
+
+## Correcciones de aceptación empresarial, 12 de noviembre
+
+- [x] Medir el coste nativo y evitar cálculo repetido con caché acotada de puntuaciones;
+  inferencia por pares estable respecto al orden/padding de candidatos.
+- [ ] Corregir selección de evidencias y recuperación usando el corpus ya observado.
+- [ ] Congelar documentos/preguntas independientes y repetir aceptación y carga.
+- [ ] Revisar/fusionar las correcciones y publicar la imagen comprobada.
