@@ -8,11 +8,20 @@ fi
 export VALIDATION_MODEL_NETWORK="${VALIDATION_MODEL_NETWORK:-enterprise-hybrid-rag-local_default}"
 docker network inspect "$VALIDATION_MODEL_NETWORK" >/dev/null
 export VALIDATION_PROFILE="${VALIDATION_PROFILE:-full}"
-[[ "$VALIDATION_PROFILE" == quality || "$VALIDATION_PROFILE" == full ]] || exit 2
+[[ "$VALIDATION_PROFILE" == quality || "$VALIDATION_PROFILE" == full || "$VALIDATION_PROFILE" == cold ]] || exit 2
+export RERANK_CACHE_ENTRIES=2048
+if [[ "$VALIDATION_PROFILE" == cold ]]; then export RERANK_CACHE_ENTRIES=0; fi
+validation_dataset="${VALIDATION_DATASET:-enterprise-public-v1}"
+case "$validation_dataset" in
+    enterprise-public-v1) export VALIDATION_CORPUS_DIRECTORY="$PWD/data/enterprise-public/documents" ;;
+    enterprise-independent-v1) export VALIDATION_CORPUS_DIRECTORY="$PWD/data/enterprise-independent/documents" ;;
+    *) echo 'Unsupported validation dataset; review and freeze it first.' >&2; exit 2 ;;
+esac
+export VALIDATION_MANIFEST="$PWD/evaluation/datasets/$validation_dataset/manifest.json"
 export VALIDATION_CODE_COMMIT=$(git rev-parse HEAD)
 export VALIDATION_UID=$(id -u) VALIDATION_GID=$(id -g)
 export VALIDATION_IMAGE="enterprise-hybrid-rag-validation:$VALIDATION_CODE_COMMIT"
-mkdir -p data/enterprise-runs data/enterprise-public/documents
+mkdir -p data/enterprise-runs "$VALIDATION_CORPUS_DIRECTORY"
 validation_directory=$(mktemp -d "data/enterprise-runs/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
 export VALIDATION_OUTPUT_DIRECTORY="$PWD/$validation_directory"
 validation_project="ehr-validation-$(date -u +%s)-$$"
@@ -54,8 +63,8 @@ docker build --label "org.opencontainers.image.revision=$VALIDATION_CODE_COMMIT"
 export VALIDATION_IMAGE_ID=$(docker image inspect "$VALIDATION_IMAGE" --format '{{.Id}}')
 docker run --rm --user "$VALIDATION_UID:$VALIDATION_GID" \
     -v "$PWD/scripts/fetch-public-corpus.py:/fetch.py:ro" \
-    -v "$PWD/evaluation/datasets/enterprise-public-v1/manifest.json:/manifest.json:ro" \
-    -v "$PWD/data/enterprise-public/documents:/corpus" \
+    -v "$VALIDATION_MANIFEST:/manifest.json:ro" \
+    -v "$VALIDATION_CORPUS_DIRECTORY:/corpus" \
     "$VALIDATION_IMAGE" python /fetch.py
 "${compose[@]}" up --wait --wait-timeout 180
 (

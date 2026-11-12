@@ -24,6 +24,7 @@ from enterprise_hybrid_rag.evaluation.provenance import reference_error
 from enterprise_hybrid_rag.evaluation.sustained import run_paced
 from enterprise_hybrid_rag.evaluation.system import RequestResult, summarize_requests
 from enterprise_hybrid_rag.local_models import ALIAS, MODEL, MODEL_DIGEST
+from enterprise_hybrid_rag.reranking import DEFAULT_RERANK_CANDIDATES, RERANK_MODEL_ID
 
 
 def normalize(value):
@@ -61,7 +62,10 @@ async def validate(report):
         assert set(case["expected_documents"]) <= documents.keys()
         assert set(case.get("document_filter", [])) <= documents.keys()
     report.update(
-        schema_version=1,
+        schema_version=2,
+        rerank_candidates=DEFAULT_RERANK_CANDIDATES,
+        reranker_model=RERANK_MODEL_ID,
+        rerank_cache_entries=int(os.environ.get("RERANK_CACHE_ENTRIES", "2048")),
         dataset=manifest["name"],
         manifest_sha256=hashlib.sha256(raw).hexdigest(),
         code_commit=os.environ["VALIDATION_CODE_COMMIT"],
@@ -79,7 +83,15 @@ async def validate(report):
         violations=[],
     )
     profile = report["profile"]
-    assert profile in {"quality", "full"}
+    assert profile in {"quality", "full", "cold"}
+    cold_protocol = None
+    if profile == "cold":
+        protocol_raw = await asyncio.to_thread(Path("/cold-protocol.json").read_bytes)
+        cold_protocol = json.loads(protocol_raw)
+        assert report["rerank_cache_entries"] == cold_protocol["rerank_cache_entries"] == 0
+        report["cold_protocol"] = cold_protocol
+        report["cold_protocol_sha256"] = hashlib.sha256(protocol_raw).hexdigest()
+        report["targets"] = cold_protocol["targets"]
     url = MigrationSettings().migration_database_url.get_secret_value()
     assert urlsplit(url).hostname == "benchmark-db" and urlsplit(url).path == "/rag_validation", (
         "Only the disposable validation database may be used"
@@ -301,8 +313,11 @@ async def validate(report):
 
         positive = [case for case in cases if case["answerable"]]
         load = manifest["load"]
-        if profile == "full":
-            for phase in ("steady", "overload", "recovery"):
+        if cold_protocol is not None:
+            load = cold_protocol["load"]
+        if profile in {"full", "cold"}:
+            phases = ("steady",) if profile == "cold" else ("steady", "overload", "recovery")
+            for phase in phases:
                 report["stage"] = "load:" + phase
                 duration = load[phase + "_seconds"]
                 started = perf_counter()
@@ -387,7 +402,7 @@ async def validate(report):
         "abstention_cases": len(negatives),
         "unauthorized_or_obsolete_hits": len(report["violations"]),
     }
-    targets = manifest["targets"]
+    targets = report["targets"]
     quality_passed = (
         sum(r["passed"] for r in positives) / len(positives)
         >= targets["minimum_answerable_fact_match_rate"]
@@ -404,6 +419,7 @@ async def validate(report):
     report["acceptance"] = {
         "quality": quality_passed,
         "sustained_load": steady_passed if profile == "full" else None,
+        "uncached_load": steady_passed if profile == "cold" else None,
         "integrity": not report["violations"],
         "readiness": report["final_readiness"] == 200,
     }

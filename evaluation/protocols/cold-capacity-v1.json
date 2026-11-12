@@ -1,0 +1,20 @@
+{
+  "name": "cold-capacity-v1",
+  "description": "Frozen before measurement. Same representative questions, with the score cache disabled so every HTTP request executes native reranking. This tests the stated workload, not arbitrary unseen-query accuracy or an unrestricted production SLA.",
+  "rerank_cache_entries": 0,
+  "load": {
+    "steady_seconds": 300,
+    "steady_search_rps": 0.8,
+    "steady_answer_rps": 0.2,
+    "max_in_flight": 16
+  },
+  "targets": {
+    "max_steady_error_rate": 0.01,
+    "max_recovery_error_rate": 0.01,
+    "search_p95_ms": 10000,
+    "answers_p95_ms": 30000,
+    "minimum_answerable_fact_match_rate": 0.8,
+    "required_abstention_rate": 1.0,
+    "unauthorized_or_obsolete_hits": 0
+  }
+}

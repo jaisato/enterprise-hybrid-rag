@@ -105,10 +105,12 @@ services:
       VALIDATION_CODE_COMMIT: ${VALIDATION_CODE_COMMIT:?}
       VALIDATION_IMAGE_ID: ${VALIDATION_IMAGE_ID:?}
       VALIDATION_PROFILE: ${VALIDATION_PROFILE:-full}
+      RERANK_CACHE_ENTRIES: ${RERANK_CACHE_ENTRIES:-2048}
     volumes:
       - ./scripts/validate-enterprise.py:/validate.py:ro
-      - ./evaluation/datasets/enterprise-public-v1/manifest.json:/manifest.json:ro
-      - ./data/enterprise-public/documents:/corpus:ro
+      - ${VALIDATION_MANIFEST:-./evaluation/datasets/enterprise-public-v1/manifest.json}:/manifest.json:ro
+      - ./evaluation/protocols/cold-capacity-v1.json:/cold-protocol.json:ro
+      - ${VALIDATION_CORPUS_DIRECTORY:-./data/enterprise-public/documents}:/corpus:ro
       - ${VALIDATION_OUTPUT_DIRECTORY:?}:/reports
     healthcheck: {disable: true}
     networks: [default, model]
