@@ -5,18 +5,21 @@ import math
 import threading
 import time
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Protocol
 
 import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
+from numpy.typing import NDArray
 from tokenizers import Tokenizer
 
 from enterprise_hybrid_rag.assets import RERANK_ARTIFACTS, model_directory, verify
 
 RERANK_MODEL_ID = "mmarco-minilmv2-q8-1427fd652930-pair-v2"
 MAX_RERANK_CANDIDATES = 100
-BATCH_SIZE = 1
+DEFAULT_RERANK_CANDIDATES = 20
+NATIVE_WORKERS = 2
 MAX_SECONDS = 15.0
 MAX_PENDING = 8  # One native inference plus at most seven bounded waiters per process.
 CACHE_SIZE = 2048
@@ -84,6 +87,29 @@ class LocalReranker:
                         del self._cache[key]
         return values
 
+    def _run_pair(self, inputs: dict[str, NDArray[np.int64]], deadline: float) -> float:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RerankError("Reranking timed out")
+        assert self._session is not None
+        options = ort.RunOptions()
+
+        def terminate() -> None:
+            options.terminate = True
+
+        timer = threading.Timer(remaining, terminate)
+        timer.daemon = True
+        timer.start()
+        try:
+            logits = np.asarray(self._session.run(["logits"], inputs, options)[0])
+        finally:
+            timer.cancel()
+        if logits.shape != (1, 1):
+            raise RerankError("Invalid reranker shape")
+        score = float(logits[0, 0])
+        validate_scores([score], 1)
+        return score
+
     def score(self, query: str, passages: list[str]) -> list[float]:
         if not passages:
             return []
@@ -117,39 +143,24 @@ class LocalReranker:
             values = self._cached(keys)
             missing = list(dict.fromkeys(key for key in keys if key not in values))
             texts = dict(zip(keys, passages, strict=True))
-            computed: dict[tuple[bytes, bytes], float] = {}
-            for offset in range(0, len(missing), BATCH_SIZE):
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    raise RerankError("Reranking timed out")
-                batch = self._tokenizer.encode_batch(
-                    [(query, texts[key]) for key in missing[offset : offset + BATCH_SIZE]]
+            inputs = []
+            for key in missing:
+                batch = self._tokenizer.encode_batch([(query, texts[key])])
+                inputs.append(
+                    {
+                        "input_ids": np.asarray([item.ids for item in batch], dtype=np.int64),
+                        "attention_mask": np.asarray(
+                            [item.attention_mask for item in batch], dtype=np.int64
+                        ),
+                    }
                 )
-                inputs = {
-                    "input_ids": np.asarray([item.ids for item in batch], dtype=np.int64),
-                    "attention_mask": np.asarray(
-                        [item.attention_mask for item in batch], dtype=np.int64
-                    ),
-                }
-                options = ort.RunOptions()
-
-                def terminate(options: ort.RunOptions = options) -> None:
-                    options.terminate = True
-
-                timer = threading.Timer(remaining, terminate)
-                timer.daemon = True
-                timer.start()
-                try:
-                    logits = np.asarray(self._session.run(["logits"], inputs, options)[0])
-                finally:
-                    timer.cancel()
-                if logits.shape != (len(batch), 1):
-                    raise RerankError("Invalid reranker shape")
-                batch_scores = [float(value) for value in logits[:, 0]]
-                validate_scores(batch_scores, len(batch))
-                computed.update(
-                    zip(missing[offset : offset + BATCH_SIZE], batch_scores, strict=True)
-                )
+            # Two independent single-pair runs use the two provisioned CPU cores.
+            # Tokenization remains serialized; ONNX supports concurrent Run calls.
+            # Exiting the pool joins native work (including errors/cancellation), so
+            # admission cannot be released while abandoned inference is still active.
+            with ThreadPoolExecutor(max_workers=NATIVE_WORKERS) as pool:
+                scores = list(pool.map(lambda item: self._run_pair(item, deadline), inputs))
+            computed = dict(zip(missing, scores, strict=True))
             if time.monotonic() > deadline:
                 raise RerankError("Reranking timed out")
             with self._cache_lock:

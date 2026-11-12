@@ -1,3 +1,4 @@
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -80,6 +81,7 @@ def test_overlapping_queries_wait_with_serial_native_inference(monkeypatch, tmp_
 
 
 def test_cached_scores_follow_content_and_query_without_caching_results(monkeypatch, tmp_path):
+    monkeypatch.setattr(reranking, "NATIVE_WORKERS", 1)
     model, _, session = fake_model(monkeypatch, tmp_path)
     session.run.side_effect = [[np.array([[value]])] for value in (1.0, 2.0, 3.0, 4.0)]
     assert model.score("q", ["a", "b", "a"]) == [1.0, 2.0, 1.0]
@@ -93,6 +95,7 @@ def test_cached_scores_follow_content_and_query_without_caching_results(monkeypa
 
 
 def test_cache_expires_evicts_and_does_not_publish_failed_native_work(monkeypatch, tmp_path):
+    monkeypatch.setattr(reranking, "NATIVE_WORKERS", 1)
     model, _, session = fake_model(monkeypatch, tmp_path)
     monkeypatch.setattr(reranking, "CACHE_SIZE", 2)
     assert model.score("q", ["a", "b"]) == [-2.0, -2.0]
@@ -111,6 +114,57 @@ def test_cache_expires_evicts_and_does_not_publish_failed_native_work(monkeypatc
     assert len(model._cache) == 2
     session.run.side_effect = [[np.array([[9.0]])], [np.array([[8.0]])]]
     assert model.score("q", ["d", "e"]) == [9.0, 8.0]
+
+
+def test_native_parallelism_is_bounded_and_joins_before_admission_release(monkeypatch, tmp_path):
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    barrier = threading.Barrier(2)
+    lock = threading.Lock()
+    active = maximum = 0
+
+    def run(outputs, inputs, options):
+        nonlocal active, maximum
+        with lock:
+            active += 1
+            maximum = max(maximum, active)
+        try:
+            barrier.wait(timeout=2)
+            return [np.array([[1.0]])]
+        finally:
+            with lock:
+                active -= 1
+
+    session.run.side_effect = run
+    assert model.score("q", ["a", "b", "c", "d"]) == [1.0] * 4
+    assert maximum == 2 and active == 0
+    assert not model._lock.locked()
+
+
+def test_failed_pair_joins_other_native_work_and_does_not_cache_partial_scores(
+    monkeypatch, tmp_path
+):
+    model, _, session = fake_model(monkeypatch, tmp_path)
+    started = threading.Barrier(2)
+    completed = threading.Event()
+    lock = threading.Lock()
+    calls = 0
+
+    def run(outputs, inputs, options):
+        nonlocal calls
+        with lock:
+            calls += 1
+            first = calls == 1
+        started.wait(timeout=2)
+        if first:
+            raise RuntimeError("private model failure")
+        time.sleep(0.02)
+        completed.set()
+        return [np.array([[2.0]])]
+
+    session.run.side_effect = run
+    with pytest.raises(RerankError):
+        model.score("q", ["a", "b"])
+    assert completed.is_set() and not model._cache and not model._lock.locked()
 
 
 def test_queue_deadline_does_not_start_native_work_and_releases_admission(

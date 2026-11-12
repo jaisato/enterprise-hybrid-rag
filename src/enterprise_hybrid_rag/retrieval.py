@@ -12,6 +12,7 @@ from enterprise_hybrid_rag.embeddings import Embedder, vector_literal
 from enterprise_hybrid_rag.ingestion_models import Locator
 from enterprise_hybrid_rag.ranking import bm25, ranked, rrf
 from enterprise_hybrid_rag.reranking import (
+    DEFAULT_RERANK_CANDIDATES,
     MAX_RERANK_CANDIDATES,
     Reranker,
     RerankError,
@@ -29,7 +30,9 @@ class SearchRequest(BaseModel):
     candidate_limit: int = Field(default=100, ge=1, le=200)
     document_ids: list[UUID] | None = Field(default=None, min_length=1, max_length=100)
     rerank: bool = False
-    rerank_candidates: int = Field(default=50, ge=1, le=MAX_RERANK_CANDIDATES)
+    rerank_candidates: int = Field(
+        default=DEFAULT_RERANK_CANDIDATES, ge=1, le=MAX_RERANK_CANDIDATES
+    )
 
     @field_validator("query")
     @classmethod
