@@ -68,7 +68,10 @@ def focused_query(query: str, corpus: Sequence[dict[str, int]]) -> str:
     informative = []
     matched = []
     for word in words:
-        normalized = terms(word)[0]
+        normalized_words = terms(word)
+        if not normalized_words:
+            continue
+        normalized = normalized_words[0]
         frequency = exact_frequency[normalized] or stem_frequency[_stem(normalized)]
         if normalized not in _QUERY_STOPWORDS and frequency > 0:
             matched.append(word)
