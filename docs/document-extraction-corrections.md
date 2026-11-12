@@ -30,7 +30,7 @@ restante identificó párrafos en cajas clasificados como tablas de una sola col
 variantes morfológicas ausentes del BM25 y evidencia literal relegada por el reranker.
 Ahora se exige una fila con al menos dos celdas no vacías para extraer una tabla.
 
-BM25 agrupa formas españolas con Snowball 3.1.1 (BSD-3-Clause), aplicando la misma
+BM25 combina coincidencia exacta (75 %) y formas españolas (25 %) con Snowball 3.1.1 (BSD-3-Clause), aplicando la misma
 normalización a consulta y recuentos ya indexados. La caché de raíces está acotada a
 32768 palabras y el objeto del stemmer se protege frente a llamadas concurrentes.
 No cambian los embeddings ni los textos/citas. Se omiten palabras funcionales de la
@@ -42,3 +42,14 @@ léxico dentro de los ya puntuados si no estaba incluido. Se conservan el resto 
 mejores candidatos semánticos y los logits originales; el umbral de evidencia también
 se aplica a esa plaza. El modelo aún debe decidir si existe el dato solicitado.
 Las búsquedas puramente densas/léxicas y top_k de uno o dos no cambian esa selección.
+
+La segunda medición (`538a67d`) conservó 10/13 positivos y 5/5 negativos: el
+cross-encoder seguía priorizando el nombre repetido del documento sobre el dato
+pedido. Para consultas largas con al menos dos términos discriminativos presentes,
+la consulta léxica y del reranker conserva esos términos (frecuencia documental
+<=5 %, mínimo dos fragmentos), negaciones y los tres últimos términos coincidentes
+como contexto. Las frecuencias proceden exclusivamente del corpus autorizado.
+Si no hay coincidencia suficiente, se conserva la consulta original, también para
+búsquedas semánticas entre idiomas. El embedding y la pregunta enviada al generador
+siempre conservan la pregunta original. No contiene términos ni reglas por empresa.
+La mezcla exacta evita que la raíz de «política» sustituya a la coincidencia «político».

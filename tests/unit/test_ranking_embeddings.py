@@ -160,3 +160,23 @@ def test_lexical_anchor_preserves_best_semantic_results_and_stays_in_candidate_s
     assert lexical_anchor([1, 2, 3], [3], 1) == [1]
     assert lexical_anchor([1, 2, 3], [1], 3) == [1, 2, 3]
     assert lexical_anchor([], [1], 3) == []
+
+
+def test_query_focus_uses_only_authorized_term_statistics_and_retains_negation():
+    from enterprise_hybrid_rag.ranking import focused_query
+
+    query = "¿Qué dice el manual corporativo sobre no compartir contraseñas?"
+    common = [term_counts("manual corporativo reglas generales") for _ in range(80)]
+    corpus = common + [term_counts("no compartir contraseñas externas")]
+    assert focused_query(query, corpus) == "no compartir contraseñas"
+    assert focused_query(query, common) == query
+    assert focused_query("holiday allowance", corpus) == "holiday allowance"
+    assert (
+        focused_query("What is the annual vacation allowance?", corpus)
+        == "What is the annual vacation allowance?"
+    )
+
+
+def test_stemming_cannot_erase_exact_lexical_distinctions():
+    corpus = [term_counts("partidos políticos donaciones"), term_counts("política de privacidad")]
+    assert bm25("políticos", corpus)[0] > bm25("políticos", corpus)[1]

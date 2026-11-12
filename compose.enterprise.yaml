@@ -26,6 +26,7 @@ services:
       LLM_REASONING_EFFORT: none
       LLM_TEMPERATURE: "0.7"
       LLM_SEED: "20261110"
+      RERANK_CACHE_ENTRIES: ${RERANK_CACHE_ENTRIES:-2048}
       ANSWER_MODE: extractive
       ANSWER_MIN_RERANK_SCORE: "-3"
     networks: [default, model]
