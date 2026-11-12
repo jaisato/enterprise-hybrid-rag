@@ -20,7 +20,14 @@ from enterprise_hybrid_rag.evaluation.dataset import (
     load_dataset,
 )
 from enterprise_hybrid_rag.evaluation.metrics import percentile, retrieval_metrics, summarize
-from enterprise_hybrid_rag.ranking import bm25, lexical_anchor, ranked, rrf, term_counts
+from enterprise_hybrid_rag.ranking import (
+    bm25,
+    focused_query,
+    lexical_anchor,
+    ranked,
+    rrf,
+    term_counts,
+)
 from enterprise_hybrid_rag.reranking import LocalReranker, Reranker
 
 Mode = Literal["dense", "bm25", "hybrid", "hybrid_reranked"]
@@ -38,9 +45,11 @@ class Benchmark:
         ids = [doc.id for doc in docs]
         vector = np.asarray(self.embedder.query(case.query)) if mode != "bm25" else None
         dense = (self.vectors[indices] @ vector).tolist() if vector is not None else []
-        lexical = (
-            bm25(case.query, [term_counts(doc.text) for doc in docs]) if mode != "dense" else []
+        counts = [term_counts(doc.text) for doc in docs]
+        ranking_query = (
+            focused_query(case.query, counts) if mode == "hybrid_reranked" else case.query
         )
+        lexical = bm25(ranking_query, counts) if mode != "dense" else []
         dense_order = ranked(dense, ids)[:100] if vector is not None else []
         lexical_order = ranked(lexical, ids, positive=True)[:100] if lexical else []
         if mode == "dense":
@@ -55,7 +64,7 @@ class Benchmark:
             scores = dict(
                 zip(
                     order,
-                    self.reranker.score(case.query, [docs[i].text for i in order]),
+                    self.reranker.score(ranking_query, [docs[i].text for i in order]),
                     strict=True,
                 )
             )

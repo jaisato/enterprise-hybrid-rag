@@ -54,24 +54,59 @@ def term_counts(value: str) -> dict[str, int]:
     return dict(Counter(terms(value)))
 
 
+def focused_query(query: str, corpus: Sequence[dict[str, int]]) -> str:
+    """Keep discriminative matched terms when a long question repeats document boilerplate."""
+    words = re.findall(r"[^\W_]+", unicodedata.normalize("NFC", query.casefold()))
+    if len(words) < 6:
+        return query
+    exact_frequency: Counter[str] = Counter()
+    stem_frequency: Counter[str] = Counter()
+    for document in corpus:
+        exact_frequency.update(document.keys())
+        stem_frequency.update({_stem(word) for word in document})
+    maximum = max(2, math.ceil(len(corpus) * 0.05))
+    informative = []
+    matched = []
+    for word in words:
+        normalized = terms(word)[0]
+        frequency = exact_frequency[normalized] or stem_frequency[_stem(normalized)]
+        if normalized not in _QUERY_STOPWORDS and frequency > 0:
+            matched.append(word)
+            if frequency <= maximum:
+                informative.append(word)
+    if len(set(informative)) < 2:
+        return query  # Preserve semantic and cross-language queries without literal matches.
+    # Keep the trailing subject/object even if common (e.g. the type of retained data).
+    retained = set(informative + matched[-3:]) | {"no", "not", "sin", "without"}
+    return " ".join(dict.fromkeys(word for word in words if word in retained))
+
+
 def bm25(query: str, corpus: Sequence[dict[str, int]]) -> list[float]:
     """Lucene-style positive IDF. Repeated query terms do not multiply contributions."""
     # Normalize existing indexed counts at query time: no mixed embedding space,
     # schema migration or stale authorization cache is introduced.
+    original = corpus
     normalized = []
     for document in corpus:
         counts: Counter[str] = Counter()
         for word, frequency in document.items():
             counts[_stem(word)] += frequency
         normalized.append(dict(counts))
-    corpus = normalized
+    query_terms = {word for word in terms(query) if word not in _QUERY_STOPWORDS}
+    exact = _bm25_terms(query_terms, original)
+    expanded = _bm25_terms({_stem(word) for word in query_terms}, normalized)
+    # Keep exact distinctions such as política/político; stemming is a secondary signal.
+    return [0.75 * a + 0.25 * b for a, b in zip(exact, expanded, strict=True)]
+
+
+def _bm25_terms(query_terms: set[str], corpus: Sequence[dict[str, int]]) -> list[float]:
     count = len(corpus)
     lengths = [sum(document.values()) for document in corpus]
     average = sum(lengths) / count if count else 0
     scores = [0.0] * count
     if not average:
         return scores
-    for term in sorted({_stem(word) for word in terms(query) if word not in _QUERY_STOPWORDS}):
+    for term in sorted(query_terms):
         frequency = sum(term in document for document in corpus)
         idf = math.log1p((count - frequency + 0.5) / (frequency + 0.5))
         for index, document in enumerate(corpus):
