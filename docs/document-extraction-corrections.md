@@ -70,3 +70,18 @@ circundante; no garantiza exhaustividad de listas que no quepan en la evidencia.
 La revisión también asigna `pdfplumber-docx-ocr-v3` a las nuevas extracciones para
 identificar el cambio de lectura y fragmentación; los registros históricos siguen
 con su identificador original.
+
+
+La regresión sintética v2 con el contrato de selección obtuvo inicialmente 7/8
+positivos y 10/10 abstenciones en desarrollo; el conjunto previamente observado
+`holdout` mantuvo 8/8 y 10/10. La abstención de desarrollo correspondía a una
+responsabilidad explícita expresada con un verbo distinto al de la pregunta.
+Se aclara al selector que debe reconocer expresiones equivalentes y obligaciones
+explícitas, conservando la prohibición de inferir datos ausentes. Esta calibración
+usa exclusivamente el caso de desarrollo; el documento adicional permanece sin
+inferir hasta terminarla. No se altera la validación literal de fuentes/citas.
+
+La primera aclaración genérica mantuvo 7/8 en desarrollo y se conserva como intento
+intermedio. Un ejemplo genérico de responsabilidad explícita, sin nombres, datos ni
+identificadores del corpus, corrige el diagnóstico; se repiten todos los casos antes
+de aceptar el cambio. Las abstenciones y la evidencia literal siguen siendo obligatorias.

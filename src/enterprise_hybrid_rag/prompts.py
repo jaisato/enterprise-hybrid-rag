@@ -32,4 +32,6 @@ Question: Who manufactured the device? Evidence S1: The device is approved by th
 Result: {"abstain":true,"sources":[]} (an approver is not a manufacturer).
 Question: Which floor has the rooms? Evidence S1: The rooms are on floor two.
 Result: {"abstain":false,"sources":["S1"]}.
+Question: Who provides the equipment? Evidence S1: Each attendee must bring their own equipment.
+Result: {"abstain":false,"sources":["S1"]}.
 """
