@@ -11,7 +11,7 @@ MAX_CHUNKS = 2000
 MAX_TEXT_CHARS = 1_000_000
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 150
-PARSER_VERSION: Literal["pdfplumber-docx-ocr-v2"] = "pdfplumber-docx-ocr-v2"
+PARSER_VERSION: Literal["pdfplumber-docx-ocr-v3"] = "pdfplumber-docx-ocr-v3"
 PDF = "application/pdf"
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 ErrorCode = Literal[
@@ -52,7 +52,7 @@ class ExtractedChunk(BaseModel):
 
 class Extraction(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    parser_version: Literal["pdfplumber-docx-ocr-v2"] = PARSER_VERSION
+    parser_version: Literal["pdfplumber-docx-ocr-v3"] = PARSER_VERSION
     chunks: Annotated[list[ExtractedChunk], Field(min_length=1, max_length=MAX_CHUNKS)]
 
 

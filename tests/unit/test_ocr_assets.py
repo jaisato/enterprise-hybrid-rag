@@ -24,7 +24,7 @@ def test_scanned_pdf_uses_local_spanish_english_ocr_and_preserves_page() -> None
         chunk.locator.confidence is not None and chunk.locator.confidence > 60
         for chunk in result.chunks
     )
-    assert result.parser_version == "pdfplumber-docx-ocr-v2"
+    assert result.parser_version == "pdfplumber-docx-ocr-v3"
 
 
 async def test_ocr_works_inside_the_resource_limited_child() -> None:
