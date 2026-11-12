@@ -85,3 +85,16 @@ La primera aclaración genérica mantuvo 7/8 en desarrollo y se conserva como in
 intermedio. Un ejemplo genérico de responsabilidad explícita, sin nombres, datos ni
 identificadores del corpus, corrige el diagnóstico; se repiten todos los casos antes
 de aceptar el cambio. Las abstenciones y la evidencia literal siguen siendo obligatorias.
+
+
+El primer documento reservado (`enterprise-independent-v1`, informe de 2017)
+falló con 5/8 positivos y 5/5 negativos en `a722cc3`. Se conserva ese resultado.
+Desde este diagnóstico pasa a ser corpus de regresión; no se presenta su repetición
+como aceptación independiente. Los tres fallos perdían el predicado de la pregunta
+y priorizaban la referencia al documento/año en el reranking, aunque la extracción
+incluía el texto correcto. Se conservan intactos el predicado y la estructura de la
+pregunta antes de atribuciones finales breves como «según», «mencionado en» o
+«descrito en» (también en inglés). Se excluyen prefijos demasiado cortos, negaciones
+y preguntas compuestas. La pregunta original se conserva en embedding y generación.
+El diagnóstico sitúa ahora los tres fragmentos correctos en primer lugar, sin bajar
+el umbral, aumentar candidatos ni añadir una segunda inferencia por fragmento.
