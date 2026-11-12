@@ -44,7 +44,10 @@ def validate_scores(scores: list[float], count: int) -> None:
 class LocalReranker:
     model_id = RERANK_MODEL_ID
 
-    def __init__(self, directory: Path | None = None) -> None:
+    def __init__(self, directory: Path | None = None, *, cache_entries: int = CACHE_SIZE) -> None:
+        if not 0 <= cache_entries <= 8192:
+            raise ValueError("Reranker cache entries must be between 0 and 8192")
+        self._cache_entries = cache_entries
         self.directory = directory if directory is not None else model_directory()
         self._lock = threading.Lock()
         self._capacity = threading.BoundedSemaphore(MAX_PENDING)
@@ -73,6 +76,8 @@ class LocalReranker:
         self._tokenizer, self._session = tokenizer, session
 
     def _cached(self, keys: list[tuple[bytes, bytes]]) -> dict[tuple[bytes, bytes], float]:
+        if self._cache_entries == 0:
+            return {}
         now = time.monotonic()
         values = {}
         with self._cache_lock:
@@ -164,10 +169,10 @@ class LocalReranker:
             if time.monotonic() > deadline:
                 raise RerankError("Reranking timed out")
             with self._cache_lock:
-                for key, value in computed.items():
+                for key, value in computed.items() if self._cache_entries else ():
                     self._cache[key] = (value, time.monotonic() + CACHE_SECONDS)
                     self._cache.move_to_end(key)
-                while len(self._cache) > CACHE_SIZE:
+                while len(self._cache) > self._cache_entries:
                     self._cache.popitem(last=False)
             values.update(computed)
             return [values[key] for key in keys]

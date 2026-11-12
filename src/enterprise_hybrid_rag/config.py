@@ -91,6 +91,7 @@ class LLMSettings(BaseSettings):
 
 
 class Settings(LLMSettings):
+    rerank_cache_entries: int = Field(default=2048, ge=0, le=8192)
     answer_mode: Literal["extractive", "abstractive"] = "extractive"
     ui_directory: Path | None = None
 

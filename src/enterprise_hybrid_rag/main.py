@@ -56,7 +56,11 @@ def create_app(
         pool = database if database is not None else Database(config)
         app.state.database = pool
         app.state.embedder = embedder if embedder is not None else LocalEmbedder()
-        app.state.reranker = reranker if reranker is not None else LocalReranker()
+        app.state.reranker = (
+            reranker
+            if reranker is not None
+            else LocalReranker(cache_entries=config.rerank_cache_entries)
+        )
         llm = (
             generator
             if generator is not None

@@ -77,3 +77,9 @@ antes de liberar admisión, incluso si una falla; cada ejecución nativa conserv
 temporizador y el mismo presupuesto total de 15 segundos. Los logits no cambian por
 el paralelismo porque no hay padding entre pares. Se mide separadamente una carga
 con consultas nuevas para no atribuir a la caché capacidad de inferencia en frío.
+
+Set `RERANK_CACHE_ENTRIES=0` to disable the score cache for capacity measurements
+that require native inference on every request. The default remains 2048 entries;
+configuration is bounded at 8192. This does not change authorization, quotas,
+queue admission or the inference deadline. Do not describe a repeated-query
+measurement with the default cache as uncached throughput.

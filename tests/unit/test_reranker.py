@@ -97,7 +97,7 @@ def test_cached_scores_follow_content_and_query_without_caching_results(monkeypa
 def test_cache_expires_evicts_and_does_not_publish_failed_native_work(monkeypatch, tmp_path):
     monkeypatch.setattr(reranking, "NATIVE_WORKERS", 1)
     model, _, session = fake_model(monkeypatch, tmp_path)
-    monkeypatch.setattr(reranking, "CACHE_SIZE", 2)
+    model._cache_entries = 2
     assert model.score("q", ["a", "b"]) == [-2.0, -2.0]
     assert model.score("q", ["a"]) == [-2.0]  # a is most recently used
     model.score("q", ["c"])
@@ -245,3 +245,18 @@ def test_deadline_stops_between_batches(monkeypatch: pytest.MonkeyPatch, tmp_pat
 def test_search_rerank_window_validation(values: dict[str, int]) -> None:
     with pytest.raises(ValidationError):
         SearchRequest(query="x", rerank=True, **values)
+
+
+def test_disabled_cache_repeats_native_work_and_still_deduplicates_one_call(monkeypatch, tmp_path):
+    _, _, session = fake_model(monkeypatch, tmp_path)
+    model = LocalReranker(tmp_path, cache_entries=0)
+    assert model.score("q", ["a", "a"]) == [-2.0, -2.0]
+    assert model.score("q", ["a"]) == [-2.0]
+    assert session.run.call_count == 2
+    assert not model._cache
+
+
+@pytest.mark.parametrize("entries", [-1, 8193])
+def test_rejects_invalid_cache_capacity(entries):
+    with pytest.raises(ValueError, match="cache entries"):
+        LocalReranker(cache_entries=entries)
