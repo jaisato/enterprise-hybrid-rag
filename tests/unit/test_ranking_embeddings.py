@@ -180,3 +180,13 @@ def test_query_focus_uses_only_authorized_term_statistics_and_retains_negation()
 def test_stemming_cannot_erase_exact_lexical_distinctions():
     corpus = [term_counts("partidos políticos donaciones"), term_counts("política de privacidad")]
     assert bm25("políticos", corpus)[0] > bm25("políticos", corpus)[1]
+
+
+def test_focused_query_ignores_unicode_letters_that_normalize_to_no_tokens():
+    from enterprise_hybrid_rag.ranking import focused_query, term_counts
+
+    corpus = [term_counts("retention payment policy")]
+    assert (
+        focused_query("what is the retention payment policy ͺ", corpus)
+        == "retention payment policy"
+    )
