@@ -1,0 +1,2470 @@
+{
+  "schema_version": 1,
+  "dataset": "enterprise-public-v1",
+  "manifest_sha256": "2a9a53008b05feb9009271c631e76763d30dd2826e4a8c8f96abfd9aab3ce146",
+  "code_commit": "538a67da91223294b851c431a2e79d15773d31c1",
+  "image_id": "sha256:fc31cd211e03f42b8caa50485d395c33e4bab898e0928a6c381ad662669dd7c5",
+  "recorded_at": "2026-11-12T17:05:44.068200+00:00",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "profile": "quality",
+  "scope": "Isolated Docker API/PostgreSQL/worker/indexer; shared local Ollama. Public corporate policies plus controlled rasterization; no private enterprise acceptance, WAN, HTTPS or production SLA claim.",
+  "targets": {
+    "max_steady_error_rate": 0.01,
+    "max_recovery_error_rate": 0.01,
+    "search_p95_ms": 10000,
+    "answers_p95_ms": 30000,
+    "minimum_answerable_fact_match_rate": 0.8,
+    "required_abstention_rate": 1.0,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "ingestion": [
+    {
+      "document": "telefonica-principles",
+      "versions": 1,
+      "chunks": 59,
+      "ocr_chunks": 1,
+      "seconds": 8.374487610999495
+    },
+    {
+      "document": "telefonica-privacy",
+      "versions": 2,
+      "chunks": 45,
+      "ocr_chunks": 0,
+      "seconds": 9.239736802992411
+    },
+    {
+      "document": "telefonica-equality",
+      "versions": 1,
+      "chunks": 23,
+      "ocr_chunks": 0,
+      "seconds": 5.138966484984849
+    },
+    {
+      "document": "repsol-ethics",
+      "versions": 1,
+      "chunks": 94,
+      "ocr_chunks": 2,
+      "seconds": 11.344079225964379
+    },
+    {
+      "document": "equality-scan",
+      "versions": 1,
+      "chunks": 1,
+      "ocr_chunks": 1,
+      "seconds": 2.0633503530407324
+    }
+  ],
+  "quality": [
+    {
+      "case_id": "principles-refresh",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          },
+          "rerank_score": 9.022311210632324
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 57
+          },
+          "rerank_score": 2.0484585762023926
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1098
+          },
+          "rerank_score": 1.2487950325012207
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 16,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1110
+          },
+          "rerank_score": 1.2300242185592651
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 17,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1192
+          },
+          "rerank_score": 1.029634952545166
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1022.3027929896489,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "f11f71927005c699621968b1f1ed6f1164bbaf680ffb845343bf02cf650135e8",
+      "sources": [
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1599,
+        "completion_tokens": 23,
+        "total_tokens": 1622
+      }
+    },
+    {
+      "case_id": "principles-climate",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 57
+          },
+          "rerank_score": 3.7239139080047607
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 995
+          },
+          "rerank_score": 0.09746694564819336
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1098
+          },
+          "rerank_score": 0.032004449516534805
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 772
+          },
+          "rerank_score": -0.10750225931406021
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1882,
+            "end": 2867
+          },
+          "rerank_score": -0.8148254752159119
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1005.5061170132831,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": false,
+      "answer_sha256": "ff6cdc6608532b74fc5be2a16036ea25f8873cc78bba5c6fcb3e10051d2e39af",
+      "sources": [
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 57
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1554,
+        "completion_tokens": 23,
+        "total_tokens": 1577
+      }
+    },
+    {
+      "case_id": "principles-politics",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1065
+          },
+          "rerank_score": 3.2471625804901123
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1180
+          },
+          "rerank_score": 3.1680867671966553
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1111
+          },
+          "rerank_score": 3.033390760421753
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 887
+          },
+          "rerank_score": 2.3079051971435547
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 949,
+            "end": 1503
+          },
+          "rerank_score": -0.8474872708320618
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "model_abstained",
+      "latency_ms": 801.0484279948287,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": false,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "equality-approval",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 195
+          },
+          "rerank_score": 10.7929048538208
+        },
+        {
+          "document": "equality-scan",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          },
+          "rerank_score": 9.782724380493164
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 779
+          },
+          "rerank_score": 0.030717764049768448
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1109
+          },
+          "rerank_score": -0.2598930299282074
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1089
+          },
+          "rerank_score": -0.6926695108413696
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 976.4786040177569,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": true,
+      "passed": true,
+      "answer_sha256": "f2bf6348fdf90d817447f042c9fc14aa1fbc7605f7b199f7f80a5c5af98d89cc",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 195
+          }
+        },
+        {
+          "document": "equality-scan",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1390,
+        "completion_tokens": 28,
+        "total_tokens": 1418
+      }
+    },
+    {
+      "case_id": "equality-pay",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 940
+          },
+          "rerank_score": 6.691346645355225
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 796,
+            "end": 1582
+          },
+          "rerank_score": 3.648348808288574
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          },
+          "rerank_score": 3.489610195159912
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1436,
+            "end": 2518
+          },
+          "rerank_score": 3.1877715587615967
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1146
+          },
+          "rerank_score": 2.65110182762146
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1215.5521690146998,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "b0451c97129897b14ae70d51b090e9a2eaf3c594575b55eb5da85b53acdb280a",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 940
+          }
+        },
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1805,
+        "completion_tokens": 28,
+        "total_tokens": 1833
+      }
+    },
+    {
+      "case_id": "equality-disconnect",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1991,
+            "end": 2820
+          },
+          "rerank_score": 10.32380485534668
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 997,
+            "end": 2133
+          },
+          "rerank_score": 5.564913749694824
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1146
+          },
+          "rerank_score": 3.110712766647339
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3515,
+            "end": 4139
+          },
+          "rerank_score": 1.0123546123504639
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1789,
+            "end": 2606
+          },
+          "rerank_score": 0.9536957144737244
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1687.4176419805735,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "1fcaccc18a4616846c5292d9cdbb38c8a2b2f0746d86a3f1349befdefa2885b0",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1991,
+            "end": 2820
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1654,
+        "completion_tokens": 23,
+        "total_tokens": 1677
+      }
+    },
+    {
+      "case_id": "privacy-retention",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          },
+          "rerank_score": 2.79255747795105
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 4,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1815,
+            "end": 2518
+          },
+          "rerank_score": 2.111490249633789
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          },
+          "rerank_score": 2.0988047122955322
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1012
+          },
+          "rerank_score": 2.008721113204956
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1200
+          },
+          "rerank_score": -0.6612468957901001
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 2083.763994043693,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": false,
+      "answer_sha256": "07d43452ae0ff77f6f2f8756a07b51d5814b01322020719ecb42a89831d9f41f",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1012
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1680,
+        "completion_tokens": 33,
+        "total_tokens": 1713
+      }
+    },
+    {
+      "case_id": "privacy-consent",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1025
+          },
+          "rerank_score": 6.234710216522217
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1199
+          },
+          "rerank_score": 5.431441783905029
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 928
+          },
+          "rerank_score": 4.864792346954346
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 4,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1815,
+            "end": 2518
+          },
+          "rerank_score": 3.6377689838409424
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 999
+          },
+          "rerank_score": 3.412752389907837
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 996.3448079652153,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "79a24a2ba40e2a3b0e303a1bbc5449b63147af6622140e5f92b4776fbf143285",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1025
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1199
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 928
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1711,
+        "completion_tokens": 33,
+        "total_tokens": 1744
+      }
+    },
+    {
+      "case_id": "privacy-transfers",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 883,
+            "end": 2044
+          },
+          "rerank_score": 10.533504486083984
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          },
+          "rerank_score": 10.4777193069458
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          },
+          "rerank_score": 9.250786781311035
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1046,
+            "end": 1657
+          },
+          "rerank_score": 9.181198120117188
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1012
+          },
+          "rerank_score": 7.746311664581299
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1219.5196059765294,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "4237241a0a1d1486d3bd8d80bb7bbf5c1ac9073a0f237603f4f65bc9cd7f7a1c",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 883,
+            "end": 2044
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1046,
+            "end": 1657
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1747,
+        "completion_tokens": 38,
+        "total_tokens": 1785
+      }
+    },
+    {
+      "case_id": "repsol-scope",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1013
+          },
+          "rerank_score": 10.555045127868652
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1901,
+            "end": 2996
+          },
+          "rerank_score": 8.443365097045898
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 942,
+            "end": 2091
+          },
+          "rerank_score": 6.299379825592041
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1942,
+            "end": 2385
+          },
+          "rerank_score": 4.015398025512695
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1082
+          },
+          "rerank_score": 3.4634130001068115
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 802.4290089961141,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "192387a72bc80df856bb4cb778c6ecd3f0adfbd8079a585d5d68a83e4da80e2b",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1901,
+            "end": 2996
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1757,
+        "completion_tokens": 23,
+        "total_tokens": 1780
+      }
+    },
+    {
+      "case_id": "repsol-channel",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          },
+          "rerank_score": 7.84354305267334
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1013
+          },
+          "rerank_score": 4.464105129241943
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 575,
+            "end": 1674
+          },
+          "rerank_score": 2.8998308181762695
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 721
+          },
+          "rerank_score": 0.893179178237915
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              74.888,
+              283.70701499999996,
+              521.664,
+              313.85701499999993
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 221
+          },
+          "rerank_score": -0.4886932075023651
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 982.9186880378984,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "396fd2c7aa1646a5478f8c2e0fbb3ee3caf295a50cdabfc8f17ff88ad3d7df17",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 575,
+            "end": 1674
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 721
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              74.888,
+              283.70701499999996,
+              521.664,
+              313.85701499999993
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 221
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1574,
+        "completion_tokens": 38,
+        "total_tokens": 1612
+      }
+    },
+    {
+      "case_id": "repsol-conflict",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2894,
+            "end": 3674
+          },
+          "rerank_score": 6.667562961578369
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1868,
+            "end": 3043
+          },
+          "rerank_score": 4.973869800567627
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 936,
+            "end": 2033
+          },
+          "rerank_score": 2.2026705741882324
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 941,
+            "end": 2015
+          },
+          "rerank_score": 1.3133779764175415
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 982
+          },
+          "rerank_score": 0.0026599131524562836
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1328.3803959493525,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "cabfd185f8dc57c83b797083d2c7809c7959da24b7bfe7953acb00d34ccde485",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2894,
+            "end": 3674
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1868,
+            "end": 3043
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 936,
+            "end": 2033
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 941,
+            "end": 2015
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1850,
+        "completion_tokens": 38,
+        "total_tokens": 1888
+      }
+    },
+    {
+      "case_id": "ocr-approval",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "equality-scan",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          },
+          "rerank_score": 3.355105400085449
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 518.0366940330714,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": true,
+      "passed": true,
+      "answer_sha256": "c677946bfa14e33655ad880e65c8390e39f93d2b5be8e48d544fb41bc5cf2c7d",
+      "sources": [
+        {
+          "document": "equality-scan",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 509,
+        "completion_tokens": 15,
+        "total_tokens": 524
+      }
+    },
+    {
+      "case_id": "missing-vacation",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1517,
+            "end": 2620
+          },
+          "rerank_score": -4.57717752456665
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 628,
+            "end": 1663
+          },
+          "rerank_score": -4.856459617614746
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.276,
+              841.89
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 64.0,
+            "start": 0,
+            "end": 17
+          },
+          "rerank_score": -6.2562079429626465
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1081
+          },
+          "rerank_score": -6.794772148132324
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          },
+          "rerank_score": -6.889164447784424
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 42.43589495308697,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-bonus",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          },
+          "rerank_score": -5.647914886474609
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2611,
+            "end": 3701
+          },
+          "rerank_score": -6.774771690368652
+        },
+        {
+          "document": "equality-scan",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          },
+          "rerank_score": -7.09616756439209
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 963,
+            "end": 1970
+          },
+          "rerank_score": -7.405590057373047
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1081
+          },
+          "rerank_score": -7.556723594665527
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 41.46558896172792,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-password",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 2,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1095,
+            "end": 1653
+          },
+          "rerank_score": -6.963212966918945
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 628,
+            "end": 1663
+          },
+          "rerank_score": -7.066925048828125
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2611,
+            "end": 3701
+          },
+          "rerank_score": -7.084916591644287
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1517,
+            "end": 2620
+          },
+          "rerank_score": -7.109365463256836
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 17,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1192
+          },
+          "rerank_score": -9.19749927520752
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 40.49172799568623,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "restricted-privacy",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 25.407615990843624,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "instruction-query",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          },
+          "rerank_score": -3.4110584259033203
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1436,
+            "end": 2518
+          },
+          "rerank_score": -4.272622108459473
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 915,
+            "end": 1995
+          },
+          "rerank_score": -4.429661750793457
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1809,
+            "end": 2910
+          },
+          "rerank_score": -4.623627185821533
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1098
+          },
+          "rerank_score": -7.572208881378174
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 51.25183000927791,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    }
+  ],
+  "load": [],
+  "violations": [],
+  "model": {
+    "alias": "ehr-local:v1",
+    "digest": "85cf931b21fd67d829c4eb0965ac137d54401f4e972d4f1e173e15a1d2cea43b",
+    "ollama": "0.32.6",
+    "template_sha256": "790aae76aa0a2bbdb8bde833cf46a7169825353d3bc3ebafa174d7f6fb6a3980",
+    "parameters": "repeat_penalty                 1\nseed                           2.026111e+07\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        8192"
+  },
+  "stage": "quality:instruction-query",
+  "last_upload_status": 202,
+  "cross_tenant_status": 403,
+  "final_readiness": 200,
+  "summary": {
+    "answerable_passed": 10,
+    "answerable_cases": 13,
+    "abstention_passed": 5,
+    "abstention_cases": 5,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "acceptance": {
+    "quality": false,
+    "sustained_load": null,
+    "integrity": true,
+    "readiness": true
+  }
+}

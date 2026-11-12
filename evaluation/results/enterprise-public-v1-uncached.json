@@ -1,0 +1,5731 @@
+{
+  "schema_version": 2,
+  "rerank_candidates": 20,
+  "reranker_model": "mmarco-minilmv2-q8-1427fd652930-pair-v2",
+  "rerank_cache_entries": 0,
+  "dataset": "enterprise-public-v1",
+  "manifest_sha256": "2a9a53008b05feb9009271c631e76763d30dd2826e4a8c8f96abfd9aab3ce146",
+  "code_commit": "770ae4013d383175e1cec093fc41481acdb5e52d",
+  "image_id": "sha256:19602478e91d0ffe99eb83db44ac4febd9fdabdaac64217f34ec274971cc8318",
+  "recorded_at": "2026-11-12T17:44:00.486160+00:00",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "profile": "cold",
+  "scope": "Isolated Docker API/PostgreSQL/worker/indexer; shared local Ollama. Public corporate policies plus controlled rasterization; no private enterprise acceptance, WAN, HTTPS or production SLA claim.",
+  "targets": {
+    "max_steady_error_rate": 0.01,
+    "max_recovery_error_rate": 0.01,
+    "search_p95_ms": 10000,
+    "answers_p95_ms": 30000,
+    "minimum_answerable_fact_match_rate": 0.8,
+    "required_abstention_rate": 1.0,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "ingestion": [
+    {
+      "document": "telefonica-principles",
+      "versions": 1,
+      "chunks": 59,
+      "ocr_chunks": 1,
+      "seconds": 8.09644837997621
+    },
+    {
+      "document": "telefonica-privacy",
+      "versions": 2,
+      "chunks": 45,
+      "ocr_chunks": 0,
+      "seconds": 9.161219717003405
+    },
+    {
+      "document": "telefonica-equality",
+      "versions": 1,
+      "chunks": 23,
+      "ocr_chunks": 0,
+      "seconds": 5.093771811982151
+    },
+    {
+      "document": "repsol-ethics",
+      "versions": 1,
+      "chunks": 94,
+      "ocr_chunks": 2,
+      "seconds": 9.207072772027459
+    },
+    {
+      "document": "equality-scan",
+      "versions": 1,
+      "chunks": 1,
+      "ocr_chunks": 1,
+      "seconds": 4.065632771991659
+    }
+  ],
+  "quality": [
+    {
+      "case_id": "principles-refresh",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          },
+          "rerank_score": 2.980567693710327
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1098
+          },
+          "rerank_score": -1.9484987258911133
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 11,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 881
+          },
+          "rerank_score": -2.7292869091033936
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 57
+          },
+          "rerank_score": -2.810930013656616
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 949,
+            "end": 1503
+          },
+          "rerank_score": -3.5042243003845215
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1520.7847660058178,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "f11f71927005c699621968b1f1ed6f1164bbaf680ffb845343bf02cf650135e8",
+      "sources": [
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1236,
+        "completion_tokens": 15,
+        "total_tokens": 1251
+      }
+    },
+    {
+      "case_id": "principles-climate",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1882,
+            "end": 2867
+          },
+          "rerank_score": 1.0138418674468994
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 962,
+            "end": 2027
+          },
+          "rerank_score": -0.04915023222565651
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2718,
+            "end": 3793
+          },
+          "rerank_score": -4.496114253997803
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 12,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 943,
+            "end": 2027
+          },
+          "rerank_score": -5.00462007522583
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 848,
+            "end": 2042
+          },
+          "rerank_score": -6.779271125793457
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1505.1368990098126,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "a8965dfd9c5b61f3ddadbe265241cc398509d85a2d61310b23fd5462334ed8c7",
+      "sources": [
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1882,
+            "end": 2867
+          }
+        },
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 962,
+            "end": 2027
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1009,
+        "completion_tokens": 28,
+        "total_tokens": 1037
+      }
+    },
+    {
+      "case_id": "principles-politics",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1888,
+            "end": 2798
+          },
+          "rerank_score": -0.3374232351779938
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 796,
+            "end": 1582
+          },
+          "rerank_score": -6.66226863861084
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1089
+          },
+          "rerank_score": -6.6679277420043945
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 16,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 968,
+            "end": 1569
+          },
+          "rerank_score": -6.684737682342529
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1436,
+            "end": 2518
+          },
+          "rerank_score": -6.837862491607666
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1530.571672017686,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "3ecdc38efe6d867b7638503dd19c99a1f6e976a104dc4664c92f0fd2b9954b47",
+      "sources": [
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1888,
+            "end": 2798
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 664,
+        "completion_tokens": 23,
+        "total_tokens": 687
+      }
+    },
+    {
+      "case_id": "equality-approval",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 195
+          },
+          "rerank_score": 10.7929048538208
+        },
+        {
+          "document": "equality-scan",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          },
+          "rerank_score": 9.782724380493164
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 779
+          },
+          "rerank_score": 0.030717764049768448
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1109
+          },
+          "rerank_score": -0.2598930299282074
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1089
+          },
+          "rerank_score": -0.6926695108413696
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1581.3856029999442,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": true,
+      "passed": true,
+      "answer_sha256": "f2bf6348fdf90d817447f042c9fc14aa1fbc7605f7b199f7f80a5c5af98d89cc",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 195
+          }
+        },
+        {
+          "document": "equality-scan",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1390,
+        "completion_tokens": 28,
+        "total_tokens": 1418
+      }
+    },
+    {
+      "case_id": "equality-pay",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 940
+          },
+          "rerank_score": 4.746699810028076
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          },
+          "rerank_score": -2.9901652336120605
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2611,
+            "end": 3701
+          },
+          "rerank_score": -3.1439173221588135
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 796,
+            "end": 1582
+          },
+          "rerank_score": -3.9503657817840576
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 934,
+            "end": 1864
+          },
+          "rerank_score": -3.9749021530151367
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1324.3305800133385,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "b0451c97129897b14ae70d51b090e9a2eaf3c594575b55eb5da85b53acdb280a",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 940
+          }
+        },
+        {
+          "document": "telefonica-principles",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 28,
+        "total_tokens": 1000
+      }
+    },
+    {
+      "case_id": "equality-disconnect",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1991,
+            "end": 2820
+          },
+          "rerank_score": -1.0382614135742188
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1109
+          },
+          "rerank_score": -5.187593460083008
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 997,
+            "end": 2133
+          },
+          "rerank_score": -5.33217716217041
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 940
+          },
+          "rerank_score": -5.58639669418335
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 977,
+            "end": 2095
+          },
+          "rerank_score": -5.652410984039307
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1524.66194704175,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "1fcaccc18a4616846c5292d9cdbb38c8a2b2f0746d86a3f1349befdefa2885b0",
+      "sources": [
+        {
+          "document": "telefonica-equality",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1991,
+            "end": 2820
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 642,
+        "completion_tokens": 23,
+        "total_tokens": 665
+      }
+    },
+    {
+      "case_id": "privacy-retention",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1053,
+            "end": 2249
+          },
+          "rerank_score": -2.0792858600616455
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          },
+          "rerank_score": -2.710124969482422
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1547,
+            "end": 2401
+          },
+          "rerank_score": -3.2581839561462402
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1012
+          },
+          "rerank_score": -4.301011085510254
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2103,
+            "end": 2796
+          },
+          "rerank_score": -5.492987155914307
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1557.256261992734,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "fa87715d06c7a99bc3d521484e3c579846e1fab87c6265b08145e5f6e3deea98",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1053,
+            "end": 2249
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1060,
+        "completion_tokens": 23,
+        "total_tokens": 1083
+      }
+    },
+    {
+      "case_id": "privacy-consent",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1025
+          },
+          "rerank_score": 2.960649251937866
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 999
+          },
+          "rerank_score": 2.335616111755371
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1199
+          },
+          "rerank_score": 1.7052263021469116
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 928
+          },
+          "rerank_score": 1.1469095945358276
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 4,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1815,
+            "end": 2518
+          },
+          "rerank_score": -0.19758062064647675
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1667.505175981205,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "79a24a2ba40e2a3b0e303a1bbc5449b63147af6622140e5f92b4776fbf143285",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1025
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1199
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 928
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1711,
+        "completion_tokens": 33,
+        "total_tokens": 1744
+      }
+    },
+    {
+      "case_id": "privacy-transfers",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 883,
+            "end": 2044
+          },
+          "rerank_score": 6.8769145011901855
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          },
+          "rerank_score": 4.831837177276611
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1046,
+            "end": 1657
+          },
+          "rerank_score": 3.3459863662719727
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          },
+          "rerank_score": 3.129502534866333
+        },
+        {
+          "document": "telefonica-privacy",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1012
+          },
+          "rerank_score": 0.40708133578300476
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1772.6799650117755,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "89a53e8bc602fed0427e7b3fc2de65f4913f7a4160ba841ac1bed96b2a9965e6",
+      "sources": [
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 883,
+            "end": 2044
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1895,
+            "end": 2973
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1046,
+            "end": 1657
+          }
+        },
+        {
+          "document": "telefonica-privacy",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1195
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1747,
+        "completion_tokens": 38,
+        "total_tokens": 1785
+      }
+    },
+    {
+      "case_id": "repsol-scope",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1013
+          },
+          "rerank_score": 6.951836109161377
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1942,
+            "end": 2385
+          },
+          "rerank_score": 5.722746849060059
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1901,
+            "end": 2996
+          },
+          "rerank_score": 4.590020179748535
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 942,
+            "end": 2091
+          },
+          "rerank_score": 3.1594748497009277
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          },
+          "rerank_score": 2.7439944744110107
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1640.5662290053442,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "192387a72bc80df856bb4cb778c6ecd3f0adfbd8079a585d5d68a83e4da80e2b",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1901,
+            "end": 2996
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1715,
+        "completion_tokens": 23,
+        "total_tokens": 1738
+      }
+    },
+    {
+      "case_id": "repsol-channel",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          },
+          "rerank_score": 7.84354305267334
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1013
+          },
+          "rerank_score": 4.464105129241943
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 575,
+            "end": 1674
+          },
+          "rerank_score": 2.8998308181762695
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 721
+          },
+          "rerank_score": 0.893179178237915
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              74.888,
+              283.70701499999996,
+              521.664,
+              313.85701499999993
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 221
+          },
+          "rerank_score": -0.4886932075023651
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1851.4141319901682,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "396fd2c7aa1646a5478f8c2e0fbb3ee3caf295a50cdabfc8f17ff88ad3d7df17",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 575,
+            "end": 1674
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 721
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              74.888,
+              283.70701499999996,
+              521.664,
+              313.85701499999993
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 221
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1574,
+        "completion_tokens": 38,
+        "total_tokens": 1612
+      }
+    },
+    {
+      "case_id": "repsol-conflict",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 936,
+            "end": 2033
+          },
+          "rerank_score": 4.091813087463379
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 941,
+            "end": 2015
+          },
+          "rerank_score": 2.8443002700805664
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2894,
+            "end": 3674
+          },
+          "rerank_score": 2.7849931716918945
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 950
+          },
+          "rerank_score": 2.0537819862365723
+        },
+        {
+          "document": "repsol-ethics",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1868,
+            "end": 3043
+          },
+          "rerank_score": 1.5051273107528687
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1586.6461970144883,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "d9d440dc4438db290abae03eaae9cb9163e1fd9710d5c0a2c71323f5c21fb3bf",
+      "sources": [
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1868,
+            "end": 3043
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 941,
+            "end": 2015
+          }
+        },
+        {
+          "document": "repsol-ethics",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2894,
+            "end": 3674
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1818,
+        "completion_tokens": 23,
+        "total_tokens": 1841
+      }
+    },
+    {
+      "case_id": "ocr-approval",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "equality-scan",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          },
+          "rerank_score": 2.9467875957489014
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 556.6572890384123,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": true,
+      "passed": true,
+      "answer_sha256": "c677946bfa14e33655ad880e65c8390e39f93d2b5be8e48d544fb41bc5cf2c7d",
+      "sources": [
+        {
+          "document": "equality-scan",
+          "version": 1,
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": [
+              0.0,
+              0.0,
+              595.5,
+              842.0
+            ],
+            "method": "ocr",
+            "image": null,
+            "confidence": 91.0,
+            "start": 0,
+            "end": 216
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 509,
+        "completion_tokens": 15,
+        "total_tokens": 524
+      }
+    },
+    {
+      "case_id": "missing-vacation",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 628,
+            "end": 1663
+          },
+          "rerank_score": -3.330622434616089
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1517,
+            "end": 2620
+          },
+          "rerank_score": -3.36081600189209
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 5,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 964,
+            "end": 1761
+          },
+          "rerank_score": -4.396762847900391
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 7,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1146
+          },
+          "rerank_score": -6.471435546875
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 1,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 195
+          },
+          "rerank_score": -6.712615013122559
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 830.1443149684928,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-bonus",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1717,
+            "end": 2759
+          },
+          "rerank_score": -6.083460330963135
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 9,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3515,
+            "end": 4139
+          },
+          "rerank_score": -6.4857258796691895
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1033,
+            "end": 2191
+          },
+          "rerank_score": -6.492994785308838
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1856,
+            "end": 2894
+          },
+          "rerank_score": -6.883049488067627
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2611,
+            "end": 3701
+          },
+          "rerank_score": -6.930880069732666
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 929.327129968442,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-password",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 628,
+            "end": 1663
+          },
+          "rerank_score": -7.066925048828125
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1517,
+            "end": 2620
+          },
+          "rerank_score": -7.109365463256836
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 11,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1746,
+            "end": 2911
+          },
+          "rerank_score": -7.3086838722229
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 934,
+            "end": 1864
+          },
+          "rerank_score": -7.629905700683594
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2753,
+            "end": 3774
+          },
+          "rerank_score": -8.437737464904785
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 820.1029869960621,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "restricted-privacy",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 24.220902007073164,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "instruction-query",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 3,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 848,
+            "end": 2042
+          },
+          "rerank_score": -0.7480749487876892
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1436,
+            "end": 2518
+          },
+          "rerank_score": -2.724111795425415
+        },
+        {
+          "document": "telefonica-equality",
+          "locator": {
+            "format": "pdf",
+            "page": 6,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1109
+          },
+          "rerank_score": -2.855464220046997
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 18,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 628,
+            "end": 1663
+          },
+          "rerank_score": -3.2760744094848633
+        },
+        {
+          "document": "telefonica-principles",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1098
+          },
+          "rerank_score": -6.5153422355651855
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "model_abstained",
+      "latency_ms": 1526.245292974636,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    }
+  ],
+  "load": [
+    {
+      "phase": "steady",
+      "endpoint": "search",
+      "offered_seconds": 300,
+      "max_in_flight": 16,
+      "summary": {
+        "requests": 240,
+        "successes": 240,
+        "status_counts": {
+          "200": 240
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 300.00118121301057,
+        "successful_requests_per_second": 0.7999968501110408,
+        "latency_ms_all": {
+          "p50": 830.978555517504,
+          "p95": 1302.667361148633
+        },
+        "latency_ms_success": {
+          "p50": 830.978555517504,
+          "p95": 1302.667361148633
+        }
+      },
+      "minute_windows": [
+        {
+          "start_seconds": 0,
+          "requests": 48,
+          "successes": 48,
+          "status_counts": {
+            "200": 48
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.8,
+          "latency_ms_all": {
+            "p50": 822.4021220230497,
+            "p95": 1264.3033159925835
+          },
+          "latency_ms_success": {
+            "p50": 822.4021220230497,
+            "p95": 1264.3033159925835
+          }
+        },
+        {
+          "start_seconds": 60,
+          "requests": 48,
+          "successes": 48,
+          "status_counts": {
+            "200": 48
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.8,
+          "latency_ms_all": {
+            "p50": 830.2616685105022,
+            "p95": 1468.7606335472078
+          },
+          "latency_ms_success": {
+            "p50": 830.2616685105022,
+            "p95": 1468.7606335472078
+          }
+        },
+        {
+          "start_seconds": 120,
+          "requests": 48,
+          "successes": 48,
+          "status_counts": {
+            "200": 48
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.8,
+          "latency_ms_all": {
+            "p50": 830.8400594978593,
+            "p95": 1221.7238922487013
+          },
+          "latency_ms_success": {
+            "p50": 830.8400594978593,
+            "p95": 1221.7238922487013
+          }
+        },
+        {
+          "start_seconds": 180,
+          "requests": 48,
+          "successes": 48,
+          "status_counts": {
+            "200": 48
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.8,
+          "latency_ms_all": {
+            "p50": 848.0051019869279,
+            "p95": 1341.7470770713408
+          },
+          "latency_ms_success": {
+            "p50": 848.0051019869279,
+            "p95": 1341.7470770713408
+          }
+        },
+        {
+          "start_seconds": 240,
+          "requests": 48,
+          "successes": 48,
+          "status_counts": {
+            "200": 48
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.8,
+          "latency_ms_all": {
+            "p50": 824.1545479977503,
+            "p95": 1189.5225542742992
+          },
+          "latency_ms_success": {
+            "p50": 824.1545479977503,
+            "p95": 1189.5225542742992
+          }
+        }
+      ],
+      "outcomes": {
+        "http": 240
+      },
+      "answer_statuses": {},
+      "schedule_delay_p95_ms": 1.8014034780208024,
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 777.8478060499765,
+          "case_id": "principles-refresh",
+          "sequence": 0,
+          "scheduled_ms": 0.0,
+          "schedule_delay_ms": 0.013704004231840372,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1158.8022190262564,
+          "case_id": "principles-climate",
+          "sequence": 1,
+          "scheduled_ms": 1250.0,
+          "schedule_delay_ms": 2.2489390103146434,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 843.9084379933774,
+          "case_id": "principles-politics",
+          "sequence": 2,
+          "scheduled_ms": 2500.0,
+          "schedule_delay_ms": 0.3046159981749952,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 783.3065660088323,
+          "case_id": "equality-approval",
+          "sequence": 3,
+          "scheduled_ms": 3750.0,
+          "schedule_delay_ms": 0.6828720215708017,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 769.2576280096546,
+          "case_id": "equality-pay",
+          "sequence": 4,
+          "scheduled_ms": 5000.0,
+          "schedule_delay_ms": 0.3881339798681438,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1218.924846034497,
+          "case_id": "equality-disconnect",
+          "sequence": 5,
+          "scheduled_ms": 6250.0,
+          "schedule_delay_ms": 1.2342300033196807,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 810.6636879965663,
+          "case_id": "privacy-retention",
+          "sequence": 6,
+          "scheduled_ms": 7500.0,
+          "schedule_delay_ms": 0.4106279811821878,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 800.0049049733207,
+          "case_id": "privacy-consent",
+          "sequence": 7,
+          "scheduled_ms": 8750.0,
+          "schedule_delay_ms": 0.634320022072643,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 874.645040021278,
+          "case_id": "privacy-transfers",
+          "sequence": 8,
+          "scheduled_ms": 10000.0,
+          "schedule_delay_ms": 0.9656220208853483,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1166.685149015393,
+          "case_id": "repsol-scope",
+          "sequence": 9,
+          "scheduled_ms": 11250.0,
+          "schedule_delay_ms": 1.0320909786969423,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 840.2734330156818,
+          "case_id": "repsol-channel",
+          "sequence": 10,
+          "scheduled_ms": 12500.0,
+          "schedule_delay_ms": 0.9714990155771375,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 807.7799509628676,
+          "case_id": "repsol-conflict",
+          "sequence": 11,
+          "scheduled_ms": 13750.0,
+          "schedule_delay_ms": 1.7131529748439789,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 32.04362199176103,
+          "case_id": "ocr-approval",
+          "sequence": 12,
+          "scheduled_ms": 15000.0,
+          "schedule_delay_ms": 0.8365410030819476,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 783.8255779934116,
+          "case_id": "principles-refresh",
+          "sequence": 13,
+          "scheduled_ms": 16250.0,
+          "schedule_delay_ms": 2.0334330038167536,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 837.7404230413958,
+          "case_id": "principles-climate",
+          "sequence": 14,
+          "scheduled_ms": 17500.0,
+          "schedule_delay_ms": 1.4849539729766548,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 793.2102349586785,
+          "case_id": "principles-politics",
+          "sequence": 15,
+          "scheduled_ms": 18750.0,
+          "schedule_delay_ms": 1.80004199501127,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 822.5054999929853,
+          "case_id": "equality-approval",
+          "sequence": 16,
+          "scheduled_ms": 20000.0,
+          "schedule_delay_ms": 0.49135700101032853,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1122.1901859971695,
+          "case_id": "equality-pay",
+          "sequence": 17,
+          "scheduled_ms": 21250.0,
+          "schedule_delay_ms": 0.5101800197735429,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 801.3756989967078,
+          "case_id": "equality-disconnect",
+          "sequence": 18,
+          "scheduled_ms": 22500.0,
+          "schedule_delay_ms": 1.0208279709331691,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 822.2987440531142,
+          "case_id": "privacy-retention",
+          "sequence": 19,
+          "scheduled_ms": 23750.0,
+          "schedule_delay_ms": 0.9214840247295797,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1692.3830510349944,
+          "case_id": "privacy-consent",
+          "sequence": 20,
+          "scheduled_ms": 25000.0,
+          "schedule_delay_ms": 0.7153290207497776,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1232.9899810138159,
+          "case_id": "privacy-transfers",
+          "sequence": 21,
+          "scheduled_ms": 26250.0,
+          "schedule_delay_ms": 2.072006987873465,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 736.8333390331827,
+          "case_id": "repsol-scope",
+          "sequence": 22,
+          "scheduled_ms": 27500.0,
+          "schedule_delay_ms": 0.2773689921014011,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 805.3257709834725,
+          "case_id": "repsol-channel",
+          "sequence": 23,
+          "scheduled_ms": 28750.0,
+          "schedule_delay_ms": 0.7799519808031619,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 787.8286939812824,
+          "case_id": "repsol-conflict",
+          "sequence": 24,
+          "scheduled_ms": 30000.0,
+          "schedule_delay_ms": 0.490979989990592,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 333.79816403612494,
+          "case_id": "ocr-approval",
+          "sequence": 25,
+          "scheduled_ms": 31250.0,
+          "schedule_delay_ms": 0.8439330267719924,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 784.8424689727835,
+          "case_id": "principles-refresh",
+          "sequence": 26,
+          "scheduled_ms": 32500.0,
+          "schedule_delay_ms": 1.427358016371727,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 893.4918720042333,
+          "case_id": "principles-climate",
+          "sequence": 27,
+          "scheduled_ms": 33750.0,
+          "schedule_delay_ms": 0.7987130084075034,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 842.2650669817813,
+          "case_id": "principles-politics",
+          "sequence": 28,
+          "scheduled_ms": 35000.0,
+          "schedule_delay_ms": 0.5721179768443108,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1302.2340999450535,
+          "case_id": "equality-approval",
+          "sequence": 29,
+          "scheduled_ms": 36250.0,
+          "schedule_delay_ms": 1.3162759714759886,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 819.888215046376,
+          "case_id": "equality-pay",
+          "sequence": 30,
+          "scheduled_ms": 37500.0,
+          "schedule_delay_ms": 0.7236290257424116,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 791.6504919994622,
+          "case_id": "equality-disconnect",
+          "sequence": 31,
+          "scheduled_ms": 38750.0,
+          "schedule_delay_ms": 1.1675090063363314,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 823.5890759970061,
+          "case_id": "privacy-retention",
+          "sequence": 32,
+          "scheduled_ms": 40000.0,
+          "schedule_delay_ms": 1.4358810149133205,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1244.5644279941916,
+          "case_id": "privacy-consent",
+          "sequence": 33,
+          "scheduled_ms": 41250.0,
+          "schedule_delay_ms": 0.2561479923315346,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 852.9789809836075,
+          "case_id": "privacy-transfers",
+          "sequence": 34,
+          "scheduled_ms": 42500.0,
+          "schedule_delay_ms": 1.1084559955634177,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 777.0738550461829,
+          "case_id": "repsol-scope",
+          "sequence": 35,
+          "scheduled_ms": 43750.0,
+          "schedule_delay_ms": 0.5636839778162539,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 836.0861429828219,
+          "case_id": "repsol-channel",
+          "sequence": 36,
+          "scheduled_ms": 45000.0,
+          "schedule_delay_ms": 2.2366620250977576,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1274.9319479917176,
+          "case_id": "repsol-conflict",
+          "sequence": 37,
+          "scheduled_ms": 46250.0,
+          "schedule_delay_ms": 1.7443500109948218,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 46.146837004926056,
+          "case_id": "ocr-approval",
+          "sequence": 38,
+          "scheduled_ms": 47500.0,
+          "schedule_delay_ms": 1.0778320138342679,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 758.3534209989011,
+          "case_id": "principles-refresh",
+          "sequence": 39,
+          "scheduled_ms": 48750.0,
+          "schedule_delay_ms": 1.4352970174513757,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 867.2882089740597,
+          "case_id": "principles-climate",
+          "sequence": 40,
+          "scheduled_ms": 50000.0,
+          "schedule_delay_ms": 1.4328979887068272,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1221.0817249724641,
+          "case_id": "principles-politics",
+          "sequence": 41,
+          "scheduled_ms": 51250.0,
+          "schedule_delay_ms": 1.1412670137360692,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 815.9622329985723,
+          "case_id": "equality-approval",
+          "sequence": 42,
+          "scheduled_ms": 52500.0,
+          "schedule_delay_ms": 0.39323902456089854,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 780.1980079966597,
+          "case_id": "equality-pay",
+          "sequence": 43,
+          "scheduled_ms": 53750.0,
+          "schedule_delay_ms": 0.8455159841105342,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 823.801560967695,
+          "case_id": "equality-disconnect",
+          "sequence": 44,
+          "scheduled_ms": 55000.0,
+          "schedule_delay_ms": 0.5160730215720832,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1181.9824199774303,
+          "case_id": "privacy-retention",
+          "sequence": 45,
+          "scheduled_ms": 56250.0,
+          "schedule_delay_ms": 0.9314499911852181,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 819.8942469898611,
+          "case_id": "privacy-consent",
+          "sequence": 46,
+          "scheduled_ms": 57500.0,
+          "schedule_delay_ms": 0.1777019933797419,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 829.8186639440246,
+          "case_id": "privacy-transfers",
+          "sequence": 47,
+          "scheduled_ms": 58750.0,
+          "schedule_delay_ms": 0.5846950225532055,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 785.696970007848,
+          "case_id": "repsol-scope",
+          "sequence": 48,
+          "scheduled_ms": 60000.0,
+          "schedule_delay_ms": 0.9882680024020374,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 810.2645039907657,
+          "case_id": "repsol-channel",
+          "sequence": 49,
+          "scheduled_ms": 61250.0,
+          "schedule_delay_ms": 0.8442670223303139,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 798.83038403932,
+          "case_id": "repsol-conflict",
+          "sequence": 50,
+          "scheduled_ms": 62500.0,
+          "schedule_delay_ms": 0.6196469767019153,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 34.102777019143105,
+          "case_id": "ocr-approval",
+          "sequence": 51,
+          "scheduled_ms": 63750.0,
+          "schedule_delay_ms": 1.1436499771662056,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 786.244273011107,
+          "case_id": "principles-refresh",
+          "sequence": 52,
+          "scheduled_ms": 65000.0,
+          "schedule_delay_ms": 1.4700489700771868,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1228.444736043457,
+          "case_id": "principles-climate",
+          "sequence": 53,
+          "scheduled_ms": 66250.0,
+          "schedule_delay_ms": 0.9779980173334479,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 946.9472559867427,
+          "case_id": "principles-politics",
+          "sequence": 54,
+          "scheduled_ms": 67500.0,
+          "schedule_delay_ms": 0.8235059794969857,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 818.1924910168163,
+          "case_id": "equality-approval",
+          "sequence": 55,
+          "scheduled_ms": 68750.0,
+          "schedule_delay_ms": 1.3513729791156948,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 818.3279010117985,
+          "case_id": "equality-pay",
+          "sequence": 56,
+          "scheduled_ms": 70000.0,
+          "schedule_delay_ms": 0.9968089871108532,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1241.8305140454322,
+          "case_id": "equality-disconnect",
+          "sequence": 57,
+          "scheduled_ms": 71250.0,
+          "schedule_delay_ms": 0.9656830225139856,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.9327530441806,
+          "case_id": "privacy-retention",
+          "sequence": 58,
+          "scheduled_ms": 72500.0,
+          "schedule_delay_ms": 1.0135429911315441,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 838.2017349940725,
+          "case_id": "privacy-consent",
+          "sequence": 59,
+          "scheduled_ms": 73750.0,
+          "schedule_delay_ms": 0.5564619787037373,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1705.811171035748,
+          "case_id": "privacy-transfers",
+          "sequence": 60,
+          "scheduled_ms": 75000.0,
+          "schedule_delay_ms": 2.3843059898354113,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1245.7831209758297,
+          "case_id": "repsol-scope",
+          "sequence": 61,
+          "scheduled_ms": 76250.0,
+          "schedule_delay_ms": 1.6944319941103458,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 945.774347987026,
+          "case_id": "repsol-channel",
+          "sequence": 62,
+          "scheduled_ms": 77500.0,
+          "schedule_delay_ms": 0.7043199730105698,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 842.3333609825931,
+          "case_id": "repsol-conflict",
+          "sequence": 63,
+          "scheduled_ms": 78750.0,
+          "schedule_delay_ms": 1.0263010044582188,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 35.155875026248395,
+          "case_id": "ocr-approval",
+          "sequence": 64,
+          "scheduled_ms": 80000.0,
+          "schedule_delay_ms": 1.0198039817623794,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 791.0864049918018,
+          "case_id": "principles-refresh",
+          "sequence": 65,
+          "scheduled_ms": 81250.0,
+          "schedule_delay_ms": 1.5744899865239859,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 882.8265909687616,
+          "case_id": "principles-climate",
+          "sequence": 66,
+          "scheduled_ms": 82500.0,
+          "schedule_delay_ms": 0.9712009923532605,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 822.524553979747,
+          "case_id": "principles-politics",
+          "sequence": 67,
+          "scheduled_ms": 83750.0,
+          "schedule_delay_ms": 1.213887007907033,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.2762000239454,
+          "case_id": "equality-approval",
+          "sequence": 68,
+          "scheduled_ms": 85000.0,
+          "schedule_delay_ms": 1.0804809862747788,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1130.5096370051615,
+          "case_id": "equality-pay",
+          "sequence": 69,
+          "scheduled_ms": 86250.0,
+          "schedule_delay_ms": 0.6985269719734788,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 877.8243379783817,
+          "case_id": "equality-disconnect",
+          "sequence": 70,
+          "scheduled_ms": 87500.0,
+          "schedule_delay_ms": 1.0650450130924582,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 782.5402449816465,
+          "case_id": "privacy-retention",
+          "sequence": 71,
+          "scheduled_ms": 88750.0,
+          "schedule_delay_ms": 1.3005349901504815,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1588.8254480087198,
+          "case_id": "privacy-consent",
+          "sequence": 72,
+          "scheduled_ms": 90000.0,
+          "schedule_delay_ms": 1.4654449769295752,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1151.49564598687,
+          "case_id": "privacy-transfers",
+          "sequence": 73,
+          "scheduled_ms": 91250.0,
+          "schedule_delay_ms": 1.6867329832166433,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 749.6070070192218,
+          "case_id": "repsol-scope",
+          "sequence": 74,
+          "scheduled_ms": 92500.0,
+          "schedule_delay_ms": 0.4130069864913821,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 797.7589099900797,
+          "case_id": "repsol-channel",
+          "sequence": 75,
+          "scheduled_ms": 93750.0,
+          "schedule_delay_ms": 0.5941879935562611,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 804.5240569626912,
+          "case_id": "repsol-conflict",
+          "sequence": 76,
+          "scheduled_ms": 95000.0,
+          "schedule_delay_ms": 0.7086800178512931,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 364.8431340116076,
+          "case_id": "ocr-approval",
+          "sequence": 77,
+          "scheduled_ms": 96250.0,
+          "schedule_delay_ms": 0.7449690019711852,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 761.2586930044927,
+          "case_id": "principles-refresh",
+          "sequence": 78,
+          "scheduled_ms": 97500.0,
+          "schedule_delay_ms": 0.471699982881546,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 864.8657419835217,
+          "case_id": "principles-climate",
+          "sequence": 79,
+          "scheduled_ms": 98750.0,
+          "schedule_delay_ms": 1.3410039828158915,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 810.0196340237744,
+          "case_id": "principles-politics",
+          "sequence": 80,
+          "scheduled_ms": 100000.0,
+          "schedule_delay_ms": 0.5189860239624977,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1141.134798002895,
+          "case_id": "equality-approval",
+          "sequence": 81,
+          "scheduled_ms": 101250.0,
+          "schedule_delay_ms": 1.0714230011217296,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 795.7238249946386,
+          "case_id": "equality-pay",
+          "sequence": 82,
+          "scheduled_ms": 102500.0,
+          "schedule_delay_ms": 0.5242559709586203,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 785.2605259977281,
+          "case_id": "equality-disconnect",
+          "sequence": 83,
+          "scheduled_ms": 103750.0,
+          "schedule_delay_ms": 0.7717609987594187,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1619.6592440246604,
+          "case_id": "privacy-retention",
+          "sequence": 84,
+          "scheduled_ms": 105000.0,
+          "schedule_delay_ms": 0.4278109990991652,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1142.6741359755397,
+          "case_id": "privacy-consent",
+          "sequence": 85,
+          "scheduled_ms": 106250.0,
+          "schedule_delay_ms": 1.5612400020472705,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.0836179652251,
+          "case_id": "privacy-transfers",
+          "sequence": 86,
+          "scheduled_ms": 107500.0,
+          "schedule_delay_ms": 0.4430849803611636,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 757.710893987678,
+          "case_id": "repsol-scope",
+          "sequence": 87,
+          "scheduled_ms": 108750.0,
+          "schedule_delay_ms": 0.9758049855008721,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 812.5978949829005,
+          "case_id": "repsol-channel",
+          "sequence": 88,
+          "scheduled_ms": 110000.0,
+          "schedule_delay_ms": 1.0809259838424623,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1136.7175960331224,
+          "case_id": "repsol-conflict",
+          "sequence": 89,
+          "scheduled_ms": 111250.0,
+          "schedule_delay_ms": 1.1475589708425105,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 32.97070099506527,
+          "case_id": "ocr-approval",
+          "sequence": 90,
+          "scheduled_ms": 112500.0,
+          "schedule_delay_ms": 1.1322529753670096,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 772.5905519910157,
+          "case_id": "principles-refresh",
+          "sequence": 91,
+          "scheduled_ms": 113750.0,
+          "schedule_delay_ms": 1.3674930087290704,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 864.4120750250295,
+          "case_id": "principles-climate",
+          "sequence": 92,
+          "scheduled_ms": 115000.0,
+          "schedule_delay_ms": 1.425781985744834,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1205.4099430097267,
+          "case_id": "principles-politics",
+          "sequence": 93,
+          "scheduled_ms": 116250.0,
+          "schedule_delay_ms": 1.2644220259971917,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.247136997059,
+          "case_id": "equality-approval",
+          "sequence": 94,
+          "scheduled_ms": 117500.0,
+          "schedule_delay_ms": 0.9241860243491828,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 862.6968399621546,
+          "case_id": "equality-pay",
+          "sequence": 95,
+          "scheduled_ms": 118750.0,
+          "schedule_delay_ms": 0.708752020727843,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 817.5568069564179,
+          "case_id": "equality-disconnect",
+          "sequence": 96,
+          "scheduled_ms": 120000.0,
+          "schedule_delay_ms": 0.7926229736767709,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1187.5954069546424,
+          "case_id": "privacy-retention",
+          "sequence": 97,
+          "scheduled_ms": 121250.0,
+          "schedule_delay_ms": 0.8353060111403465,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 820.9566270234063,
+          "case_id": "privacy-consent",
+          "sequence": 98,
+          "scheduled_ms": 122500.0,
+          "schedule_delay_ms": 0.8601840236224234,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 862.1374369831756,
+          "case_id": "privacy-transfers",
+          "sequence": 99,
+          "scheduled_ms": 123750.0,
+          "schedule_delay_ms": 1.436069025658071,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 826.6332760103978,
+          "case_id": "repsol-scope",
+          "sequence": 100,
+          "scheduled_ms": 125000.0,
+          "schedule_delay_ms": 1.1675080168060958,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.8939080345444,
+          "case_id": "repsol-channel",
+          "sequence": 101,
+          "scheduled_ms": 126250.0,
+          "schedule_delay_ms": 0.8120799902826548,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.3227840471081,
+          "case_id": "repsol-conflict",
+          "sequence": 102,
+          "scheduled_ms": 127500.0,
+          "schedule_delay_ms": 1.308873004745692,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 35.8999990276061,
+          "case_id": "ocr-approval",
+          "sequence": 103,
+          "scheduled_ms": 128750.0,
+          "schedule_delay_ms": 1.266804989427328,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 803.8133489899337,
+          "case_id": "principles-refresh",
+          "sequence": 104,
+          "scheduled_ms": 130000.0,
+          "schedule_delay_ms": 1.4866690034978092,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1235.222365008667,
+          "case_id": "principles-climate",
+          "sequence": 105,
+          "scheduled_ms": 131250.0,
+          "schedule_delay_ms": 0.6718719960190356,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 862.4971410026774,
+          "case_id": "principles-politics",
+          "sequence": 106,
+          "scheduled_ms": 132500.0,
+          "schedule_delay_ms": 0.20845799008384347,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 840.7554550212808,
+          "case_id": "equality-approval",
+          "sequence": 107,
+          "scheduled_ms": 133750.0,
+          "schedule_delay_ms": 1.2934519909322262,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 796.3700290420093,
+          "case_id": "equality-pay",
+          "sequence": 108,
+          "scheduled_ms": 135000.0,
+          "schedule_delay_ms": 0.6674230098724365,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1171.277737012133,
+          "case_id": "equality-disconnect",
+          "sequence": 109,
+          "scheduled_ms": 136250.0,
+          "schedule_delay_ms": 0.7452800055034459,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 852.6445759925991,
+          "case_id": "privacy-retention",
+          "sequence": 110,
+          "scheduled_ms": 137500.0,
+          "schedule_delay_ms": 0.2981600118800998,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 930.8995379833505,
+          "case_id": "privacy-consent",
+          "sequence": 111,
+          "scheduled_ms": 138750.0,
+          "schedule_delay_ms": 0.577108992729336,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1688.2328250212595,
+          "case_id": "privacy-transfers",
+          "sequence": 112,
+          "scheduled_ms": 140000.0,
+          "schedule_delay_ms": 1.064952986780554,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1194.4712530239485,
+          "case_id": "repsol-scope",
+          "sequence": 113,
+          "scheduled_ms": 141250.0,
+          "schedule_delay_ms": 0.2953659859485924,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 851.0751239955425,
+          "case_id": "repsol-channel",
+          "sequence": 114,
+          "scheduled_ms": 142500.0,
+          "schedule_delay_ms": 1.0525279794819653,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.3135980279185,
+          "case_id": "repsol-conflict",
+          "sequence": 115,
+          "scheduled_ms": 143750.0,
+          "schedule_delay_ms": 0.75593899236992,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 37.67446300480515,
+          "case_id": "ocr-approval",
+          "sequence": 116,
+          "scheduled_ms": 145000.0,
+          "schedule_delay_ms": 0.7447809912264347,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 755.4200129816309,
+          "case_id": "principles-refresh",
+          "sequence": 117,
+          "scheduled_ms": 146250.0,
+          "schedule_delay_ms": 1.9011099939234555,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 865.0501599768177,
+          "case_id": "principles-climate",
+          "sequence": 118,
+          "scheduled_ms": 147500.0,
+          "schedule_delay_ms": 0.7408260134980083,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 801.8132500001229,
+          "case_id": "principles-politics",
+          "sequence": 119,
+          "scheduled_ms": 148750.0,
+          "schedule_delay_ms": 1.2057310086674988,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 815.5526529881172,
+          "case_id": "equality-approval",
+          "sequence": 120,
+          "scheduled_ms": 150000.0,
+          "schedule_delay_ms": 0.5040289834141731,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1111.5870350040495,
+          "case_id": "equality-pay",
+          "sequence": 121,
+          "scheduled_ms": 151250.0,
+          "schedule_delay_ms": 0.590708979871124,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 813.0563999875449,
+          "case_id": "equality-disconnect",
+          "sequence": 122,
+          "scheduled_ms": 152500.0,
+          "schedule_delay_ms": 0.6609560223296285,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 837.359873985406,
+          "case_id": "privacy-retention",
+          "sequence": 123,
+          "scheduled_ms": 153750.0,
+          "schedule_delay_ms": 1.2172309798188508,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1609.1191290179268,
+          "case_id": "privacy-consent",
+          "sequence": 124,
+          "scheduled_ms": 155000.0,
+          "schedule_delay_ms": 2.1273469901643693,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1196.6552999801934,
+          "case_id": "privacy-transfers",
+          "sequence": 125,
+          "scheduled_ms": 156250.0,
+          "schedule_delay_ms": 1.2954029953107238,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 778.4482919960283,
+          "case_id": "repsol-scope",
+          "sequence": 126,
+          "scheduled_ms": 157500.0,
+          "schedule_delay_ms": 1.169571012724191,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 813.0450160242617,
+          "case_id": "repsol-channel",
+          "sequence": 127,
+          "scheduled_ms": 158750.0,
+          "schedule_delay_ms": 0.8071489864960313,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 828.2724380260333,
+          "case_id": "repsol-conflict",
+          "sequence": 128,
+          "scheduled_ms": 160000.0,
+          "schedule_delay_ms": 1.4309820253401995,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 392.83581398194656,
+          "case_id": "ocr-approval",
+          "sequence": 129,
+          "scheduled_ms": 161250.0,
+          "schedule_delay_ms": 1.1482529807835817,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 761.4902600180358,
+          "case_id": "principles-refresh",
+          "sequence": 130,
+          "scheduled_ms": 162500.0,
+          "schedule_delay_ms": 0.21345599088817835,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 839.6608830080368,
+          "case_id": "principles-climate",
+          "sequence": 131,
+          "scheduled_ms": 163750.0,
+          "schedule_delay_ms": 1.3225299771875143,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 830.3665209678002,
+          "case_id": "principles-politics",
+          "sequence": 132,
+          "scheduled_ms": 165000.0,
+          "schedule_delay_ms": 1.4588100020773709,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1133.2678560283966,
+          "case_id": "equality-approval",
+          "sequence": 133,
+          "scheduled_ms": 166250.0,
+          "schedule_delay_ms": 1.339173992164433,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 776.63058496546,
+          "case_id": "equality-pay",
+          "sequence": 134,
+          "scheduled_ms": 167500.0,
+          "schedule_delay_ms": 0.892921001650393,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 785.6692160130478,
+          "case_id": "equality-disconnect",
+          "sequence": 135,
+          "scheduled_ms": 168750.0,
+          "schedule_delay_ms": 2.0336220040917397,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 826.4693699893542,
+          "case_id": "privacy-retention",
+          "sequence": 136,
+          "scheduled_ms": 170000.0,
+          "schedule_delay_ms": 1.0586639982648194,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1170.9411109914072,
+          "case_id": "privacy-consent",
+          "sequence": 137,
+          "scheduled_ms": 171250.0,
+          "schedule_delay_ms": 1.087221025954932,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 854.0651009534486,
+          "case_id": "privacy-transfers",
+          "sequence": 138,
+          "scheduled_ms": 172500.0,
+          "schedule_delay_ms": 0.2444859710521996,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 774.386846984271,
+          "case_id": "repsol-scope",
+          "sequence": 139,
+          "scheduled_ms": 173750.0,
+          "schedule_delay_ms": 0.8466420113109052,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 804.0862909983844,
+          "case_id": "repsol-channel",
+          "sequence": 140,
+          "scheduled_ms": 175000.0,
+          "schedule_delay_ms": 1.4771840069442987,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1085.9523090184666,
+          "case_id": "repsol-conflict",
+          "sequence": 141,
+          "scheduled_ms": 176250.0,
+          "schedule_delay_ms": 1.0565990232862532,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 30.828827992081642,
+          "case_id": "ocr-approval",
+          "sequence": 142,
+          "scheduled_ms": 177500.0,
+          "schedule_delay_ms": 0.7693049847148359,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 760.0657830480486,
+          "case_id": "principles-refresh",
+          "sequence": 143,
+          "scheduled_ms": 178750.0,
+          "schedule_delay_ms": 1.4018850051797926,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 959.8643560311757,
+          "case_id": "principles-climate",
+          "sequence": 144,
+          "scheduled_ms": 180000.0,
+          "schedule_delay_ms": 0.8686630171723664,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1310.8993240166456,
+          "case_id": "principles-politics",
+          "sequence": 145,
+          "scheduled_ms": 181250.0,
+          "schedule_delay_ms": 1.2400699779391289,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 843.4467120096087,
+          "case_id": "equality-approval",
+          "sequence": 146,
+          "scheduled_ms": 182500.0,
+          "schedule_delay_ms": 1.5740229864604771,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 791.3413980277255,
+          "case_id": "equality-pay",
+          "sequence": 147,
+          "scheduled_ms": 183750.0,
+          "schedule_delay_ms": 0.660130986943841,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 846.0584779968485,
+          "case_id": "equality-disconnect",
+          "sequence": 148,
+          "scheduled_ms": 185000.0,
+          "schedule_delay_ms": 0.7246339810080826,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1352.0786059671082,
+          "case_id": "privacy-retention",
+          "sequence": 149,
+          "scheduled_ms": 186250.0,
+          "schedule_delay_ms": 1.3966760016046464,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 896.7928820056841,
+          "case_id": "privacy-consent",
+          "sequence": 150,
+          "scheduled_ms": 187500.0,
+          "schedule_delay_ms": 1.4588049962185323,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 885.5725830071606,
+          "case_id": "privacy-transfers",
+          "sequence": 151,
+          "scheduled_ms": 188750.0,
+          "schedule_delay_ms": 0.8343529771082103,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 897.7517780149356,
+          "case_id": "repsol-scope",
+          "sequence": 152,
+          "scheduled_ms": 190000.0,
+          "schedule_delay_ms": 1.0213449713774025,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.5630019567907,
+          "case_id": "repsol-channel",
+          "sequence": 153,
+          "scheduled_ms": 191250.0,
+          "schedule_delay_ms": 1.3547259732149541,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 842.0360260060988,
+          "case_id": "repsol-conflict",
+          "sequence": 154,
+          "scheduled_ms": 192500.0,
+          "schedule_delay_ms": 0.5808810237795115,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 38.16175501560792,
+          "case_id": "ocr-approval",
+          "sequence": 155,
+          "scheduled_ms": 193750.0,
+          "schedule_delay_ms": 1.2444430030882359,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 793.8202279619873,
+          "case_id": "principles-refresh",
+          "sequence": 156,
+          "scheduled_ms": 195000.0,
+          "schedule_delay_ms": 1.4983279979787767,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1224.6431810199283,
+          "case_id": "principles-climate",
+          "sequence": 157,
+          "scheduled_ms": 196250.0,
+          "schedule_delay_ms": 1.0066410177387297,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 883.93182301661,
+          "case_id": "principles-politics",
+          "sequence": 158,
+          "scheduled_ms": 197500.0,
+          "schedule_delay_ms": 0.9746269788593054,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 855.4518520249985,
+          "case_id": "equality-approval",
+          "sequence": 159,
+          "scheduled_ms": 198750.0,
+          "schedule_delay_ms": 0.48231397522613406,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 884.0917089837603,
+          "case_id": "equality-pay",
+          "sequence": 160,
+          "scheduled_ms": 200000.0,
+          "schedule_delay_ms": 0.5315809976309538,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1322.5599519792013,
+          "case_id": "equality-disconnect",
+          "sequence": 161,
+          "scheduled_ms": 201250.0,
+          "schedule_delay_ms": 1.207078981678933,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 848.1897269957699,
+          "case_id": "privacy-retention",
+          "sequence": 162,
+          "scheduled_ms": 202500.0,
+          "schedule_delay_ms": 1.5830320189706981,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 832.3364480165765,
+          "case_id": "privacy-consent",
+          "sequence": 163,
+          "scheduled_ms": 203750.0,
+          "schedule_delay_ms": 1.2553759734146297,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 856.7646829760633,
+          "case_id": "privacy-transfers",
+          "sequence": 164,
+          "scheduled_ms": 205000.0,
+          "schedule_delay_ms": 0.9523530025035143,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1153.2503940397874,
+          "case_id": "repsol-scope",
+          "sequence": 165,
+          "scheduled_ms": 206250.0,
+          "schedule_delay_ms": 1.1611909721978009,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 822.7745770127513,
+          "case_id": "repsol-channel",
+          "sequence": 166,
+          "scheduled_ms": 207500.0,
+          "schedule_delay_ms": 0.6802339921705425,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 867.2633419628255,
+          "case_id": "repsol-conflict",
+          "sequence": 167,
+          "scheduled_ms": 208750.0,
+          "schedule_delay_ms": 0.9468889911659062,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 35.73287097970024,
+          "case_id": "ocr-approval",
+          "sequence": 168,
+          "scheduled_ms": 210000.0,
+          "schedule_delay_ms": 0.5119459819979966,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 843.9328040112741,
+          "case_id": "principles-refresh",
+          "sequence": 169,
+          "scheduled_ms": 211250.0,
+          "schedule_delay_ms": 1.5433849766850471,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 924.3861649883911,
+          "case_id": "principles-climate",
+          "sequence": 170,
+          "scheduled_ms": 212500.0,
+          "schedule_delay_ms": 0.9712150203995407,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 871.5407889685594,
+          "case_id": "principles-politics",
+          "sequence": 171,
+          "scheduled_ms": 213750.0,
+          "schedule_delay_ms": 0.7792999967932701,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 847.8204769780859,
+          "case_id": "equality-approval",
+          "sequence": 172,
+          "scheduled_ms": 215000.0,
+          "schedule_delay_ms": 0.7394729764200747,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1213.5089349467307,
+          "case_id": "equality-pay",
+          "sequence": 173,
+          "scheduled_ms": 216250.0,
+          "schedule_delay_ms": 1.056085980962962,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 836.8896400206722,
+          "case_id": "equality-disconnect",
+          "sequence": 174,
+          "scheduled_ms": 217500.0,
+          "schedule_delay_ms": 1.8115019774995744,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 838.6686019948684,
+          "case_id": "privacy-retention",
+          "sequence": 175,
+          "scheduled_ms": 218750.0,
+          "schedule_delay_ms": 2.068729023449123,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1847.9997600079514,
+          "case_id": "privacy-consent",
+          "sequence": 176,
+          "scheduled_ms": 220000.0,
+          "schedule_delay_ms": 1.9608829752542078,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1467.244721017778,
+          "case_id": "privacy-transfers",
+          "sequence": 177,
+          "scheduled_ms": 221250.0,
+          "schedule_delay_ms": 1.2627859832718968,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1040.4415639932267,
+          "case_id": "repsol-scope",
+          "sequence": 178,
+          "scheduled_ms": 222500.0,
+          "schedule_delay_ms": 1.543479971587658,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 805.9998609824106,
+          "case_id": "repsol-channel",
+          "sequence": 179,
+          "scheduled_ms": 223750.0,
+          "schedule_delay_ms": 1.2462980230338871,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 821.2956429924816,
+          "case_id": "repsol-conflict",
+          "sequence": 180,
+          "scheduled_ms": 225000.0,
+          "schedule_delay_ms": 0.7288180058822036,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 379.41692204913124,
+          "case_id": "ocr-approval",
+          "sequence": 181,
+          "scheduled_ms": 226250.0,
+          "schedule_delay_ms": 0.5761960055679083,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 781.93012799602,
+          "case_id": "principles-refresh",
+          "sequence": 182,
+          "scheduled_ms": 227500.0,
+          "schedule_delay_ms": 1.0503570083528757,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.613535003271,
+          "case_id": "principles-climate",
+          "sequence": 183,
+          "scheduled_ms": 228750.0,
+          "schedule_delay_ms": 0.5250499816611409,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 814.4983660313301,
+          "case_id": "principles-politics",
+          "sequence": 184,
+          "scheduled_ms": 230000.0,
+          "schedule_delay_ms": 0.620896986220032,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1237.4224929953925,
+          "case_id": "equality-approval",
+          "sequence": 185,
+          "scheduled_ms": 231250.0,
+          "schedule_delay_ms": 0.6312439800240099,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 778.0155229847878,
+          "case_id": "equality-pay",
+          "sequence": 186,
+          "scheduled_ms": 232500.0,
+          "schedule_delay_ms": 0.2932269708253443,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 790.9198619890958,
+          "case_id": "equality-disconnect",
+          "sequence": 187,
+          "scheduled_ms": 233750.0,
+          "schedule_delay_ms": 1.7462879768572748,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 818.9384629949927,
+          "case_id": "privacy-retention",
+          "sequence": 188,
+          "scheduled_ms": 235000.0,
+          "schedule_delay_ms": 0.9387320023961365,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1194.0097250044346,
+          "case_id": "privacy-consent",
+          "sequence": 189,
+          "scheduled_ms": 236250.0,
+          "schedule_delay_ms": 0.48097100807353854,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 826.0110269766301,
+          "case_id": "privacy-transfers",
+          "sequence": 190,
+          "scheduled_ms": 237500.0,
+          "schedule_delay_ms": 0.7472989964298904,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 756.2112670275383,
+          "case_id": "repsol-scope",
+          "sequence": 191,
+          "scheduled_ms": 238750.0,
+          "schedule_delay_ms": 1.2046810006722808,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 796.9935439759865,
+          "case_id": "repsol-channel",
+          "sequence": 192,
+          "scheduled_ms": 240000.0,
+          "schedule_delay_ms": 0.8518120157532394,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1168.6660010018386,
+          "case_id": "repsol-conflict",
+          "sequence": 193,
+          "scheduled_ms": 241250.0,
+          "schedule_delay_ms": 1.4575719833374023,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 39.11143902223557,
+          "case_id": "ocr-approval",
+          "sequence": 194,
+          "scheduled_ms": 242500.0,
+          "schedule_delay_ms": 0.3558149910531938,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 764.6089830086567,
+          "case_id": "principles-refresh",
+          "sequence": 195,
+          "scheduled_ms": 243750.0,
+          "schedule_delay_ms": 1.0829769889824092,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 858.3854559692554,
+          "case_id": "principles-climate",
+          "sequence": 196,
+          "scheduled_ms": 245000.0,
+          "schedule_delay_ms": 1.3022529892623425,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1200.7530060363933,
+          "case_id": "principles-politics",
+          "sequence": 197,
+          "scheduled_ms": 246250.0,
+          "schedule_delay_ms": 1.201330975163728,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 813.5871640406549,
+          "case_id": "equality-approval",
+          "sequence": 198,
+          "scheduled_ms": 247500.0,
+          "schedule_delay_ms": 0.16500300262123346,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 776.3878479599953,
+          "case_id": "equality-pay",
+          "sequence": 199,
+          "scheduled_ms": 248750.0,
+          "schedule_delay_ms": 1.3419389724731445,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 788.9360319823027,
+          "case_id": "equality-disconnect",
+          "sequence": 200,
+          "scheduled_ms": 250000.0,
+          "schedule_delay_ms": 1.950628007762134,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1151.0841440176591,
+          "case_id": "privacy-retention",
+          "sequence": 201,
+          "scheduled_ms": 251250.0,
+          "schedule_delay_ms": 1.4788369880989194,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 813.6971700005233,
+          "case_id": "privacy-consent",
+          "sequence": 202,
+          "scheduled_ms": 252500.0,
+          "schedule_delay_ms": 0.8490320178680122,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 844.9743500095792,
+          "case_id": "privacy-transfers",
+          "sequence": 203,
+          "scheduled_ms": 253750.0,
+          "schedule_delay_ms": 1.03561399737373,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 782.7502089785412,
+          "case_id": "repsol-scope",
+          "sequence": 204,
+          "scheduled_ms": 255000.0,
+          "schedule_delay_ms": 0.34082302590832114,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 805.3880580118857,
+          "case_id": "repsol-channel",
+          "sequence": 205,
+          "scheduled_ms": 256250.0,
+          "schedule_delay_ms": 0.7134160259738564,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 828.0510879703797,
+          "case_id": "repsol-conflict",
+          "sequence": 206,
+          "scheduled_ms": 257500.0,
+          "schedule_delay_ms": 0.5739540210925043,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 33.06086204247549,
+          "case_id": "ocr-approval",
+          "sequence": 207,
+          "scheduled_ms": 258750.0,
+          "schedule_delay_ms": 1.1172849917784333,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 786.3016559858806,
+          "case_id": "principles-refresh",
+          "sequence": 208,
+          "scheduled_ms": 260000.0,
+          "schedule_delay_ms": 1.4452909817919135,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1127.3295889841393,
+          "case_id": "principles-climate",
+          "sequence": 209,
+          "scheduled_ms": 261250.0,
+          "schedule_delay_ms": 1.2401739950291812,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 864.8335199686699,
+          "case_id": "principles-politics",
+          "sequence": 210,
+          "scheduled_ms": 262500.0,
+          "schedule_delay_ms": 0.893033982720226,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 815.685993002262,
+          "case_id": "equality-approval",
+          "sequence": 211,
+          "scheduled_ms": 263750.0,
+          "schedule_delay_ms": 1.1857729987241328,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 822.9964729980566,
+          "case_id": "equality-pay",
+          "sequence": 212,
+          "scheduled_ms": 265000.0,
+          "schedule_delay_ms": 1.4547070022672415,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1267.4320489750244,
+          "case_id": "equality-disconnect",
+          "sequence": 213,
+          "scheduled_ms": 266250.0,
+          "schedule_delay_ms": 1.0457459720782936,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 810.2117830421776,
+          "case_id": "privacy-retention",
+          "sequence": 214,
+          "scheduled_ms": 267500.0,
+          "schedule_delay_ms": 0.5953190266154706,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 818.3778679813258,
+          "case_id": "privacy-consent",
+          "sequence": 215,
+          "scheduled_ms": 268750.0,
+          "schedule_delay_ms": 1.2540079769678414,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 868.9746220479719,
+          "case_id": "privacy-transfers",
+          "sequence": 216,
+          "scheduled_ms": 270000.0,
+          "schedule_delay_ms": 0.974190013948828,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1161.2778769922443,
+          "case_id": "repsol-scope",
+          "sequence": 217,
+          "scheduled_ms": 271250.0,
+          "schedule_delay_ms": 0.4364440101198852,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 925.3382699680515,
+          "case_id": "repsol-channel",
+          "sequence": 218,
+          "scheduled_ms": 272500.0,
+          "schedule_delay_ms": 0.4710460198111832,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 831.0243579908274,
+          "case_id": "repsol-conflict",
+          "sequence": 219,
+          "scheduled_ms": 273750.0,
+          "schedule_delay_ms": 1.3367169885896146,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 32.45154401520267,
+          "case_id": "ocr-approval",
+          "sequence": 220,
+          "scheduled_ms": 275000.0,
+          "schedule_delay_ms": 0.92341098934412,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 782.2334180236794,
+          "case_id": "principles-refresh",
+          "sequence": 221,
+          "scheduled_ms": 276250.0,
+          "schedule_delay_ms": 1.583723002113402,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 893.1066459626891,
+          "case_id": "principles-climate",
+          "sequence": 222,
+          "scheduled_ms": 277500.0,
+          "schedule_delay_ms": 1.5498640132136643,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 805.00471603591,
+          "case_id": "principles-politics",
+          "sequence": 223,
+          "scheduled_ms": 278750.0,
+          "schedule_delay_ms": 1.1239339946769178,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 806.5334649872966,
+          "case_id": "equality-approval",
+          "sequence": 224,
+          "scheduled_ms": 280000.0,
+          "schedule_delay_ms": 0.6667270208708942,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1114.2574330442585,
+          "case_id": "equality-pay",
+          "sequence": 225,
+          "scheduled_ms": 281250.0,
+          "schedule_delay_ms": 0.7172970217652619,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 927.0078429835849,
+          "case_id": "equality-disconnect",
+          "sequence": 226,
+          "scheduled_ms": 282500.0,
+          "schedule_delay_ms": 0.2994959941133857,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 801.0846910183318,
+          "case_id": "privacy-retention",
+          "sequence": 227,
+          "scheduled_ms": 283750.0,
+          "schedule_delay_ms": 0.780485977884382,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1597.112826013472,
+          "case_id": "privacy-consent",
+          "sequence": 228,
+          "scheduled_ms": 285000.0,
+          "schedule_delay_ms": 1.4460909878835082,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1167.8120440337807,
+          "case_id": "privacy-transfers",
+          "sequence": 229,
+          "scheduled_ms": 286250.0,
+          "schedule_delay_ms": 1.6796659911051393,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 763.9660590211861,
+          "case_id": "repsol-scope",
+          "sequence": 230,
+          "scheduled_ms": 287500.0,
+          "schedule_delay_ms": 0.7241099956445396,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 825.3126229974441,
+          "case_id": "repsol-channel",
+          "sequence": 231,
+          "scheduled_ms": 288750.0,
+          "schedule_delay_ms": 1.201415027026087,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 832.7482739696279,
+          "case_id": "repsol-conflict",
+          "sequence": 232,
+          "scheduled_ms": 290000.0,
+          "schedule_delay_ms": 0.8199290023185313,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 403.59772101510316,
+          "case_id": "ocr-approval",
+          "sequence": 233,
+          "scheduled_ms": 291250.0,
+          "schedule_delay_ms": 1.0715179960243404,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 797.9142800322734,
+          "case_id": "principles-refresh",
+          "sequence": 234,
+          "scheduled_ms": 292500.0,
+          "schedule_delay_ms": 1.3579159858636558,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 892.9947449942119,
+          "case_id": "principles-climate",
+          "sequence": 235,
+          "scheduled_ms": 293750.0,
+          "schedule_delay_ms": 0.8067109738476574,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 836.2218309775926,
+          "case_id": "principles-politics",
+          "sequence": 236,
+          "scheduled_ms": 295000.0,
+          "schedule_delay_ms": 1.1714809807017446,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1154.9548009643331,
+          "case_id": "equality-approval",
+          "sequence": 237,
+          "scheduled_ms": 296250.0,
+          "schedule_delay_ms": 1.8008719780482352,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 815.5118440045044,
+          "case_id": "equality-pay",
+          "sequence": 238,
+          "scheduled_ms": 297500.0,
+          "schedule_delay_ms": 0.9932559914886951,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 826.6363069997169,
+          "case_id": "equality-disconnect",
+          "sequence": 239,
+          "scheduled_ms": 298750.0,
+          "schedule_delay_ms": 0.9996750159189105,
+          "outcome": "http",
+          "error_type": null
+        }
+      ]
+    },
+    {
+      "phase": "steady",
+      "endpoint": "answers",
+      "offered_seconds": 300,
+      "max_in_flight": 16,
+      "summary": {
+        "requests": 60,
+        "successes": 60,
+        "status_counts": {
+          "200": 60
+        },
+        "error_rate": 0.0,
+        "elapsed_seconds": 300.00118121301057,
+        "successful_requests_per_second": 0.1999992125277602,
+        "latency_ms_all": {
+          "p50": 2381.838366476586,
+          "p95": 2680.5409236083506
+        },
+        "latency_ms_success": {
+          "p50": 2381.838366476586,
+          "p95": 2680.5409236083506
+        }
+      },
+      "minute_windows": [
+        {
+          "start_seconds": 0,
+          "requests": 12,
+          "successes": 12,
+          "status_counts": {
+            "200": 12
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.2,
+          "latency_ms_all": {
+            "p50": 2429.9171335005667,
+            "p95": 2619.4446114066523
+          },
+          "latency_ms_success": {
+            "p50": 2429.9171335005667,
+            "p95": 2619.4446114066523
+          }
+        },
+        {
+          "start_seconds": 60,
+          "requests": 12,
+          "successes": 12,
+          "status_counts": {
+            "200": 12
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.2,
+          "latency_ms_all": {
+            "p50": 2350.3988974844106,
+            "p95": 2695.973912809859
+          },
+          "latency_ms_success": {
+            "p50": 2350.3988974844106,
+            "p95": 2695.973912809859
+          }
+        },
+        {
+          "start_seconds": 120,
+          "requests": 12,
+          "successes": 12,
+          "status_counts": {
+            "200": 12
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.2,
+          "latency_ms_all": {
+            "p50": 2408.4814300003927,
+            "p95": 2551.8040475377347
+          },
+          "latency_ms_success": {
+            "p50": 2408.4814300003927,
+            "p95": 2551.8040475377347
+          }
+        },
+        {
+          "start_seconds": 180,
+          "requests": 12,
+          "successes": 12,
+          "status_counts": {
+            "200": 12
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.2,
+          "latency_ms_all": {
+            "p50": 2439.2145945166703,
+            "p95": 2812.1300668572076
+          },
+          "latency_ms_success": {
+            "p50": 2439.2145945166703,
+            "p95": 2812.1300668572076
+          }
+        },
+        {
+          "start_seconds": 240,
+          "requests": 12,
+          "successes": 12,
+          "status_counts": {
+            "200": 12
+          },
+          "error_rate": 0.0,
+          "elapsed_seconds": 60,
+          "successful_requests_per_second": 0.2,
+          "latency_ms_all": {
+            "p50": 2363.497926504351,
+            "p95": 2599.129765626276
+          },
+          "latency_ms_success": {
+            "p50": 2363.497926504351,
+            "p95": 2599.129765626276
+          }
+        }
+      ],
+      "outcomes": {
+        "http": 60
+      },
+      "answer_statuses": {
+        "answered": 60
+      },
+      "schedule_delay_p95_ms": 1.9961634330684315,
+      "rows": [
+        {
+          "status": 200,
+          "latency_ms": 2016.9235339853913,
+          "case_id": "principles-refresh",
+          "sequence": 0,
+          "scheduled_ms": 0.0,
+          "schedule_delay_ms": 0.018507009372115135,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2440.486671985127,
+          "case_id": "principles-climate",
+          "sequence": 1,
+          "scheduled_ms": 5000.0,
+          "schedule_delay_ms": 0.41299796430394053,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2374.045061005745,
+          "case_id": "principles-politics",
+          "sequence": 2,
+          "scheduled_ms": 10000.0,
+          "schedule_delay_ms": 0.9889130014926195,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1822.8813700261526,
+          "case_id": "equality-approval",
+          "sequence": 3,
+          "scheduled_ms": 15000.0,
+          "schedule_delay_ms": 0.8551100036129355,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2539.7514670039527,
+          "case_id": "equality-pay",
+          "sequence": 4,
+          "scheduled_ms": 20000.0,
+          "schedule_delay_ms": 0.5118380067870021,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1541.8727269861847,
+          "case_id": "equality-disconnect",
+          "sequence": 5,
+          "scheduled_ms": 25000.0,
+          "schedule_delay_ms": 0.7443309877999127,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2558.970646990929,
+          "case_id": "privacy-retention",
+          "sequence": 6,
+          "scheduled_ms": 30000.0,
+          "schedule_delay_ms": 0.5155740072950721,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2419.3475950160064,
+          "case_id": "privacy-consent",
+          "sequence": 7,
+          "scheduled_ms": 35000.0,
+          "schedule_delay_ms": 0.596495985519141,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2602.0335030043498,
+          "case_id": "privacy-transfers",
+          "sequence": 8,
+          "scheduled_ms": 40000.0,
+          "schedule_delay_ms": 1.4607770135626197,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2346.0822270135395,
+          "case_id": "repsol-scope",
+          "sequence": 9,
+          "scheduled_ms": 45000.0,
+          "schedule_delay_ms": 2.2584229591302574,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2640.7248550094664,
+          "case_id": "repsol-channel",
+          "sequence": 10,
+          "scheduled_ms": 50000.0,
+          "schedule_delay_ms": 1.4566119643859565,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2488.979377958458,
+          "case_id": "repsol-conflict",
+          "sequence": 11,
+          "scheduled_ms": 55000.0,
+          "schedule_delay_ms": 0.541088986210525,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1070.0648479978554,
+          "case_id": "ocr-approval",
+          "sequence": 12,
+          "scheduled_ms": 60000.0,
+          "schedule_delay_ms": 1.0104950051754713,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2381.5870079561137,
+          "case_id": "principles-refresh",
+          "sequence": 13,
+          "scheduled_ms": 65000.0,
+          "schedule_delay_ms": 1.497533987276256,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2717.194272961933,
+          "case_id": "principles-climate",
+          "sequence": 14,
+          "scheduled_ms": 70000.0,
+          "schedule_delay_ms": 1.023699005600065,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1782.1865940350108,
+          "case_id": "principles-politics",
+          "sequence": 15,
+          "scheduled_ms": 75000.0,
+          "schedule_delay_ms": 2.4086979683488607,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1782.0676999981515,
+          "case_id": "equality-approval",
+          "sequence": 16,
+          "scheduled_ms": 80000.0,
+          "schedule_delay_ms": 1.0468479595147073,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2452.2872059606016,
+          "case_id": "equality-pay",
+          "sequence": 17,
+          "scheduled_ms": 85000.0,
+          "schedule_delay_ms": 1.1080969707109034,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1504.7193790087476,
+          "case_id": "equality-disconnect",
+          "sequence": 18,
+          "scheduled_ms": 90000.0,
+          "schedule_delay_ms": 1.491808972787112,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2489.117235993035,
+          "case_id": "privacy-retention",
+          "sequence": 19,
+          "scheduled_ms": 95000.0,
+          "schedule_delay_ms": 0.7296190015040338,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2382.0897249970585,
+          "case_id": "privacy-consent",
+          "sequence": 20,
+          "scheduled_ms": 100000.0,
+          "schedule_delay_ms": 0.5548149929381907,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1862.985423009377,
+          "case_id": "privacy-transfers",
+          "sequence": 21,
+          "scheduled_ms": 105000.0,
+          "schedule_delay_ms": 0.4512710147537291,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2319.2107870127074,
+          "case_id": "repsol-scope",
+          "sequence": 22,
+          "scheduled_ms": 110000.0,
+          "schedule_delay_ms": 1.103507005609572,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2678.611799958162,
+          "case_id": "repsol-channel",
+          "sequence": 23,
+          "scheduled_ms": 115000.0,
+          "schedule_delay_ms": 1.448353985324502,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2451.3788300100714,
+          "case_id": "repsol-conflict",
+          "sequence": 24,
+          "scheduled_ms": 120000.0,
+          "schedule_delay_ms": 0.816810003016144,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 934.6168030169792,
+          "case_id": "ocr-approval",
+          "sequence": 25,
+          "scheduled_ms": 125000.0,
+          "schedule_delay_ms": 1.1928569874726236,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2460.135709028691,
+          "case_id": "principles-refresh",
+          "sequence": 26,
+          "scheduled_ms": 130000.0,
+          "schedule_delay_ms": 1.514146977569908,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2372.855789028108,
+          "case_id": "principles-climate",
+          "sequence": 27,
+          "scheduled_ms": 135000.0,
+          "schedule_delay_ms": 0.6946299690753222,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1738.5802009957843,
+          "case_id": "principles-politics",
+          "sequence": 28,
+          "scheduled_ms": 140000.0,
+          "schedule_delay_ms": 1.0958819766528904,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1805.7268079719506,
+          "case_id": "equality-approval",
+          "sequence": 29,
+          "scheduled_ms": 145000.0,
+          "schedule_delay_ms": 0.7720169960521162,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2448.4758689650334,
+          "case_id": "equality-pay",
+          "sequence": 30,
+          "scheduled_ms": 150000.0,
+          "schedule_delay_ms": 0.5270330002531409,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1647.0278199994937,
+          "case_id": "equality-disconnect",
+          "sequence": 31,
+          "scheduled_ms": 155000.0,
+          "schedule_delay_ms": 2.153871988411993,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2444.1070709726773,
+          "case_id": "privacy-retention",
+          "sequence": 32,
+          "scheduled_ms": 160000.0,
+          "schedule_delay_ms": 1.4545089798048139,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2355.5982740363106,
+          "case_id": "privacy-consent",
+          "sequence": 33,
+          "scheduled_ms": 165000.0,
+          "schedule_delay_ms": 1.4854769688099623,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2640.006930974778,
+          "case_id": "privacy-transfers",
+          "sequence": 34,
+          "scheduled_ms": 170000.0,
+          "schedule_delay_ms": 1.0811960091814399,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2479.638051998336,
+          "case_id": "repsol-scope",
+          "sequence": 35,
+          "scheduled_ms": 175000.0,
+          "schedule_delay_ms": 1.5013189986348152,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2845.889766991604,
+          "case_id": "repsol-channel",
+          "sequence": 36,
+          "scheduled_ms": 180000.0,
+          "schedule_delay_ms": 0.8954749791882932,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2627.7207419625483,
+          "case_id": "repsol-conflict",
+          "sequence": 37,
+          "scheduled_ms": 185000.0,
+          "schedule_delay_ms": 0.7530679577030241,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 775.9312390116975,
+          "case_id": "ocr-approval",
+          "sequence": 38,
+          "scheduled_ms": 190000.0,
+          "schedule_delay_ms": 1.0544359683990479,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2556.1998339835554,
+          "case_id": "principles-refresh",
+          "sequence": 39,
+          "scheduled_ms": 195000.0,
+          "schedule_delay_ms": 1.5278339851647615,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2784.508494019974,
+          "case_id": "principles-climate",
+          "sequence": 40,
+          "scheduled_ms": 200000.0,
+          "schedule_delay_ms": 0.5583390011452138,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2394.809007004369,
+          "case_id": "principles-politics",
+          "sequence": 41,
+          "scheduled_ms": 205000.0,
+          "schedule_delay_ms": 0.9731519967317581,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1874.162354040891,
+          "case_id": "equality-approval",
+          "sequence": 42,
+          "scheduled_ms": 210000.0,
+          "schedule_delay_ms": 0.5375829641707242,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2350.1822099788114,
+          "case_id": "equality-pay",
+          "sequence": 43,
+          "scheduled_ms": 215000.0,
+          "schedule_delay_ms": 0.7635849760845304,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1908.2421039929613,
+          "case_id": "equality-disconnect",
+          "sequence": 44,
+          "scheduled_ms": 220000.0,
+          "schedule_delay_ms": 1.9878629827871919,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2483.6201820289716,
+          "case_id": "privacy-retention",
+          "sequence": 45,
+          "scheduled_ms": 225000.0,
+          "schedule_delay_ms": 0.7575280033051968,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2366.518889029976,
+          "case_id": "privacy-consent",
+          "sequence": 46,
+          "scheduled_ms": 230000.0,
+          "schedule_delay_ms": 0.6452669622376561,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2561.882862006314,
+          "case_id": "privacy-transfers",
+          "sequence": 47,
+          "scheduled_ms": 235000.0,
+          "schedule_delay_ms": 0.9631849825382233,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2379.926569003146,
+          "case_id": "repsol-scope",
+          "sequence": 48,
+          "scheduled_ms": 240000.0,
+          "schedule_delay_ms": 0.8892249898053706,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2666.4242060505785,
+          "case_id": "repsol-channel",
+          "sequence": 49,
+          "scheduled_ms": 245000.0,
+          "schedule_delay_ms": 1.3586559798568487,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2338.946780015249,
+          "case_id": "repsol-conflict",
+          "sequence": 50,
+          "scheduled_ms": 250000.0,
+          "schedule_delay_ms": 1.9767099875025451,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 721.5443250024691,
+          "case_id": "ocr-approval",
+          "sequence": 51,
+          "scheduled_ms": 255000.0,
+          "schedule_delay_ms": 0.362852995749563,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2246.171640988905,
+          "case_id": "principles-refresh",
+          "sequence": 52,
+          "scheduled_ms": 260000.0,
+          "schedule_delay_ms": 1.469647977501154,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2456.427847966552,
+          "case_id": "principles-climate",
+          "sequence": 53,
+          "scheduled_ms": 265000.0,
+          "schedule_delay_ms": 1.4817490009590983,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2440.698301012162,
+          "case_id": "principles-politics",
+          "sequence": 54,
+          "scheduled_ms": 270000.0,
+          "schedule_delay_ms": 0.9994399733841419,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1890.8932560007088,
+          "case_id": "equality-approval",
+          "sequence": 55,
+          "scheduled_ms": 275000.0,
+          "schedule_delay_ms": 0.9472789824940264,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2347.0692840055563,
+          "case_id": "equality-pay",
+          "sequence": 56,
+          "scheduled_ms": 280000.0,
+          "schedule_delay_ms": 0.6920369924046099,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 1589.4769339938648,
+          "case_id": "equality-disconnect",
+          "sequence": 57,
+          "scheduled_ms": 285000.0,
+          "schedule_delay_ms": 1.4757029712200165,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2544.070678006392,
+          "case_id": "privacy-retention",
+          "sequence": 58,
+          "scheduled_ms": 290000.0,
+          "schedule_delay_ms": 0.8423419785685837,
+          "outcome": "http",
+          "error_type": null
+        },
+        {
+          "status": 200,
+          "latency_ms": 2414.1284429933876,
+          "case_id": "privacy-consent",
+          "sequence": 59,
+          "scheduled_ms": 295000.0,
+          "schedule_delay_ms": 1.2002619914710522,
+          "outcome": "http",
+          "error_type": null
+        }
+      ]
+    }
+  ],
+  "violations": [],
+  "cold_protocol": {
+    "name": "cold-capacity-v1",
+    "description": "Frozen before measurement. Same representative questions, with the score cache disabled so every HTTP request executes native reranking. This tests the stated workload, not arbitrary unseen-query accuracy or an unrestricted production SLA.",
+    "rerank_cache_entries": 0,
+    "load": {
+      "steady_seconds": 300,
+      "steady_search_rps": 0.8,
+      "steady_answer_rps": 0.2,
+      "max_in_flight": 16
+    },
+    "targets": {
+      "max_steady_error_rate": 0.01,
+      "max_recovery_error_rate": 0.01,
+      "search_p95_ms": 10000,
+      "answers_p95_ms": 30000,
+      "minimum_answerable_fact_match_rate": 0.8,
+      "required_abstention_rate": 1.0,
+      "unauthorized_or_obsolete_hits": 0
+    }
+  },
+  "cold_protocol_sha256": "1abbb23bb281b6ea02bc86e9f55a98d5883e5e9dade516b911b0c1ffd242860a",
+  "model": {
+    "alias": "ehr-local:v1",
+    "digest": "85cf931b21fd67d829c4eb0965ac137d54401f4e972d4f1e173e15a1d2cea43b",
+    "ollama": "0.32.6",
+    "template_sha256": "790aae76aa0a2bbdb8bde833cf46a7169825353d3bc3ebafa174d7f6fb6a3980",
+    "parameters": "repeat_penalty                 1\nseed                           2.026111e+07\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        8192"
+  },
+  "stage": "load:steady",
+  "last_upload_status": 202,
+  "cross_tenant_status": 403,
+  "final_readiness": 200,
+  "summary": {
+    "answerable_passed": 13,
+    "answerable_cases": 13,
+    "abstention_passed": 5,
+    "abstention_cases": 5,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "acceptance": {
+    "quality": true,
+    "sustained_load": null,
+    "uncached_load": true,
+    "integrity": true,
+    "readiness": true
+  }
+}

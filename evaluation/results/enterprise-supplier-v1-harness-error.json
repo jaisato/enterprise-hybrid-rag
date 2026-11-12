@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "rerank_candidates": 20,
+  "reranker_model": "mmarco-minilmv2-q8-1427fd652930-pair-v2",
+  "rerank_cache_entries": 2048,
+  "dataset": "enterprise-supplier-v1",
+  "manifest_sha256": "409df884ee1cf204582b3f521ea1698b7f7786b1f51eecbf84d048b0cee119e3",
+  "code_commit": "4115f4ad198bea99f8dd27b354720eb7c97c9e0c",
+  "image_id": "sha256:3b053183f6ae833834bd4815f5b763362abfd631f8a8d0b65f3eaa59eb3218bd",
+  "recorded_at": "2026-11-12T18:16:03.638889+00:00",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "profile": "quality",
+  "scope": "Isolated Docker API/PostgreSQL/worker/indexer; shared local Ollama. Public corporate policies plus controlled rasterization; no private enterprise acceptance, WAN, HTTPS or production SLA claim.",
+  "targets": {
+    "max_steady_error_rate": 0.01,
+    "max_recovery_error_rate": 0.01,
+    "search_p95_ms": 10000,
+    "answers_p95_ms": 30000,
+    "minimum_answerable_fact_match_rate": 0.8,
+    "required_abstention_rate": 1.0,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "ingestion": [],
+  "quality": [],
+  "load": [],
+  "violations": [],
+  "model": {
+    "alias": "ehr-local:v1",
+    "digest": "85cf931b21fd67d829c4eb0965ac137d54401f4e972d4f1e173e15a1d2cea43b",
+    "ollama": "0.32.6",
+    "template_sha256": "790aae76aa0a2bbdb8bde833cf46a7169825353d3bc3ebafa174d7f6fb6a3980",
+    "parameters": "repeat_penalty                 1\nseed                           2.026111e+07\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        8192"
+  },
+  "stage": "ingestion:supplier-manual",
+  "fatal_error_type": "KeyError"
+}

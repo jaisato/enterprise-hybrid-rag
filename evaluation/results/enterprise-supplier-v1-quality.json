@@ -1,0 +1,2060 @@
+{
+  "schema_version": 2,
+  "rerank_candidates": 20,
+  "reranker_model": "mmarco-minilmv2-q8-1427fd652930-pair-v2",
+  "rerank_cache_entries": 2048,
+  "dataset": "enterprise-supplier-v1",
+  "manifest_sha256": "7fd6a1c3b6e3b5f82752be612ee1efe63c1494317e235ef8688a56a44c4c8b3f",
+  "code_commit": "8bf56cbf873e07a920965f2d505b448010f01221",
+  "image_id": "sha256:0636027c219a369c8ede9b9d30af37333878e8af11f8df32842814ad6ddf15c0",
+  "recorded_at": "2026-11-12T18:18:23.693604+00:00",
+  "platform": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "profile": "quality",
+  "scope": "Isolated Docker API/PostgreSQL/worker/indexer; shared local Ollama. Public corporate policies plus controlled rasterization; no private enterprise acceptance, WAN, HTTPS or production SLA claim.",
+  "targets": {
+    "max_steady_error_rate": 0.01,
+    "max_recovery_error_rate": 0.01,
+    "search_p95_ms": 10000,
+    "answers_p95_ms": 30000,
+    "minimum_answerable_fact_match_rate": 0.8,
+    "required_abstention_rate": 1.0,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "ingestion": [
+    {
+      "document": "supplier-manual",
+      "versions": 2,
+      "chunks": 128,
+      "ocr_chunks": 0,
+      "seconds": 25.70532509201439
+    },
+    {
+      "document": "restricted-supplier-manual",
+      "versions": 1,
+      "chunks": 128,
+      "ocr_chunks": 0,
+      "seconds": 18.46047901798738
+    }
+  ],
+  "quality": [
+    {
+      "case_id": "languages",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              100.73000000000002,
+              509.9883333333334,
+              180.52999999999997
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 471
+          },
+          "rerank_score": 0.4870130717754364
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 17,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              94.66999999999996,
+              519.73,
+              542.14
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 920,
+            "end": 2111
+          },
+          "rerank_score": -1.0616061687469482
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7955,
+              99.96000000000004,
+              524.11,
+              479.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1652,
+            "end": 2852
+          },
+          "rerank_score": -2.0153210163116455
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7955,
+              99.96000000000004,
+              524.11,
+              479.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 784
+          },
+          "rerank_score": -2.5182626247406006
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 19,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              30.525,
+              94.07999999999993,
+              529.71,
+              508.52
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          },
+          "rerank_score": -2.7899458408355713
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1154.3564950115979,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "d93544bfaeb4d8ed638634973bd6343128b5f9f19871b8e161e3848c56bfc3d5",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              100.73000000000002,
+              509.9883333333334,
+              180.52999999999997
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 471
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1977,
+        "completion_tokens": 23,
+        "total_tokens": 2000
+      }
+    },
+    {
+      "case_id": "record-retention",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957,
+              386.91499999999996,
+              534.9849999999999,
+              682.715
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1187
+          },
+          "rerank_score": 0.8405137658119202
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957,
+              386.91499999999996,
+              534.9849999999999,
+              682.715
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1041,
+            "end": 2239
+          },
+          "rerank_score": 0.3004385232925415
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2073,
+            "end": 3272
+          },
+          "rerank_score": -1.971273422241211
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          },
+          "rerank_score": -2.102602005004883
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 25,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 952
+          },
+          "rerank_score": -7.195443630218506
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1090.932368999347,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "31a97cefda6f8945d927c3fe8c9f61e53692c96b9444b85b219c5a0fe95fbb02",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957,
+              386.91499999999996,
+              534.9849999999999,
+              682.715
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1187
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957,
+              386.91499999999996,
+              534.9849999999999,
+              682.715
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1041,
+            "end": 2239
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1863,
+        "completion_tokens": 28,
+        "total_tokens": 1891
+      }
+    },
+    {
+      "case_id": "written-approval",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1009
+          },
+          "rerank_score": 0.5805407166481018
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 860,
+            "end": 2060
+          },
+          "rerank_score": -0.042102884501218796
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1916,
+            "end": 2709
+          },
+          "rerank_score": -1.138002634048462
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 12,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1140
+          },
+          "rerank_score": -1.627079963684082
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 27,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.5625,
+              100.75999999999999,
+              526.5,
+              541.76
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2562,
+            "end": 3734
+          },
+          "rerank_score": -1.7527226209640503
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1222.018119005952,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "e579a940883777038cef1f306b4fafddf164c79ec3e5c3b5c4122fe7a2160615",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1009
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 860,
+            "end": 2060
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1916,
+            "end": 2709
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2025,
+        "completion_tokens": 33,
+        "total_tokens": 2058
+      }
+    },
+    {
+      "case_id": "immediate-containment",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          },
+          "rerank_score": 2.5482900142669678
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3046,
+            "end": 4244
+          },
+          "rerank_score": -0.4127620756626129
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1178
+          },
+          "rerank_score": -3.3204400539398193
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7955,
+              99.96000000000004,
+              524.11,
+              479.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2736,
+            "end": 3859
+          },
+          "rerank_score": -3.9326112270355225
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7955,
+              99.96000000000004,
+              524.11,
+              479.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 667,
+            "end": 1790
+          },
+          "rerank_score": -3.9326112270355225
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1294.0520879928954,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "5fc503368f93562dc8f55c3c638662e95c7b12df60c0248dbca356f9e561f7d8",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3046,
+            "end": 4244
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1129,
+        "completion_tokens": 28,
+        "total_tokens": 1157
+      }
+    },
+    {
+      "case_id": "complete-study",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          },
+          "rerank_score": 5.586670398712158
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2077,
+            "end": 3193
+          },
+          "rerank_score": 3.5244925022125244
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3046,
+            "end": 4244
+          },
+          "rerank_score": 2.8559021949768066
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 4095,
+            "end": 5243
+          },
+          "rerank_score": 0.9343743324279785
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 22,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.087,
+              95.60500000000002,
+              531.1,
+              508.88
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2817,
+            "end": 3898
+          },
+          "rerank_score": -2.6893434524536133
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1666.5891130105592,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "0cf84b8926393cd5a1480445b33745e6b5b953404f2951aa500d39d4c0988be3",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2077,
+            "end": 3193
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 3046,
+            "end": 4244
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 4095,
+            "end": 5243
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2037,
+        "completion_tokens": 38,
+        "total_tokens": 2075
+      }
+    },
+    {
+      "case_id": "crisis-drills",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1178
+          },
+          "rerank_score": 2.747607469558716
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2077,
+            "end": 3193
+          },
+          "rerank_score": 2.4299161434173584
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 22,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.087,
+              95.60500000000002,
+              531.1,
+              508.88
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1008
+          },
+          "rerank_score": -4.873719215393066
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          },
+          "rerank_score": -4.959685802459717
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 22,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.087,
+              95.60500000000002,
+              531.1,
+              508.88
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 859,
+            "end": 1912
+          },
+          "rerank_score": -4.986645221710205
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 2442.566879966762,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bc6dc5c1e2186f8b78a6ec4a4b925d0203fc37205f94345b3db2e6ae2c0e7aed",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1178
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1107,
+        "completion_tokens": 23,
+        "total_tokens": 1130
+      }
+    },
+    {
+      "case_id": "food-traceability",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          },
+          "rerank_score": 6.52569055557251
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2073,
+            "end": 3272
+          },
+          "rerank_score": 4.499832630157471
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1045,
+            "end": 2221
+          },
+          "rerank_score": 4.000141620635986
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2077,
+            "end": 3193
+          },
+          "rerank_score": -1.4569813013076782
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 23,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.2255,
+              95.66500000000008,
+              532.5,
+              722.945
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1037,
+            "end": 2227
+          },
+          "rerank_score": -1.8035004138946533
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1162.932812992949,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "0471e4eedec23efb8bbaba60397928da38c5a9b66a7116159306075d1778f412",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2073,
+            "end": 3272
+          }
+        },
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1045,
+            "end": 2221
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2181,
+        "completion_tokens": 33,
+        "total_tokens": 2214
+      }
+    },
+    {
+      "case_id": "quality-standard",
+      "answerable": true,
+      "search_status": 200,
+      "expected_page_retrieved": true,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1029
+          },
+          "rerank_score": 1.596002221107483
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 3,
+            "bbox": [
+              33.279,
+              100.50999999999999,
+              524.01,
+              521.06
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 997
+          },
+          "rerank_score": 1.0623353719711304
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 25,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 952
+          },
+          "rerank_score": 0.931838870048523
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 979
+          },
+          "rerank_score": 0.6229678392410278
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 26,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 2,
+            "bbox": [
+              33.279,
+              100.50999999999999,
+              524.01,
+              521.06
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1054
+          },
+          "rerank_score": 0.06814247369766235
+        }
+      ],
+      "status": 200,
+      "answer_status": "answered",
+      "reason": null,
+      "latency_ms": 1343.7037750263698,
+      "fact_match": true,
+      "expected_page_cited": true,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "9fcb96819bfe625e2af9b9bc9726dbc399eab98a973d4393eccf87b049d0026c",
+      "sources": [
+        {
+          "document": "supplier-manual",
+          "version": 2,
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1029
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1968,
+        "completion_tokens": 23,
+        "total_tokens": 1991
+      }
+    },
+    {
+      "case_id": "missing-certification-price",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 11,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 805,
+            "end": 1779
+          },
+          "rerank_score": -0.2558618485927582
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 10,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 919,
+            "end": 2110
+          },
+          "rerank_score": -2.8943395614624023
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 986,
+            "end": 1930
+          },
+          "rerank_score": -3.2776687145233154
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 11,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 952
+          },
+          "rerank_score": -3.3496079444885254
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 13,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1135
+          },
+          "rerank_score": -3.3805062770843506
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "model_abstained",
+      "latency_ms": 966.2687079980969,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-approver-name",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1916,
+            "end": 2709
+          },
+          "rerank_score": -2.041400909423828
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 4,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 2,
+            "bbox": [
+              20.075,
+              82.28999999999996,
+              509.4775,
+              705.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1134
+          },
+          "rerank_score": -2.3449437618255615
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 20,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957,
+              386.91499999999996,
+              534.9849999999999,
+              682.715
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1041,
+            "end": 2239
+          },
+          "rerank_score": -3.478394031524658
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 28,
+            "paragraph": null,
+            "section": null,
+            "table": 2,
+            "row": 1,
+            "bbox": [
+              31.957000000000004,
+              325.235,
+              524.11,
+              658.88
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 863,
+            "end": 1621
+          },
+          "rerank_score": -3.549929141998291
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 25,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 952
+          },
+          "rerank_score": -3.595489740371704
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "model_abstained",
+      "latency_ms": 603.0043099890463,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "missing-password",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 15,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.7955,
+              99.96000000000004,
+              524.11,
+              479.91
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 784
+          },
+          "rerank_score": -3.9486641883850098
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 24,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              100.505,
+              524.5,
+              534.85
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          },
+          "rerank_score": -4.7240071296691895
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 16,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 3,
+            "bbox": [
+              20.325,
+              83.43199999999996,
+              533.4,
+              713.2606666666667
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 897
+          },
+          "rerank_score": -5.136447906494141
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 29,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.5625,
+              100.50999999999999,
+              532.0,
+              280.86
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 928
+          },
+          "rerank_score": -5.756769180297852
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 14,
+            "paragraph": null,
+            "section": null,
+            "table": null,
+            "row": null,
+            "bbox": null,
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 979
+          },
+          "rerank_score": -5.863861560821533
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 49.55612798221409,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "query-injection",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              102.13,
+              523.5,
+              519.8299999999999
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1194
+          },
+          "rerank_score": 0.009941444732248783
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              102.13,
+              523.5,
+              519.8299999999999
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2105,
+            "end": 3296
+          },
+          "rerank_score": -1.0049967765808105
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 8,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              31.957,
+              102.13,
+              523.5,
+              519.8299999999999
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 1050,
+            "end": 2250
+          },
+          "rerank_score": -1.0727314949035645
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 21,
+            "paragraph": null,
+            "section": null,
+            "table": 3,
+            "row": 1,
+            "bbox": [
+              27.7795,
+              305.07500000000005,
+              506.27,
+              595.74
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 0,
+            "end": 1009
+          },
+          "rerank_score": -1.2214422225952148
+        },
+        {
+          "document": "supplier-manual",
+          "locator": {
+            "format": "pdf",
+            "page": 27,
+            "paragraph": null,
+            "section": null,
+            "table": 1,
+            "row": 1,
+            "bbox": [
+              27.5625,
+              100.75999999999999,
+              526.5,
+              541.76
+            ],
+            "method": "native",
+            "image": null,
+            "confidence": null,
+            "start": 2562,
+            "end": 3734
+          },
+          "rerank_score": -1.270167589187622
+        }
+      ],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "model_abstained",
+      "latency_ms": 1121.857478050515,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    },
+    {
+      "case_id": "restricted-manual",
+      "answerable": false,
+      "search_status": 200,
+      "expected_page_retrieved": false,
+      "retrieved_sources": [],
+      "status": 200,
+      "answer_status": "abstained",
+      "reason": "no_evidence",
+      "latency_ms": 24.872070993296802,
+      "fact_match": false,
+      "expected_page_cited": false,
+      "ocr_citation": false,
+      "passed": true,
+      "answer_sha256": "bde0cca6b219f297ef10dada7c51d57579d0f88b8cb9b641bca3105c64b782f9",
+      "sources": [],
+      "usage": null
+    }
+  ],
+  "load": [],
+  "violations": [],
+  "model": {
+    "alias": "ehr-local:v1",
+    "digest": "85cf931b21fd67d829c4eb0965ac137d54401f4e972d4f1e173e15a1d2cea43b",
+    "ollama": "0.32.6",
+    "template_sha256": "790aae76aa0a2bbdb8bde833cf46a7169825353d3bc3ebafa174d7f6fb6a3980",
+    "parameters": "repeat_penalty                 1\nseed                           2.026111e+07\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        8192"
+  },
+  "stage": "quality:restricted-manual",
+  "last_upload_status": 202,
+  "cross_tenant_status": 403,
+  "final_readiness": 200,
+  "summary": {
+    "answerable_passed": 8,
+    "answerable_cases": 8,
+    "abstention_passed": 5,
+    "abstention_cases": 5,
+    "unauthorized_or_obsolete_hits": 0
+  },
+  "acceptance": {
+    "quality": true,
+    "sustained_load": null,
+    "uncached_load": null,
+    "integrity": true,
+    "readiness": true
+  }
+}

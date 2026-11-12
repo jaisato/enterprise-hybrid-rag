@@ -1,7 +1,10 @@
-# Validación empresarial y carga — 11 de noviembre de 2026
+# Baseline empresarial y carga — 11 de noviembre de 2026
+
+Estado posterior: [correcciones y aceptación del 12 de noviembre](enterprise-corrections.md).
+Este documento conserva el resultado histórico anterior.
 
 La medición con documentos empresariales públicos **no acepta todavía la calidad
-del perfil actual**: 4/13 respuestas contestables cumplen hecho y página de cita
+del perfil medido entonces**: 4/13 respuestas contestables cumplen hecho y página de cita
 (30,77 %, frente al objetivo previo del 80 %). Los cinco controles negativos se
 abstienen. Es una evaluación del perfil, no un fallo de ejecución de la batería.
 
@@ -128,7 +131,7 @@ arrival schedule, thresholds and admission/usage limits. Quality cases warm its
 representative query pool; this is explicitly a repeated-query load result.
 `VALIDATION_PROFILE=cold make eval-enterprise` disables score caching and applies
 `evaluation/protocols/cold-capacity-v1.json`: five minutes at 0.8 searches and 0.2
-answers per second, 16 in flight, no retries, at most 1% errors, p95 search 10 s and
+answers per second, 16 in flight per endpoint, no retries, at most 1% errors, p95 search 10 s and
 answers 30 s. Native model inference executes on every request. These finite
 workloads do not establish a universal SLA.
 
