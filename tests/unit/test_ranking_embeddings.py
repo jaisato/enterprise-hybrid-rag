@@ -140,3 +140,23 @@ def test_indexer_heartbeat_and_cli_errors(
     assert "secret" not in capsys.readouterr().err
     monkeypatch.setattr(indexer, "WorkerSettings", MagicMock(side_effect=KeyboardInterrupt))
     indexer.main()
+
+
+def test_bm25_matches_spanish_inflections_without_changing_stored_counts():
+    original = [{"no": 1, "conservara": 1, "datos": 1}, {"politica": 3, "datos": 1}]
+    assert (
+        bm25("¿Qué límite para conservar datos?", original)[0]
+        > bm25("conservar datos", original)[1]
+    )
+    assert original == [{"no": 1, "conservara": 1, "datos": 1}, {"politica": 3, "datos": 1}]
+    assert bm25("el que de", original) == [0, 0]
+
+
+def test_lexical_anchor_preserves_best_semantic_results_and_stays_in_candidate_scope():
+    from enterprise_hybrid_rag.ranking import lexical_anchor
+
+    assert lexical_anchor([1, 2, 3, 4, 5], [5, 9], 3) == [1, 2, 5]
+    assert lexical_anchor([1, 2, 3], [9], 3) == [1, 2, 3]
+    assert lexical_anchor([1, 2, 3], [3], 1) == [1]
+    assert lexical_anchor([1, 2, 3], [1], 3) == [1, 2, 3]
+    assert lexical_anchor([], [1], 3) == []

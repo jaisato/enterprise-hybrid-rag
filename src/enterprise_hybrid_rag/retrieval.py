@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 
 from enterprise_hybrid_rag.embeddings import Embedder, vector_literal
 from enterprise_hybrid_rag.ingestion_models import Locator
-from enterprise_hybrid_rag.ranking import bm25, ranked, rrf
+from enterprise_hybrid_rag.ranking import bm25, lexical_anchor, ranked, rrf
 from enterprise_hybrid_rag.reranking import (
     MAX_RERANK_CANDIDATES,
     Reranker,
@@ -154,7 +154,11 @@ async def search(
         validate_scores(values, len(selected))
         rerank_scores = dict(zip(selected, values, strict=True))
         selected.sort(key=lambda index: (-rerank_scores[index], ids[index]))
-    selected = selected[: request.top_k]
+    selected = (
+        lexical_anchor(selected, lexical_order, request.top_k)
+        if request.rerank and request.mode == "hybrid"
+        else selected[: request.top_k]
+    )
     return SearchResponse(
         mode=request.mode,
         model_id=embedder.model_id,

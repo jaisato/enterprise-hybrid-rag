@@ -13,7 +13,7 @@ La búsqueda admite `rerank: true` para ordenar de nuevo los candidatos mediante
 }
 ```
 
-Primero se aplican RLS, empresa, documentos y versión activa; después se calcula el ranking denso/BM25/RRF. Se pasan al reranker como máximo `rerank_candidates` de esos resultados, antes de recortar al `top_k` final. Se exige `top_k <= rerank_candidates <= candidate_limit`, con un máximo de 100. El modelo no puede introducir documentos ni fragmentos adicionales.
+Primero se aplican RLS, empresa, documentos y versión activa; después se calcula el ranking denso/BM25/RRF. Se pasan al reranker como máximo `rerank_candidates` de esos resultados, antes de recortar al `top_k` final. En modo híbrido, con `top_k >= 3`, se conserva una plaza para el mejor candidato léxico ya puntuado si el cross-encoder lo había relegado; los demás resultados mantienen su prioridad semántica. El umbral de generación sigue aplicándose a todas las fuentes. Se exige `top_k <= rerank_candidates <= candidate_limit`, con un máximo de 100. El modelo no puede introducir documentos ni fragmentos adicionales.
 
 `score` pasa a ser el logit del cross-encoder cuando se solicita reranking. `rerank_score` hace explícito ese valor, `retrieval_score` conserva la puntuación original y `reranker_model_id` identifica el modelo. Se conservan las posiciones densa/léxica, IDs, texto y localizadores. Los logits no son probabilidades, verificaciones de hechos ni garantías de evidencia suficiente.
 

@@ -231,7 +231,16 @@ def extract_pdf(data: bytes, builder: ChunkBuilder) -> None:
                 )
                 page.close()
                 continue
-            tables = page.find_tables()
+            # A bordered paragraph is often detected as a one-column table with
+            # one row per wrapped line. Keep it as prose so conditions and their
+            # subjects are not split into unrelated JSON cells.
+            tables = [
+                table
+                for table in page.find_tables()
+                if any(
+                    sum(bool(cell and cell.strip()) for cell in row) >= 2 for row in table.extract()
+                )
+            ]
             boxes = [table.bbox for table in tables]
 
             def outside_tables(

@@ -210,3 +210,24 @@ def test_sentence_chunks_preserve_exact_offsets_and_word_boundaries():
         assert c.locator.start == 0 or content[c.locator.start - 1].isspace()
         covered.update(range(c.locator.start, c.locator.end))
     assert covered == set(range(len(content)))
+
+
+def test_bordered_single_column_paragraph_is_not_split_into_unrelated_table_rows():
+    from reportlab.pdfgen import canvas
+
+    output = BytesIO()
+    pdf = canvas.Canvas(output)
+    pdf.rect(40, 680, 500, 80)
+    for y in (700, 720, 740):
+        pdf.line(40, y, 540, y)
+    for y, line in (
+        (745, "All staff have the right to"),
+        (725, "disconnect from work outside office hours."),
+        (705, "This applies globally."),
+        (685, "Keep conditions together."),
+    ):
+        pdf.drawString(50, y, line)
+    pdf.save()
+    chunks = extract(output.getvalue(), PDF).chunks
+    assert all(c.kind == "text" for c in chunks)
+    assert "right to\ndisconnect" in chunks[0].content
