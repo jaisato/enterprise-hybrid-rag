@@ -18,7 +18,7 @@ if [[ "$command_name" == up ]]; then
         -e LOCAL_API_PORT="${LOCAL_API_PORT:-8000}" \
         -e LOCAL_DATABASE_PORT="${LOCAL_DATABASE_PORT:-55432}" \
         -e LOCAL_OLLAMA_PORT="${LOCAL_OLLAMA_PORT:-11435}" \
-        python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df \
+        python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 \
         python - < scripts/init-local-env.py
     accelerator=${LOCAL_ACCELERATOR:-auto}
     if [[ "$accelerator" == auto ]]; then
