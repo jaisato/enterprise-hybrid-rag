@@ -29,7 +29,7 @@ validation_project="ehr-validation-$(date -u +%s)-$$"
 unset POSTGRES_PASSWORD RAG_APP_PASSWORD RAG_MIGRATOR_PASSWORD RAG_WORKER_PASSWORD
 docker run --rm -i --network none --user "$VALIDATION_UID:$VALIDATION_GID" \
     -v "$VALIDATION_OUTPUT_DIRECTORY:/out" \
-    python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df \
+    python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 \
     python - <<'PY'
 import os, secrets
 fd = os.open('/out/config.env', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
