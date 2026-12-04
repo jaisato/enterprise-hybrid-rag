@@ -34,7 +34,7 @@ El ejemplo `<digest>` y el dominio deben sustituirse por valores reales.
 
 ## Coolify
 
-Usar una aplicación desde este repositorio privado, rama/commit revisado, estrategia
+Usar una aplicación desde este repositorio, rama/commit revisado, estrategia
 **Compose**, directorio base `/` y fichero `compose.production.yaml`. Registrar las
 variables privadas del fichero en el gestor de secretos de la aplicación. En **Domains**,
 seleccionar el servicio `api` y configurar `https://DOMINIO:8000`: 8000 es el puerto

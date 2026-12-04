@@ -114,3 +114,7 @@ operación en `scripts/` y `deploy/`. [Guía de desarrollo](docs/development.md)
 [instrucciones de contribución](AGENTS.md).
 
 [Preparación de la release candidata](docs/release-readiness.md).
+
+## Licencia
+
+[MIT](LICENSE).
