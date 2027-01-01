@@ -8,7 +8,7 @@ from typing import Protocol
 
 import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
-from tokenizers import Tokenizer
+from tokenizers import CompiledTokenizer, Padding, Tokenizer, Truncation
 
 from enterprise_hybrid_rag.assets import EMBEDDING_ARTIFACTS, model_directory, verify
 
@@ -46,7 +46,7 @@ class LocalEmbedder:
         self.directory = directory if directory is not None else model_directory()
         self._lock = threading.Lock()
         self._session: ort.InferenceSession | None = None
-        self._tokenizer: Tokenizer | None = None
+        self._tokenizer: CompiledTokenizer | None = None
 
     def _load(self) -> None:
         if self._session is not None:
@@ -59,14 +59,15 @@ class LocalEmbedder:
         options.inter_op_num_threads = 1
         options.log_severity_level = 4
         tokenizer = Tokenizer.from_file(str(self.directory / "e5/tokenizer.json"))
-        tokenizer.enable_truncation(max_length=512)
-        tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+        tokenizer.truncation = Truncation(max_length=512)
+        tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
+        compiled = tokenizer.compile()
         session = ort.InferenceSession(
             str(self.directory / "e5/model.onnx"),
             sess_options=options,
             providers=["CPUExecutionProvider"],
         )
-        self._tokenizer, self._session = tokenizer, session
+        self._tokenizer, self._session = compiled, session
 
     def _encode(self, values: list[str], prefix: str) -> list[list[float]]:
         if not values:

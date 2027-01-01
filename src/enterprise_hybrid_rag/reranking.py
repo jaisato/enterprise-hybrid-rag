@@ -12,7 +12,7 @@ from typing import Protocol
 import numpy as np
 import onnxruntime as ort  # type: ignore[import-untyped]
 from numpy.typing import NDArray
-from tokenizers import Tokenizer
+from tokenizers import CompiledTokenizer, Padding, Tokenizer, Truncation
 
 from enterprise_hybrid_rag.assets import RERANK_ARTIFACTS, model_directory, verify
 
@@ -54,7 +54,7 @@ class LocalReranker:
         self._cache_lock = threading.Lock()
         self._cache: OrderedDict[tuple[bytes, bytes], tuple[float, float]] = OrderedDict()
         self._session: ort.InferenceSession | None = None
-        self._tokenizer: Tokenizer | None = None
+        self._tokenizer: CompiledTokenizer | None = None
 
     def _load(self) -> None:
         if self._session is not None:
@@ -66,14 +66,15 @@ class LocalReranker:
         options.intra_op_num_threads = options.inter_op_num_threads = 1
         options.log_severity_level = 4
         tokenizer = Tokenizer.from_file(str(self.directory / "reranker/tokenizer.json"))
-        tokenizer.enable_truncation(max_length=512, strategy="longest_first")
-        tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+        tokenizer.truncation = Truncation(max_length=512, strategy="longest_first")
+        tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
+        compiled = tokenizer.compile()
         session = ort.InferenceSession(
             str(self.directory / "reranker/model.onnx"),
             sess_options=options,
             providers=["CPUExecutionProvider"],
         )
-        self._tokenizer, self._session = tokenizer, session
+        self._tokenizer, self._session = compiled, session
 
     def _cached(self, keys: list[tuple[bytes, bytes]]) -> dict[tuple[bytes, bytes], float]:
         if self._cache_entries == 0:

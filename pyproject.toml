@@ -22,7 +22,7 @@ dependencies = [
     "snowballstemmer>=3.1,<4",
     "sqlalchemy[asyncio]>=2.0,<2.2",
     "tesserocr>=2.12,<3",
-    "tokenizers>=0.22,<2",
+    "tokenizers>=1.0.1,<2",
     "uvicorn>=0.34,<1",
 ]
 

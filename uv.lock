@@ -324,7 +324,7 @@ requires-dist = [
     { name = "snowballstemmer", specifier = ">=3.1,<4" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0,<2.2" },
     { name = "tesserocr", specifier = ">=2.12,<3" },
-    { name = "tokenizers", specifier = ">=0.22,<2" },
+    { name = "tokenizers", specifier = ">=1.0.1,<2" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
 ]
 
