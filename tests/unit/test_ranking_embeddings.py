@@ -65,10 +65,12 @@ def test_embedding_masks_padding_normalizes_and_uses_correct_prefixes(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     tokenizer = MagicMock()
-    tokenizer.encode_batch.side_effect = lambda values: [
+    compiled = MagicMock()
+    compiled.encode_batch.side_effect = lambda values: [
         SimpleNamespace(ids=[2, 3, 1], attention_mask=[1, 1, 0], type_ids=[0, 0, 0])
         for value in values
     ]
+    tokenizer.compile.return_value = compiled
     session = MagicMock()
 
     def inference(outputs: object, inputs: dict[str, np.ndarray]) -> list[np.ndarray]:
@@ -89,9 +91,11 @@ def test_embedding_masks_padding_normalizes_and_uses_correct_prefixes(
     vectors = model.passages(["Texto"] * 9)
     assert len(vectors) == 9
     assert json.loads(vector_literal(vectors[0]))[:2] == pytest.approx([0.6, 0.8])
-    tokenizer.enable_truncation.assert_called_once_with(max_length=512)
-    assert tokenizer.encode_batch.call_args_list[0].args[0] == ["query: Días libres"]
-    assert tokenizer.encode_batch.call_args_list[1].args[0] == ["passage: Texto"] * 8
+    assert tokenizer.truncation == embeddings.Truncation(max_length=512)
+    assert tokenizer.padding == embeddings.Padding(pad_id=1, pad_token="<pad>")
+    tokenizer.compile.assert_called_once_with()
+    assert compiled.encode_batch.call_args_list[0].args[0] == ["query: Días libres"]
+    assert compiled.encode_batch.call_args_list[1].args[0] == ["passage: Texto"] * 8
     factory.assert_called_once()
 
 

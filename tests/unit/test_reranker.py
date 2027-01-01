@@ -18,9 +18,11 @@ def fake_model(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> tuple[LocalReranker, MagicMock, MagicMock]:
     tokenizer = MagicMock()
-    tokenizer.encode_batch.side_effect = lambda pairs: [
+    compiled = MagicMock()
+    compiled.encode_batch.side_effect = lambda pairs: [
         SimpleNamespace(ids=[0, 4, 2, 2, 8, 2], attention_mask=[1] * 6) for pair in pairs
     ]
+    tokenizer.compile.return_value = compiled
     session = MagicMock()
     session.run.side_effect = lambda outputs, inputs, options: [
         np.full((len(inputs["input_ids"]), 1), -2.0)
@@ -35,14 +37,17 @@ def test_pair_scoring_preserves_logits_and_bounds_batches(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     model, tokenizer, session = fake_model(monkeypatch, tmp_path)
+    compiled = tokenizer.compile.return_value
     assert model.score("query", []) == []
     passages = [f"pasaje {index}" for index in range(5)]
     assert model.score("pregunta", passages) == [-2.0] * 5
-    assert tokenizer.encode_batch.call_count == 5
-    assert tokenizer.encode_batch.call_args_list[0].args[0] == [("pregunta", "pasaje 0")]
-    assert tokenizer.encode_batch.call_args_list[1].args[0] == [("pregunta", "pasaje 1")]
+    assert compiled.encode_batch.call_count == 5
+    assert compiled.encode_batch.call_args_list[0].args[0] == [("pregunta", "pasaje 0")]
+    assert compiled.encode_batch.call_args_list[1].args[0] == [("pregunta", "pasaje 1")]
     assert model.score("next", ["text"]) == [-2.0]
-    tokenizer.enable_truncation.assert_called_once_with(max_length=512, strategy="longest_first")
+    assert tokenizer.truncation == reranking.Truncation(max_length=512, strategy="longest_first")
+    assert tokenizer.padding == reranking.Padding(pad_id=1, pad_token="<pad>")
+    tokenizer.compile.assert_called_once_with()
     assert session.run.call_args.args[0] == ["logits"]
 
 
